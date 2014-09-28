@@ -13,7 +13,7 @@
 	<name>pulsefire-lib</name>
 	<description>Parent container for java library modules.</description>
 	<modules>
-		<module>pulsefire-lib-avr-flash</module>
+		<module>pulsefire-lib-flash-avr</module>
 		<module>pulsefire-lib-rxtx</module>
 	</modules>
 </project>

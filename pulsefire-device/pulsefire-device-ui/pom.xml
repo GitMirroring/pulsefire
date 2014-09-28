@@ -90,7 +90,7 @@
 		</dependency>
 		<dependency>
 			<groupId>org.nongnu.pulsefire.lib</groupId>
-			<artifactId>pulsefire-lib-avr-flash</artifactId>
+			<artifactId>pulsefire-lib-flash-avr</artifactId>
 			<version>${project.version}</version>
 		</dependency>
 		<dependency>
