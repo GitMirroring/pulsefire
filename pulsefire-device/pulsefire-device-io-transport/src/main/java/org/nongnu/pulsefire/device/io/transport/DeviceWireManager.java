@@ -27,6 +27,8 @@ import java.util.List;
 
 import org.nongnu.pulsefire.device.io.protocol.Command;
 import org.nongnu.pulsefire.device.io.protocol.CommandName;
+import org.nongnu.pulsefire.device.io.protocol.CommandNameMeta.MetaValue;
+import org.nongnu.pulsefire.device.io.protocol.CommandNameMeta.MetaValueHolder;
 
 /**
  * DeviceWireManager does the connecting to device.
@@ -51,11 +53,26 @@ public interface DeviceWireManager {
 	void addDeviceConnectListener(DeviceConnectListener connectListener);
 	void removeDeviceConnectListener(DeviceConnectListener connectListener);
 	
-	// meta info
+	// connection info
 	boolean isConnected();
 	int getDeviceVersion();
 	int getConnectProgress();
 	String getConnectPhase();
+	
+	// command meta
+	void setCommandNameMeta(MetaValueHolder<?> metaValue);
+	<T> MetaValueHolder<T> getCommandNameMeta(CommandName cmdName,MetaValue<T> metaValue);
+
+	boolean isMetaIndexA(CommandName cmdName);
+	boolean isMetaIndexB(CommandName cmdName);
+	boolean isMetaMapIndex(CommandName cmdName);
+	boolean isMetaMapIndexTrigger(CommandName cmdName);
+	
+	int getMetaId(CommandName cmdName);
+	int getMetaMaxIndexA(CommandName cmdName);
+	int getMetaMaxIndexB(CommandName cmdName);
+	
+	
 	
 	// stats
 	/**

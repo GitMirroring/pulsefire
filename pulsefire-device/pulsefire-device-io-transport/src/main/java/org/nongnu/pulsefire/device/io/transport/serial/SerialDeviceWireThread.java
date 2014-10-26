@@ -24,27 +24,26 @@
 package org.nongnu.pulsefire.device.io.transport.serial;
 
 import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.OutputStreamWriter;
-import java.io.Reader;
-import java.io.Writer;
-import java.nio.charset.Charset;
+
 import java.util.TooManyListenersException;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import jssc.SerialPort;
+import jssc.SerialPortEvent;
+import jssc.SerialPortEventListener;
+import jssc.SerialPortException;
+
 import org.nongnu.pulsefire.device.io.protocol.Command;
 import org.nongnu.pulsefire.device.io.protocol.CommandName;
+import org.nongnu.pulsefire.device.io.protocol.CommandNameMeta;
 import org.nongnu.pulsefire.device.io.protocol.CommandNameVersionFactory;
 import org.nongnu.pulsefire.device.io.protocol.CommandWire;
 import org.nongnu.pulsefire.device.io.protocol.CommandWireException;
 import org.nongnu.pulsefire.device.io.transport.DeviceCommandRequest;
 
-import gnu.io.SerialPort;
-import gnu.io.SerialPortEvent;
-import gnu.io.SerialPortEventListener;
 
 /**
  * SerialDeviceWireThread is the backend communication thread of the serial device manager.
@@ -57,8 +56,6 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 	private Logger logger = null;
 	private SerialDeviceWireManager deviceManager = null;
 	private volatile SerialPort serialPort = null;
-	private volatile Reader reader = null;
-	private volatile Writer writer = null;
 	private volatile boolean running = false;
 	private volatile boolean seenPromt = false;
 	private StringBuffer readBuffer = null;
@@ -67,8 +64,9 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 	private LinkedBlockingQueue<String> processCmdQueue = null;
 	static private final String PULSE_FIRE_PROMT = "root@pulsefire:";
 	static private final String PULSE_FIRE_ERROR = "# Err:";
+	static private final String SERIAL_CHARSET = "US-ASCII";
 	
-	public SerialDeviceWireThread(SerialDeviceWireManager deviceManager,SerialPort serialPort) throws IOException, TooManyListenersException {
+	public SerialDeviceWireThread(SerialDeviceWireManager deviceManager,SerialPort serialPort) throws IOException, TooManyListenersException, SerialPortException {
 		if(deviceManager==null) {
 			throw new NullPointerException("Can't work with null deviceManager.");
 		}
@@ -81,11 +79,9 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 		sendCommandLock = new Object();
 		processCmdQueue = new LinkedBlockingQueue<String>();
 		readBuffer = new StringBuffer();
-		reader = new InputStreamReader(serialPort.getInputStream(),Charset.forName("US-ASCII"));
-		writer = new OutputStreamWriter(serialPort.getOutputStream(),Charset.forName("US-ASCII"));
 		serialPort.addEventListener(this);
-		serialPort.notifyOnDataAvailable(true);
-		logger.info("Connected to port: "+serialPort.getName());
+		serialPort.setEventsMask(SerialPort.MASK_RXCHAR);
+		logger.info("Connected to port: "+serialPort.getPortName());
 	}
 	
 	public void start() {
@@ -114,11 +110,17 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 			} catch (Exception runException) {
 				logger.log(Level.WARNING,runException.getMessage(),runException);
 			} finally {
-				logger.info("Closing port: "+serialPort.getName());
-				try { reader.close();reader=null; } catch (IOException e) {logger.warning(e.getMessage());}
-				try { writer.close();writer=null; } catch (IOException e) {logger.warning(e.getMessage());}
-				serialPort.removeEventListener();
-				serialPort.close();
+				logger.info("Closing port: "+serialPort.getPortName());
+				try {
+					serialPort.removeEventListener();
+				} catch (SerialPortException e) {
+					logger.log(Level.WARNING,e.getMessage(),e);
+				}
+				try {
+					serialPort.closePort();
+				} catch (SerialPortException e) {
+					logger.log(Level.WARNING,e.getMessage(),e);
+				}
 				serialPort=null;
 			}
 		}
@@ -155,11 +157,13 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 			if (testSendCommand && currTime<sendCommand.getRequestTime()+(15*1000)) {
 				return;
 			}
+			String errorMessage = "In system reboot requested trying soft reconnect.";
 			if (testSendCommand) {
-				logger.info("In system reboot detected trying soft reconnect. timeout of: "+sendCommand.getRequest().getLineRaw());
-			} else {
-				logger.info("In system reboot requested trying soft reconnect.");
+				errorMessage += " timeout of: "+sendCommand.getRequest().getLineRaw();
 			}
+			logger.warning(errorMessage);
+			deviceManager.fireDataReceived("# "+errorMessage); // send to frontend console
+			
 			sendCommand = null;
 			deviceManager.incTotalError();
 		}
@@ -204,9 +208,8 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 			}
 			String writeOut = CommandWire.encodeCommand(send.getRequest());
 			logger.finest("Raw data write: "+writeOut);
-			writer.write(writeOut);
-			writer.write('\n');
-			writer.flush();
+			serialPort.writeString(writeOut,SERIAL_CHARSET);
+			serialPort.writeString("\n",SERIAL_CHARSET);
 			synchronized (sendCommandLock) {
 				sendCommand = send;
 			}
@@ -224,18 +227,22 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 		}
 	}
 	
+	
 	@Override
 	public void serialEvent(SerialPortEvent event) {
-		if (event.getEventType() != SerialPortEvent.DATA_AVAILABLE) {
+		if (event.getEventType() != SerialPortEvent.RXCHAR) {
 			return;
 		}
-		if (reader==null) {
+		if (!serialPort.isOpened())
+		{
 			return;
 		}
 		try {
 			int c = 0;
-			while (reader.ready()) {
-				c = reader.read();
+			int byteCount = event.getEventValue();
+			while (byteCount > 0) {
+				byteCount--;
+				c = serialPort.readBytes(1)[0];
 				if (c == Command.LINE_END) {
 					String scannedInput = readBuffer.toString().trim();
 					readBuffer = new StringBuffer();
@@ -249,7 +256,7 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 					seenPromt = true; // Remove promt from line and flag it.
 				}
 			}
-		} catch (IOException e) {
+		} catch (SerialPortException e) {
 			logger.log(Level.WARNING,"Error in serial event: "+e.getMessage(),e);
 			deviceManager.incTotalError();
 		}
@@ -372,28 +379,38 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 			// new in 1.1 full vars table copy with info_vars;
 			int deviceVersion = deviceManager.getDeviceVersion();
 			CommandName cmdName = cmd.getCommandName();
-			int id = new Integer(cmd.getArgu0());
-			int bitType = new Integer(cmd.getArgu1());
-			int idxA = new Integer(cmd.getArgu2());
-			int idxB = new Integer(cmd.getArgu3());
-			int maxValue = new Integer(cmd.getArgu4());
-			int bits = new Integer(cmd.getArgu5());
+			Integer id = new Integer(cmd.getArgu0());
+			Integer bitType = new Integer(cmd.getArgu1());
+			Integer idxA = new Integer(cmd.getArgu2());
+			Integer idxB = new Integer(cmd.getArgu3());
+			Long maxValue = new Long(cmd.getArgu4());
+			Integer bits = new Integer(cmd.getArgu5());
 			//int defaultValue = new Integer(cmd.getArgu6());
+			
+			// fill new meta data per connection
+			deviceManager.setCommandNameMeta(CommandNameMeta.ID.toValue(cmdName,id));
+			deviceManager.setCommandNameMeta(CommandNameMeta.BIT_TYPE.toValue(cmdName,bitType));
+			deviceManager.setCommandNameMeta(CommandNameMeta.BITS.toValue(cmdName,bits));
+			deviceManager.setCommandNameMeta(CommandNameMeta.MAX_VALUE.toValue(cmdName,maxValue));
 			
 			CommandNameVersionFactory.configCommandId(deviceVersion, cmdName, id);
 			CommandNameVersionFactory.configCommandBitType(deviceVersion, cmdName, bitType);
 			CommandNameVersionFactory.configCommandBits(deviceVersion, cmdName, bits);
 			CommandNameVersionFactory.configCommandMax(deviceVersion, cmdName, maxValue);
 			if ((bits & 8)==0) { // no map
+				deviceManager.setCommandNameMeta(CommandNameMeta.MAP_INDEX.toValue(cmdName,true));
 				CommandNameVersionFactory.configCommandMapIndex(deviceVersion, cmdName, id);
 			}
 			if ((bits & 32)>0) { // is trig
+				deviceManager.setCommandNameMeta(CommandNameMeta.MAP_INDEX_TRIGGER.toValue(cmdName,true));
 				CommandNameVersionFactory.configCommandMaxIndexTrigger(deviceVersion, cmdName, true);
 			}
 			if (idxA>0) {
+				deviceManager.setCommandNameMeta(CommandNameMeta.MAX_INDEX_A.toValue(cmdName,idxA));
 				CommandNameVersionFactory.configCommandMaxIndexA(deviceVersion, cmdName, idxA);
 			}
 			if (idxB>0) {
+				deviceManager.setCommandNameMeta(CommandNameMeta.MAX_INDEX_B.toValue(cmdName,idxB));
 				CommandNameVersionFactory.configCommandMaxIndexB(deviceVersion, cmdName, idxB);
 			}
 			return;

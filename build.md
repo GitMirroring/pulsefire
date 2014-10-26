@@ -3,7 +3,7 @@
 
 ## Requirements
 
-* java sdk 1.6 or higher.
+* java sdk 1.7 or higher.
 * maven 3 or higher.
 * make/avr-gcc (apt-get install make gcc-avr avr-libc avrdude)
 * for launch4j build on 64b os get ia32-libs installed.
@@ -54,11 +54,7 @@ cat < /dev/ttyACM0
 ## Test Flash code manual
 
 cd project-root/;
-java -Djava.library.path=TODOpulsefire-lib/pulsefire-rxtx/pulsefire-rxtx-linux-x86_64/src/main/jni/ \
-	-cp "pulsefire-java/pulsefire-device-flash/target/pulsefire-device-flash-1.0.5-SNAPSHOT.jar:pulsefire-java/pulsefire-rxtx/pulsefire-rxtx-lib/target/pulsefire-rxtx-lib-1.0.5-SNAPSHOT.jar" \
-	oorg.nongnu.pulsefire.lib.avr.flash.FlashManager \
-	-P /dev/ttyACM0 -c arduino -f pulsefire-chip/src/main/c/build/atmega328p-007/pulsefire.hex
-
+FIXME
 
 ## Change pom.xml versions
 
@@ -94,15 +90,6 @@ mvn versions:display-dependency-updates|grep ">"|uniq;
 * Import the other modules by Import -> Maven/ Excisting maven projects and the select the git working dir.
 
 - Goto pulsefire-device-ui and open class PulseFireUI.
-- Run PulseFireUI it will start and give two warnings;
-[WARNING] Could not load build info impl fallback to local one.
-This is not fatal it only is for the build into in the title of frame and will go away
-after doing a package or install of pulsefire project.
-[WARNING] Could not init serial lib: gnu.io.CommPortIdentifier
-To fix goto the eclipse "Run configurations" and select the PulseFireUI one.
-Goto Arguments tab panel and fill in the program arguments
-"-jni-cp" (without quotes)
-And fill in the VM arguments;
-"-Djava.library.path=." (without quotes)
-Then apply and run and pulsefire should connect to serial correctly. 
+- Run PulseFireUI
+ 
 

@@ -62,12 +62,9 @@ import org.nongnu.pulsefire.device.ui.pull.PulseFireTimeData;
 import org.nongnu.pulsefire.device.ui.pull.UpdatePwmData;
 import org.nongnu.pulsefire.device.ui.time.EventTimeManager;
 import org.nongnu.pulsefire.device.ui.time.EventTimeTrigger;
-import org.nongnu.pulsefire.lib.rxtx.RXTXNative;
-import org.nongnu.pulsefire.lib.rxtx.RXTXNative.DefaultPhasedBootIntegration;
-
 
 /**
- * PulseFire application
+ * PulseFireUI application
  * 
  * @author Willem Cazander
  */
@@ -156,18 +153,6 @@ public class PulseFireUI extends SingleFrameApplication {
 					fullScreen = true;
 				}
 			}
-			
-			RXTXNative.defaultPhasedBoot(new File("."),new DefaultPhasedBootIntegration() {
-				@Override
-				public void showAndExit(String message) {
-					JOptionPane.showMessageDialog(null, message, "RXTXNative Error", JOptionPane.ERROR_MESSAGE);
-					System.exit(1);
-				}
-				@Override
-				public void log(String message) {
-					logger.info(message);
-				}
-			});
 			
 			settingsManager = new PulseFireUISettingManager(getContext());
 			settingsManager.loadSettings();

@@ -23,9 +23,11 @@
 
 package org.nongnu.pulsefire.lib.flash.avr.avr;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+
+import jssc.SerialPortException;
+import jssc.SerialPortTimeoutException;
 
 import org.nongnu.pulsefire.lib.flash.avr.FlashControllerConfig;
 import org.nongnu.pulsefire.lib.flash.avr.FlashException;
@@ -68,40 +70,41 @@ public class Stk500v2Controller extends AbstractStk500Controller {
 	}
 	
 	@Override
-	protected FlashMessage sendFlashMessage(FlashMessage message,StringBuilder buf) throws IOException {
+	protected FlashMessage readFlashMessage(FlashMessage message,StringBuilder buf) throws SerialPortException, SerialPortTimeoutException {
 		if (logDebug) {
 			logMessage("Send data: "+buf+" ("+Stk500v2Command.valueOfToken(message.getRequest().get(5))+")");
 		}
 		
 		int timeout = 500;
-		while(input.available()==0) {
-			timeout--;
-			if (timeout==0) {
-				throw new IOException("timeout on read.");
-			}
-			try {
-				Thread.sleep(10);
-			} catch (InterruptedException e) {
-			}
-		}
+//		while(input.available()==0) {
+//			timeout--;
+//			if (timeout==0) {
+//				throw new IOException("timeout on read.");
+//			}
+//			try {
+//				Thread.sleep(10);
+//			} catch (InterruptedException e) {
+//			}
+//		}
 		
-		int msgStart = input.read();
+		int msgStart = new Byte(serialPort.readBytes(1,timeout)[0]).intValue(); // FIXME: made patch for jssc
 		if (msgStart!=Stk500v2Command.MESSAGE_START.getToken()) {
-			throw new IOException("got no message_start but: "+msgStart);
+			throw new IllegalStateException("got no message_start but: "+msgStart);
 		}
-		int msgNum = input.read();
+		int msgNum = new Byte(serialPort.readBytes(1,timeout)[0]).intValue();
 		if (msgNum>256) {
-			throw new IOException("to large message number: "+msgNum);
+			throw new IllegalStateException("to large message number: "+msgNum);
 		}
 		
-		int sizeH = input.read();
-		int sizeL = input.read();
-		int size = sizeL + (sizeH<<8) + 1;
+		int sizeH = new Byte(serialPort.readBytes(1,timeout)[0]).intValue();
+		int sizeL = new Byte(serialPort.readBytes(1,timeout)[0]).intValue();
+		int responseSize = sizeL + (sizeH<<8) + 1;
+		
+		byte[] serialData = serialPort.readBytes(responseSize, timeout);
 		buf = new StringBuilder(30);
-		for (int i=0;i<size;i++) {
-			int data = input.read();
-			message.getResponse().add(data);
-			
+		
+		for (byte data:serialData) {
+			message.getResponse().add(new Byte(data).intValue());
 			String hex = Integer.toHexString(data);
 			if (hex.length()==1) {
 				hex = "0"+hex;
@@ -111,15 +114,14 @@ public class Stk500v2Controller extends AbstractStk500Controller {
 			}
 			buf.append(hex);
 		}
-		int checksum = input.read();
-		
+		int checksum = new Byte(serialPort.readBytes(1,timeout)[0]).intValue();
 		if (logDebug) {
 			logMessage("Read data: "+buf+" sum: "+checksum);
 		}
 		return message;
 	}
 	
-	protected void flashSafe(FlashControllerConfig flashControllerConfig) throws IOException,FlashException {
+	protected void flashSafe(FlashControllerConfig flashControllerConfig) throws FlashException, SerialPortException,SerialPortTimeoutException {
 		if (flashControllerConfig==null) {
 			throw new FlashException("Can't flash with null config.");
 		}
@@ -127,7 +129,7 @@ public class Stk500v2Controller extends AbstractStk500Controller {
 		logConfig(flashControllerConfig);
 		connectPort(flashControllerConfig);
 		logDebug = flashControllerConfig.isLogDebug();
-		if (output==null) {
+		if (serialPort==null) {
 			return;
 		}
 		progress = 1;

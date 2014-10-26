@@ -87,10 +87,10 @@ import org.nongnu.pulsefire.device.ui.JComponentFactory;
 import org.nongnu.pulsefire.device.ui.PulseFireUI;
 import org.nongnu.pulsefire.device.ui.PulseFireUISettingKeys;
 import org.nongnu.pulsefire.device.ui.SpringLayoutGrid;
+import org.nongnu.pulsefire.lib.flash.FlashManager;
 import org.nongnu.pulsefire.lib.flash.avr.FlashControllerConfig;
 import org.nongnu.pulsefire.lib.flash.avr.FlashHexReader;
 import org.nongnu.pulsefire.lib.flash.avr.FlashLogListener;
-import org.nongnu.pulsefire.lib.flash.avr.FlashManager;
 import org.nongnu.pulsefire.lib.flash.avr.FlashProgramController;
 
 /**

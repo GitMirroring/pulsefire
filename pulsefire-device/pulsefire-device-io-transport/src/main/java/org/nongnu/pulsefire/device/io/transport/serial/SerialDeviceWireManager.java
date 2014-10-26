@@ -23,18 +23,16 @@
 
 package org.nongnu.pulsefire.device.io.transport.serial;
 
-import gnu.io.CommPortIdentifier;
-import gnu.io.NoSuchPortException;
-import gnu.io.PortInUseException;
-import gnu.io.SerialPort;
-import gnu.io.UnsupportedCommOperationException;
-
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Enumeration;
+import java.util.Arrays;
 import java.util.List;
 import java.util.TooManyListenersException;
 import java.util.logging.Logger;
+
+import jssc.SerialPort;
+import jssc.SerialPortException;
+import jssc.SerialPortList;
 
 import org.nongnu.pulsefire.device.io.protocol.Command;
 import org.nongnu.pulsefire.device.io.protocol.CommandName;
@@ -51,7 +49,8 @@ import org.nongnu.pulsefire.device.io.transport.DeviceWireManager;
 public class SerialDeviceWireManager extends AbstractDeviceWireManager {
 
 	private Logger logger = null;
-	private SerialDeviceWireThread serialThread = null; 
+	private SerialDeviceWireThread serialThread = null;
+	
 	public SerialDeviceWireManager() {
 		logger = Logger.getLogger(SerialDeviceWireManager.class.getName());
 	}
@@ -60,43 +59,27 @@ public class SerialDeviceWireManager extends AbstractDeviceWireManager {
 	public List<String> getDevicePorts() {
 		List<String> result = new ArrayList<String>(10);
 		try {
-			Enumeration<?> e = CommPortIdentifier.getPortIdentifiers();
-			while(e.hasMoreElements()) {
-				CommPortIdentifier cpi = (CommPortIdentifier)e.nextElement();
-				if(cpi.getPortType()==CommPortIdentifier.PORT_SERIAL) {
-					result.add(cpi.getName());
-				}
-			}
+			result.addAll(Arrays.asList(SerialPortList.getPortNames())); // mm open ports to check.
 		} catch (Throwable e) { // missing lib in jvm path...so no ports
 			logger.warning("CommError: "+e.getMessage());
 		}
 		logger.info("Total ports found: "+result.size());
 		return result;
 	}
-
+	
 	@Override
-	public boolean connect(String port) throws NoSuchPortException, PortInUseException, UnsupportedCommOperationException, IOException, InterruptedException, TooManyListenersException {
-
+	public boolean connect(String port) throws IOException, InterruptedException, TooManyListenersException, SerialPortException {
 		if (isConnected()) {
 			disconnect(false);
 		}
 		long startTime = System.currentTimeMillis();
-		//sendCommandQueue.clear();
-		connectPhase = "Opening port";connectProgress = 1;
-		// This does the System rescanning, so HOT usb remove and plugin-in can be supported.
-		Enumeration<?> e = CommPortIdentifier.getPortIdentifiers();
-		while (e.hasMoreElements()) {
-			CommPortIdentifier o = (CommPortIdentifier)e.nextElement();
-			logger.finer("Rescan port: "+o.getName());
-		}
-		
 		boolean done = false;
+		connectPhase = "Opening port";connectProgress = 1;
 		try {
 			// Get the commport and config it.
-			CommPortIdentifier cpi = CommPortIdentifier.getPortIdentifier(port);
-			SerialPort serialPort = (SerialPort) cpi.open("PulseFire", 2000); // timeout of 2seconds
-			serialPort.setSerialPortParams(115200,SerialPort.DATABITS_8,SerialPort.STOPBITS_1,SerialPort.PARITY_NONE);
-			serialPort.setFlowControlMode(SerialPort.FLOWCONTROL_NONE);
+			SerialPort serialPort = new SerialPort(port);
+			serialPort.openPort();
+			serialPort.setParams(SerialPort.BAUDRATE_115200, SerialPort.DATABITS_8, SerialPort.STOPBITS_1, SerialPort.PARITY_NONE);
 			
 			// Create and start backend thread for serial communication.
 			connectPhase = "Start IO thread";connectProgress = 2;

@@ -21,7 +21,7 @@
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-package org.nongnu.pulsefire.lib.flash.avr;
+package org.nongnu.pulsefire.lib.flash;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -30,6 +30,10 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import org.nongnu.pulsefire.lib.flash.avr.FlashControllerConfig;
+import org.nongnu.pulsefire.lib.flash.avr.FlashHexReader;
+import org.nongnu.pulsefire.lib.flash.avr.FlashLogListener;
+import org.nongnu.pulsefire.lib.flash.avr.FlashProgramController;
 import org.nongnu.pulsefire.lib.flash.avr.avr.Stk500Controller;
 import org.nongnu.pulsefire.lib.flash.avr.avr.Stk500v2Controller;
 import org.nongnu.pulsefire.lib.flash.avr.avrdude.AvrdudeController;

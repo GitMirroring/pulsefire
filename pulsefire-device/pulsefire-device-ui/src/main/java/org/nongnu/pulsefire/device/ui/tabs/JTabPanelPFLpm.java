@@ -64,10 +64,12 @@ import javax.swing.table.AbstractTableModel;
 
 import org.nongnu.pulsefire.device.io.protocol.Command;
 import org.nongnu.pulsefire.device.io.protocol.CommandName;
+import org.nongnu.pulsefire.device.io.protocol.CommandNameMeta;
 import org.nongnu.pulsefire.device.io.protocol.CommandVariableType;
 import org.nongnu.pulsefire.device.io.transport.DeviceCommandListener;
 import org.nongnu.pulsefire.device.io.transport.DeviceConnectListener;
 import org.nongnu.pulsefire.device.io.transport.DeviceData;
+import org.nongnu.pulsefire.device.io.transport.DeviceWireManager;
 import org.nongnu.pulsefire.device.ui.JComponentEnableStateListener;
 import org.nongnu.pulsefire.device.ui.JComponentFactory;
 import org.nongnu.pulsefire.device.ui.PulseFireUI;
@@ -85,6 +87,7 @@ import org.nongnu.pulsefire.device.ui.time.EventTimeTrigger;
  */
 public class JTabPanelPFLpm extends AbstractFireTabPanel implements ActionListener, TableModelListener, DeviceCommandListener, PulseFireUISettingListener, DeviceConnectListener {
 
+	private final DeviceWireManager deviceManager;
 	private JTable tuneStepTable = null;
 	private JTable tuneResultTable = null;
 	private LpmTuneStepTableModel tuneStepModel = null;
@@ -130,6 +133,7 @@ public class JTabPanelPFLpm extends AbstractFireTabPanel implements ActionListen
 	}
 	
 	public JTabPanelPFLpm() {
+		deviceManager = PulseFireUI.getInstance().getDeviceManager();
 		stepFields = CommandName.decodeCommandList(PulseFireUI.getInstance().getSettingsManager().getSettingString(PulseFireUISettingKeys.LPM_RESULT_FIELDS));
 		tuneCommandSteps = new ArrayList<LpmCommandStep>(4000);
 		
@@ -155,8 +159,8 @@ public class JTabPanelPFLpm extends AbstractFireTabPanel implements ActionListen
 		getJPanel().add(wrap);
 		
 		PulseFireUI.getInstance().getEventTimeManager().addEventTimeTriggerConnected(new EventTimeTrigger("LpmStateCheck", new LpmStateCheck(), 200));
-		PulseFireUI.getInstance().getDeviceManager().addDeviceCommandListener(CommandName.adc_value, this);
-		PulseFireUI.getInstance().getDeviceManager().addDeviceConnectListener(this);
+		deviceManager.addDeviceCommandListener(CommandName.adc_value, this);
+		deviceManager.addDeviceConnectListener(this);
 		PulseFireUI.getInstance().getSettingsManager().addSettingListener(PulseFireUISettingKeys.LPM_RESULT_FIELDS,this);
 	}
 	
@@ -758,7 +762,11 @@ public class JTabPanelPFLpm extends AbstractFireTabPanel implements ActionListen
 				return;
 			} else  if (stepCommandBox.equals(e.getSource()) && stepCommandBox.getSelectedIndex()!=-1) {
 				CommandName cn = (CommandName)stepCommandBox.getSelectedItem();
-				if (cn.isIndexedA()) {
+				
+				
+				//deviceManager.getCommandNameMeta(cn,CommandNameMeta.MAX_INDEX_A).getValue();
+				
+				if (deviceManager.isMetaIndexA(cn)) {
 					stepCommandIndexBox.removeAllItems();
 					for (int i=0;i<cn.getMaxIndexA();i++) {
 						stepCommandIndexBox.addItem(i);

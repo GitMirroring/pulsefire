@@ -33,7 +33,11 @@ import java.util.logging.Logger;
 
 import org.nongnu.pulsefire.device.io.protocol.Command;
 import org.nongnu.pulsefire.device.io.protocol.CommandName;
+import org.nongnu.pulsefire.device.io.protocol.CommandNameMeta;
+import org.nongnu.pulsefire.device.io.protocol.CommandNameMeta.MetaType;
 import org.nongnu.pulsefire.device.io.protocol.CommandNameVersionFactory;
+import org.nongnu.pulsefire.device.io.protocol.CommandNameMeta.MetaValue;
+import org.nongnu.pulsefire.device.io.protocol.CommandNameMeta.MetaValueHolder;
 
 /**
  * AbstractDeviceWireManager implements most DeviceWireManager functions.
@@ -55,6 +59,7 @@ abstract public class AbstractDeviceWireManager implements DeviceWireManager {
 	protected int totalErrors = 0;
 	protected long totalCmdTx = 0;
 	protected long totalCmdRx = 0;
+	private final Map<CommandName,Map<MetaType,Object>> metaData;
 	
 	public AbstractDeviceWireManager() {
 		sendCommandQueue = new LinkedBlockingQueue<DeviceCommandRequest>();
@@ -63,6 +68,7 @@ abstract public class AbstractDeviceWireManager implements DeviceWireManager {
 		dataListeners = new ArrayList<DeviceDataListener>(3);
 		connectListeners = new ArrayList<DeviceConnectListener>(30);
 		deviceData = new DeviceData();
+		metaData = new HashMap<CommandName,Map<MetaType,Object>>();
 	}
 	
 	@Override
@@ -285,5 +291,59 @@ abstract public class AbstractDeviceWireManager implements DeviceWireManager {
 	 */
 	public long getTotalCmdRx() {
 		return totalCmdRx;
+	}
+	
+	public void setCommandNameMeta(MetaValueHolder<?> metaValue) {
+		Map<MetaType,Object> commandMetaData = metaData.get(metaValue.getCommandName());
+		if (commandMetaData==null) {
+			commandMetaData = new HashMap<MetaType,Object>();
+			metaData.put(metaValue.getCommandName(), commandMetaData);
+		}
+		commandMetaData.put(metaValue.getType(),metaValue.getValue());
+	}
+	
+	@SuppressWarnings("unchecked")
+	public <T> MetaValueHolder<T> getCommandNameMeta(CommandName cmdName,MetaValue<T> metaValue) {
+		Map<MetaType,Object> commandMetaData = metaData.get(cmdName);
+		if (commandMetaData==null) {
+			return metaValue.toValue(cmdName,null);
+		}
+		Object value = commandMetaData.get(metaValue.getType());
+		return metaValue.toValue(cmdName,(T) value);
+	}
+	
+	@Override
+	public int getMetaId(CommandName cmdName) {
+		return getCommandNameMeta(cmdName,CommandNameMeta.ID).getValue();
+	}
+	
+	@Override
+	public int getMetaMaxIndexA(CommandName cmdName) {
+		return getCommandNameMeta(cmdName,CommandNameMeta.MAX_INDEX_A).getValue();
+	}
+	
+	@Override
+	public int getMetaMaxIndexB(CommandName cmdName) {
+		return getCommandNameMeta(cmdName,CommandNameMeta.MAX_INDEX_B).getValue();
+	}
+	
+	@Override
+	public boolean isMetaMapIndexTrigger(CommandName cmdName) {
+		return getCommandNameMeta(cmdName,CommandNameMeta.MAP_INDEX_TRIGGER).getValue();
+	}
+	
+	@Override
+	public boolean isMetaIndexA(CommandName cmdName) {
+		return getMetaMaxIndexA(cmdName)!=-1;
+	}
+	
+	@Override
+	public boolean isMetaIndexB(CommandName cmdName) {
+		return getMetaMaxIndexB(cmdName)!=-1;
+	}
+	
+	@Override
+	public boolean isMetaMapIndex(CommandName cmdName) {
+		return getCommandNameMeta(cmdName,CommandNameMeta.MAP_INDEX).getValue();
 	}
 }

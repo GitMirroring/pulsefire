@@ -23,14 +23,11 @@
 
 package org.nongnu.pulsefire.lib.flash.avr.avr;
 
-import gnu.io.CommPortIdentifier;
-import gnu.io.SerialPort;
-
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
-import java.io.IOException;
-import java.util.Enumeration;
 import java.util.logging.Logger;
+
+import jssc.SerialPort;
+import jssc.SerialPortException;
+import jssc.SerialPortTimeoutException;
 
 import org.nongnu.pulsefire.lib.flash.avr.AbstractFlashProgramController;
 import org.nongnu.pulsefire.lib.flash.avr.FlashControllerConfig;
@@ -44,15 +41,14 @@ import org.nongnu.pulsefire.lib.flash.avr.FlashException;
 abstract public class AbstractStk500Controller extends AbstractFlashProgramController {
 
 	protected Logger logger = null;
-	private SerialPort serialPort = null;
-	protected BufferedInputStream input = null;
-	protected BufferedOutputStream output = null;
+	protected SerialPort serialPort = null;
+	//static private final String SERIAL_CHARSET = "US-ASCII";
 	
 	public AbstractStk500Controller() {
 		logger = Logger.getLogger(AbstractStk500Controller.class.getName());
 	}
 	
-	public FlashMessage sendFlashMessage(FlashMessage message) throws IOException {
+	public FlashMessage sendFlashMessage(FlashMessage message) throws SerialPortException,SerialPortTimeoutException {
 		if (message==null) {
 			throw new NullPointerException("Can't send null message");
 		}
@@ -61,8 +57,11 @@ abstract public class AbstractStk500Controller extends AbstractFlashProgramContr
 		}
 		StringBuilder buf = new StringBuilder(30);
 		for (Integer data:message.getRequest()) {
-			output.write(data);
-			output.flush();
+			
+			serialPort.writeInt(data);
+			//serialPort.writeString("\n",SERIAL_CHARSET);
+			//output.write(data);
+			//output.flush();
 			
 			String hex = Integer.toHexString(data);
 			if (hex.length()==1) {
@@ -73,14 +72,14 @@ abstract public class AbstractStk500Controller extends AbstractFlashProgramContr
 			}
 			buf.append(hex);
 		}
-		output.flush();
-		return sendFlashMessage(message,buf);
+		//output.flush();
+		return readFlashMessage(message,buf);
 	}
-	abstract protected FlashMessage sendFlashMessage(FlashMessage message,StringBuilder buf) throws IOException;
+	abstract protected FlashMessage readFlashMessage(FlashMessage message,StringBuilder buf) throws SerialPortException,SerialPortTimeoutException;
 	abstract protected void prepareMessagePrefix(FlashMessage msg,FlashCommandToken command);
 	abstract protected void prepareMessagePostfix(FlashMessage msg,FlashCommandToken command);
 	
-	public FlashMessage doFlashCommand(FlashCommandToken command,Integer...param) throws IOException {
+	public FlashMessage doFlashCommand(FlashCommandToken command,Integer...param) throws SerialPortException,SerialPortTimeoutException {
 		FlashMessage msg = new FlashMessage();
 		prepareMessagePrefix(msg,command);
 		for (Integer data:param) {
@@ -90,8 +89,9 @@ abstract public class AbstractStk500Controller extends AbstractFlashProgramContr
 		return sendFlashMessage(msg);
 	}
 	
-	protected void rebootDevice() {
+	protected void rebootDevice() throws SerialPortException {
 		logMessage("Reboot device.");
+		
 		serialPort.setRTS(false);
 		serialPort.setDTR(false);
 		try {
@@ -112,49 +112,27 @@ abstract public class AbstractStk500Controller extends AbstractFlashProgramContr
 		if (serialPort==null) {
 			return;
 		}
-		if (input==null) {
-			return;
-		}
 		try {
-			output.close();
-		} catch (IOException e) {
-			logger.warning("Could not close: "+e.getMessage());
-		}
-		try {
-			input.close();
-		} catch (IOException e) {
-			logger.warning("Could not close: "+e.getMessage());
-		}
-		try {
-			serialPort.close();
+			serialPort.closePort();
 		} catch (Exception e) {
 			logger.warning("Could not close: "+e.getMessage());
 		}
-		output = null;
-		input = null;
 		serialPort = null;
 		logMessage("Disconnected from port.");
 	}
 	
 	protected void connectPort(FlashControllerConfig flashControllerConfig) throws FlashException {
-		Enumeration<?> e = CommPortIdentifier.getPortIdentifiers();
-		while (e.hasMoreElements()) {
-			CommPortIdentifier port = (CommPortIdentifier)e.nextElement();
-			logMessage("port list: "+port.getName());// always reloop the ports before opening.
-		}
 		try {
-			CommPortIdentifier cpi = CommPortIdentifier.getPortIdentifier(flashControllerConfig.getPort());
-			serialPort = (SerialPort) cpi.open("FlashManager", 2000);
-			serialPort.setSerialPortParams(115200,SerialPort.DATABITS_8,SerialPort.STOPBITS_1,SerialPort.PARITY_NONE);
+			serialPort = new SerialPort(flashControllerConfig.getPort());
+			serialPort.openPort();
+			serialPort.setParams(SerialPort.BAUDRATE_115200, SerialPort.DATABITS_8, SerialPort.STOPBITS_1, SerialPort.PARITY_NONE);
 			serialPort.setFlowControlMode(SerialPort.FLOWCONTROL_NONE); 
-			input = new BufferedInputStream(serialPort.getInputStream());
-			output = new BufferedOutputStream(serialPort.getOutputStream());
-			logMessage("Connected to port: "+serialPort.getName());		
-		} catch (Exception e1) {
+			logMessage("Connected to port: "+serialPort.getPortName());		
+		} catch (SerialPortException e1) {
 			throw new FlashException("Error while connect to port: "+e1.getMessage(),e1);
 		}
 	}
-
+	
 	protected void logConfig(FlashControllerConfig flashControllerConfig) {
 		logMessage("Flash port: "+flashControllerConfig.getPort());
 		logMessage("Flash data size: "+flashControllerConfig.getFlashData().length);
@@ -162,18 +140,18 @@ abstract public class AbstractStk500Controller extends AbstractFlashProgramContr
 		logMessage("Flash verify: "+flashControllerConfig.isFlashVerify());
 	}
 	
-	abstract protected void flashSafe(FlashControllerConfig flashControllerConfig) throws IOException,FlashException;
+	abstract protected void flashSafe(FlashControllerConfig flashControllerConfig) throws FlashException,SerialPortException,SerialPortTimeoutException;
 	
 	protected void flashSafeDisconnect(FlashControllerConfig flashControllerConfig) {
 		// hook point for clean up.
 	}
 	
-	public void flash(FlashControllerConfig flashControllerConfig) throws IOException,FlashException {
+	public void flash(FlashControllerConfig flashControllerConfig) throws FlashException {
 		try {
 			flashSafe(flashControllerConfig);
-		} catch (IOException ie) {
-			logMessage("IOError: "+ie.getMessage());
-			throw ie;
+		//} catch (IOException ie) {
+		//	logMessage("IOError: "+ie.getMessage());
+		//	throw ie;
 		} catch (FlashException flashException) {
 			logMessage("Error: "+flashException.getMessage());
 			throw flashException;

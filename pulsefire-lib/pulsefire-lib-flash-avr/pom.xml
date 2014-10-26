@@ -11,9 +11,9 @@
 	<description>Java api to flash avr devices from hex data.</description>
 	<dependencies>
 		<dependency>
-			<groupId>org.nongnu.pulsefire.lib</groupId>
-			<artifactId>pulsefire-lib-rxtx</artifactId>
-			<version>${project.version}</version>
+			<groupId>org.scream3r</groupId>
+			<artifactId>jssc</artifactId>
+			<version>${jssc.version}</version>
 		</dependency>
 	</dependencies>
 </project>

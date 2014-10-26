@@ -23,9 +23,11 @@
 
 package org.nongnu.pulsefire.lib.flash.avr.avr;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+
+import jssc.SerialPortException;
+import jssc.SerialPortTimeoutException;
 
 import org.nongnu.pulsefire.lib.flash.avr.FlashControllerConfig;
 import org.nongnu.pulsefire.lib.flash.avr.FlashException;
@@ -45,57 +47,47 @@ public class Stk500Controller extends AbstractStk500Controller {
 	protected void prepareMessagePostfix(FlashMessage msg,FlashCommandToken command) {
 		msg.addRequestCommand(Stk500Command.CRC_EOP);
 	}
-	protected FlashMessage sendFlashMessage(FlashMessage message,StringBuilder buf) throws IOException {
+	protected FlashMessage readFlashMessage(FlashMessage message,StringBuilder buf) throws SerialPortException, SerialPortTimeoutException {
 		if (logDebug) {
 			logMessage("Send data: "+buf+" ("+Stk500Command.valueOfToken(message.getRequest().get(0))+")");
 		}
 		
+		// TODO: check again with jssc and remove;
 		try { // This sleep is needed for windows flashing to work correctly.
 			Thread.sleep(15); // (note: it worked when logDebug was enabled)
 		} catch (InterruptedException e) {
 		}
 		
 		int timeout = 500;
-		while(input.available()==0) {
-			timeout--;
-			if (timeout==0) {
-				throw new IOException("timeout on read.");
-			}
-			try {
-				Thread.sleep(10);
-			} catch (InterruptedException e) {
-			}
-		}
+//		while(input.available()==0) {
+//			timeout--;
+//			if (timeout==0) {
+//				throw new IOException("timeout on read.");
+//			}
+//			try {
+//				Thread.sleep(10);
+//			} catch (InterruptedException e) {
+//			}
+//		}
 		
 		int responseSize = 2;
 		if (message.getRequest().get(0) == Stk500Command.STK_GET_PARAMETER.getToken()) {
-			responseSize = 3; // extra read
+			responseSize++; // extra read
 		}
 		if (message.getRequest().get(0) == Stk500Command.STK_UNIVERSAL.getToken()) {
-			responseSize = 3; // extra read
+			responseSize++; // extra read
 		}
 		if (message.getRequest().get(0) == Stk500Command.STK_READ_SIGN.getToken()) {
-			responseSize = 4; // extra read
+			responseSize += 2; // extra read
 		}
 		if (message.getRequest().get(0) == Stk500Command.STK_READ_PAGE.getToken()) {
-			responseSize = 0x80+2; // extra read
+			responseSize += 0x80; // extra read
 		}
+		byte[] serialData = serialPort.readBytes(responseSize, timeout);
 		buf = new StringBuilder(30);
-		for (int i=0;i<responseSize;i++) {
-		//while (true) {
-			timeout = 500;
-			while(input.available()==0) {
-				timeout--;
-				if (timeout==0) {
-					throw new IOException("timeout on read.");
-				}
-				try {
-					Thread.sleep(10);
-				} catch (InterruptedException e) {
-				}
-			}
-			int data = input.read();
-			message.getResponse().add(data);
+		
+		for (byte data:serialData) {
+			message.getResponse().add(new Byte(data).intValue());
 			
 			String hex = Integer.toHexString(data);
 			if (hex.length()==1) {
@@ -105,10 +97,6 @@ public class Stk500Controller extends AbstractStk500Controller {
 				hex = hex.substring(6);
 			}
 			buf.append(hex);
-			
-			//if (data == Stk500Command.STK_OK.getToken()) {
-			//	break; // end of response
-			//}
 		}
 		if (logDebug) {
 			logMessage("Read data: "+buf);
@@ -116,8 +104,7 @@ public class Stk500Controller extends AbstractStk500Controller {
 		return message;
 	}
 	
-	
-	protected void flashSafe(FlashControllerConfig flashControllerConfig) throws IOException,FlashException {
+	protected void flashSafe(FlashControllerConfig flashControllerConfig) throws FlashException, SerialPortException,SerialPortTimeoutException {
 		if (flashControllerConfig==null) {
 			throw new FlashException("Can't flash with null config.");
 		}
@@ -125,7 +112,7 @@ public class Stk500Controller extends AbstractStk500Controller {
 		logConfig(flashControllerConfig);
 		connectPort(flashControllerConfig);
 		logDebug = flashControllerConfig.isLogDebug();
-		if (output==null) {
+		if (serialPort==null) {
 			return;
 		}
 		progress = 1;
