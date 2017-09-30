@@ -81,7 +81,7 @@
 		<!-- Build non-maven plugin versions -->
 		<launch4j-maven-plugin.version>1.5.2</launch4j-maven-plugin.version>
 		<findbugs-maven-plugin.version>3.0.0</findbugs-maven-plugin.version>
-		<cobertura-maven-plugin.version>2.5.2</cobertura-maven-plugin.version>
+		<cobertura-maven-plugin.version>2.6</cobertura-maven-plugin.version>
 		<taglist-maven-plugin.version>2.4</taglist-maven-plugin.version>
 		<docbkx-maven-plugin.version>2.0.14</docbkx-maven-plugin.version>
 
