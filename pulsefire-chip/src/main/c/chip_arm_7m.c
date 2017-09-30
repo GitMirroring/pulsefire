@@ -47,10 +47,6 @@ void Chip_delayU(uint16_t delay) {
 void Chip_sei(void) {
 }
 
-uint32_t Chip_free_ram(void) {
-	return ZERO;
-}
-
 const char* Chip_cpu_type(void) {
 	return pmChipCPUTypeArm7m;
 }

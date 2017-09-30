@@ -63,7 +63,6 @@ void Chip_reset(void);
 void Chip_delay(uint16_t delay);
 void Chip_delayU(uint16_t delay);
 void Chip_sei(void);
-uint32_t Chip_free_ram(void);
 const char* Chip_cpu_type(void);
 uint32_t Chip_centi_secs(void);
 

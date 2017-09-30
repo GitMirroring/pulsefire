@@ -272,7 +272,7 @@ extern const char pmDataMALFire[];
 extern const char pmChipVersion[];
 extern const char pmChipConfMax[];
 extern const char pmChipConfSize[];
-extern const char pmChipFreeSram[];
+extern const char pmChipDataSize[];
 extern const char pmChipCPUFreq[];
 extern const char pmChipCPUType[];
 extern const char pmChipCPUTypeAvr[];

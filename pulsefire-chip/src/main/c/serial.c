@@ -230,20 +230,8 @@ void cmd_print_info_chip(void) {
 	Serial_printDec(CHIP_EEPROM_SIZE);
 	Serial_println();
 
-	Serial_printCharP(pmChipFreeSram);
-	Serial_print(CMD_EQUALS);
-	u32toa(Chip_free_ram(),pf_data.unpstr_buff);
-	Serial_printChar(pf_data.unpstr_buff);
-	Serial_print(' ');
-	Serial_printDec(sizeof(pf_data));
-	Serial_print(' ');
-	Serial_printDec(sizeof(pf_conf));
-	Serial_println();
-
-
-
 	cmd_print_info_value_long(pmChipConfSize,        sizeof(pf_conf_struct));
-	//cmd_print_info_value_long(pmChipFreeSram,        Chip_free_ram());
+	cmd_print_info_value_long(pmChipDataSize,        sizeof(pf_data_struct));
 	cmd_print_info_value_long(pmChipCPUFreq,         F_CPU);
 	Serial_println_get_P2(pmChipCPUType,             Chip_cpu_type());
 	Serial_println_get_P2(pmChipName,                pmChipNameStr);

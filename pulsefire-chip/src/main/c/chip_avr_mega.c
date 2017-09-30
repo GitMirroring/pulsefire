@@ -132,16 +132,6 @@ Pin#	I/O		DEFAULT		SPI			LCD			LCD+SPI		PulseFire
 
 
 // Prototype and function for specific c init location.
-void SRAM_init(void) __attribute__((naked)) __attribute__ ((section (".init1")));
-void SRAM_init(void) {
-	uint8_t *p; // Break into the C startup so I can clear SRAM to
-	uint16_t i; // known values making it easier to see how it is used
-	for (i=0x100; i < RAMEND; i++) {
-		p = (uint8_t *)i; *p = 0x5A;
-	}
-}
-
-// Prototype and function for specific c init location.
 void wdt_init(void) __attribute__((naked)) __attribute__((section(".init3")));
 void wdt_init(void) {
 	MCUSR = ZERO;
@@ -349,19 +339,6 @@ void Chip_delayU(uint16_t delay) {
 
 void Chip_sei(void) {
 	sei();
-}
-
-uint32_t Chip_free_ram(void) {
-	uint32_t free_ram = ZERO;
-	uint8_t *p;
-	uint16_t i;
-	for (i=RAMEND;i>0x100;i--) {
-		p = (uint8_t *) i;
-		if (*p == 0x5A) {
-			free_ram++;
-		}
-	}
-	return free_ram;
 }
 
 const char* Chip_cpu_type(void) {
