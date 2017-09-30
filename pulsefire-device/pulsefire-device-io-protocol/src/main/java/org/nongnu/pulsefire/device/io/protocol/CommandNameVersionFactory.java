@@ -393,6 +393,7 @@ public class CommandNameVersionFactory {
 		CommandName.stv_mode_org.disabled=true;
 		CommandName.sys_main_loop_cnt.disabled=true;
 		CommandName.sys_input_time_cnt.disabled=true;
+		CommandName.sys_bad_isr.disabled=true;
 		
 		// Deleted commands v1.0
 		CommandName.freq_pwm_data.disabled=true;

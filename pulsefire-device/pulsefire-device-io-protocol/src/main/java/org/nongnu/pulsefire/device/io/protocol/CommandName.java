@@ -213,7 +213,6 @@ public enum CommandName {
 	sys_time_csec			(CommandVariableType.DATA),
 	sys_uptime				(CommandVariableType.DATA),
 	sys_speed				(CommandVariableType.DATA),
-	sys_bad_isr				(CommandVariableType.DATA),
 	
 	adc_value				(CommandVariableType.DATA),
 	adc_state				(CommandVariableType.DATA),
@@ -354,6 +353,7 @@ public enum CommandName {
 	cit_0b_ocr				(CommandVariableType.CONF),
 	cit_0b_com				(CommandVariableType.CONF),
 	info_prog				(CommandVariableType.CMD),
+	sys_bad_isr				(CommandVariableType.DATA),
 	
 	// Deleted commands v1.0
 	freq_pwm_data			(CommandVariableType.INFO), // renamed
