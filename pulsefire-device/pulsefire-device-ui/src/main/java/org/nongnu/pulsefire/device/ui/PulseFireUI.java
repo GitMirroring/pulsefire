@@ -36,10 +36,12 @@ import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.Enumeration;
 import java.util.EventObject;
 import java.util.List;
 import java.util.Properties;
 import java.util.logging.Handler;
+import java.util.logging.Level;
 import java.util.logging.LogManager;
 import java.util.logging.Logger;
 
@@ -48,6 +50,7 @@ import javax.swing.Action;
 import javax.swing.JComponent;
 import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
+import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
 import org.jdesktop.application.Application;
@@ -89,7 +92,8 @@ public class PulseFireUI extends SingleFrameApplication {
 			return;
 		}
 		try {
-			Class<?> infoClass = Class.forName(PulseFireUIBuildInfo.class.getPackage().getName()+"."+PulseFireUIBuildInfo.class.getSimpleName()+"Impl");
+			Class<?> nameClass = PulseFireUIBuildInfo.class;
+			Class<?> infoClass = Class.forName(nameClass.getPackage().getName()+"."+nameClass.getSimpleName()+"Impl");
 			buildInfo = (PulseFireUIBuildInfo)infoClass.newInstance();
 			return;
 		} catch (Exception e) {
@@ -112,11 +116,13 @@ public class PulseFireUI extends SingleFrameApplication {
 	 */
 	private void setupLogging() {
 		File logConfig = new File("logfile.properties");
+		boolean fileLoaded = false;
 		if (logConfig.exists()) {
 			InputStream in = null;
 			try {
 				in = new FileInputStream(logConfig);
 				LogManager.getLogManager().readConfiguration(in);
+				fileLoaded = true;
 			} catch (Exception e) {
 				e.printStackTrace();
 			} finally {
@@ -135,9 +141,11 @@ public class PulseFireUI extends SingleFrameApplication {
 			}
 			for (Handler h:rootLogger.getHandlers()) {
 				h.setFormatter(new PatternLogFormatter());
+				h.setLevel(Level.ALL);
 			}
 		}
 		logger = Logger.getLogger(PulseFireUI.class.getName());
+		logger.info("Logger started from file: "+fileLoaded);
 	}
 	
 	protected void initialize(String[] args) {
