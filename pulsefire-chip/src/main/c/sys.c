@@ -89,16 +89,17 @@ void Sys_loop(void) {
 #ifdef SF_ENABLE_PWM
 	// also update pulse_fire_freq here when is different
 	if (pf_data.pulse_fire_freq_cnt != pf_data.pulse_fire_freq) {
-		Vars_setValue(Vars_getIndexFromName(UNPSTR(pmDataPulseFireFreq)),ZERO,ZERO,pf_data.pulse_fire_freq_cnt);
+		Vars_setValue(Vars_getIndexFromPtr((CHIP_PTR_TYPE*)&pf_data.pulse_fire_freq_cnt),ZERO,ZERO,pf_data.pulse_fire_freq_cnt);
 	}
 	pf_data.pulse_fire_freq_cnt = ZERO;
 #endif
 
 	if (pf_data.int_0freq_cnt != pf_data.int_0freq) {
-		Vars_setValue(Vars_getIndexFromName(UNPSTR(pmDataInt0Freq)),ZERO,ZERO,pf_data.int_0freq_cnt);
+		Vars_setValue(Vars_getIndexFromPtr((CHIP_PTR_TYPE*)&pf_data.int_0freq_cnt),ZERO,ZERO,pf_data.int_0freq_cnt);
 	}
 	if (pf_data.int_1freq_cnt != pf_data.int_1freq) {
-		Vars_setValue(Vars_getIndexFromName(UNPSTR(pmDataInt1Freq)),ZERO,ZERO,pf_data.int_1freq_cnt);
+
+		Vars_setValue(Vars_getIndexFromPtr((CHIP_PTR_TYPE*)&pf_data.int_1freq_cnt),ZERO,ZERO,pf_data.int_1freq_cnt);
 	}
 
 	pf_data.int_0freq_cnt = ZERO;

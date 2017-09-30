@@ -85,7 +85,7 @@ void Serial_println_get_P2(const char* argu0,const char* argu1) {
 void Serial_printVar(uint8_t idx,uint8_t idxA,uint16_t value) {
 	boolean indexedA = Vars_isIndexA(idx);
 	uint8_t idxMaxA  = Vars_getIndexAMax(idx);
-	uint8_t req_tx_hex  = pf_data.req_tx_hex;
+	uint8_t req_tx_hex = pf_data.req_tx_hex;
 	if (indexedA) {
 		if (idxA == QMAP_VAR_IDX_ALL) {
 			for (uint8_t i=ZERO;i<idxMaxA;i++) {
@@ -167,11 +167,11 @@ void cmd_print_var(uint8_t i,boolean limit_to_steps,boolean isSet) {
 		}
 		Serial_print(CMD_EQUALS);
 		if (Vars_getBitType(i) == PFVT_32BIT) {
-			uint32_t value = Vars_getValue32(i,0);
+			uint32_t value = Vars_getValue32(i, ZERO);
 			u32toa(value,pf_data.unpstr_buff);
 			Serial_printChar(pf_data.unpstr_buff);
 		} else {
-			Serial_printDec(Vars_getValue(i,0,0));
+			Serial_printDec(Vars_getValue(i, ZERO, ZERO));
 		}
 		Serial_println();
 	} else {
@@ -183,7 +183,7 @@ void cmd_print_var(uint8_t i,boolean limit_to_steps,boolean isSet) {
 #endif
 		uint8_t idxA=ZERO;
 		for (idxA=ZERO;idxA<limit_index_max;idxA++) {
-			cmd_print_var_indexed(i,idxA);
+			cmd_print_var_indexed(i, idxA);
 		}
 	}
 }
@@ -229,6 +229,18 @@ void cmd_print_info_chip(void) {
 	Serial_print(CMD_EQUALS);
 	Serial_printDec(CHIP_EEPROM_SIZE);
 	Serial_println();
+
+	Serial_printCharP(pmChipFreeSram);
+	Serial_print(CMD_EQUALS);
+	u32toa(Chip_free_ram(),pf_data.unpstr_buff);
+	Serial_printChar(pf_data.unpstr_buff);
+	Serial_print(' ');
+	Serial_printDec(sizeof(pf_data));
+	Serial_print(' ');
+	Serial_printDec(sizeof(pf_conf));
+	Serial_println();
+
+
 
 	cmd_print_info_value_long(pmChipConfSize,        sizeof(pf_conf_struct));
 	//cmd_print_info_value_long(pmChipFreeSram,        Chip_free_ram());
@@ -565,32 +577,33 @@ void cmd_execute(volatile char* cmd, volatile char** args) {
 		}
 		Serial_printDec((int)pf_data.req_tx_hex);
 		Serial_println();
-
+//mal_code=FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+//mal_code=4020000840200008FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+//mal_code=4020000840200008FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
 #ifdef SF_ENABLE_MAL
 	} else if (strcmp(cmd,UNPSTR(pmConfMALCode)) == ZERO) {
-		if (args[ZERO] == NULL) {
-			Serial_printCharP(pmConfMALCode);
-			Serial_print(CMD_EQUALS);
-			for (uint16_t addr=ZERO;addr < MAL_CODE_SIZE;addr++) {
-				Serial_printHex(pf_conf.mal_code[addr]);
-			}
-			Serial_println();
-		} else {
+		Serial_printCharP(pmConfMALCode);
+		Serial_print(CMD_EQUALS);
+		if (args[0] != NULL) {
 			uint16_t base = atou16(args[0]);
-			uint32_t res =  htou32(args[1]);
-			if (base+3 < MAL_CODE_SIZE) {
-				pf_conf.mal_code[base+0] = (uint8_t) (res >> 24) & 0xFF;
-				pf_conf.mal_code[base+1] = (uint8_t) (res >> 16) & 0xFF;
-				pf_conf.mal_code[base+2] = (uint8_t) (res >> 8 ) & 0xFF;
-				pf_conf.mal_code[base+3] = (uint8_t) (res >> 0 ) & 0xFF;
+			if (args[1] != NULL) {
+				uint32_t res =  htou32(args[1]);
+				if (base+3 < MAL_CODE_SIZE) {
+					pf_conf.mal_code[base+0] = (uint8_t) (res >> 24) & 0xFF;
+					pf_conf.mal_code[base+1] = (uint8_t) (res >> 16) & 0xFF;
+					pf_conf.mal_code[base+2] = (uint8_t) (res >> 8 ) & 0xFF;
+					pf_conf.mal_code[base+3] = (uint8_t) (res >> 0 ) & 0xFF;
+				}
 			}
-			Serial_printCharP(pmConfMALCode);
-			Serial_print(CMD_EQUALS);
-			for (uint16_t addr=ZERO;addr < MAL_CODE_SIZE;addr++) {
-				Serial_printHex(pf_conf.mal_code[addr]);
-			}
-			Serial_println();
+			Serial_printHex(pf_conf.mal_code[base+0]);
+			Serial_printHex(pf_conf.mal_code[base+1]);
+			Serial_printHex(pf_conf.mal_code[base+2]);
+			Serial_printHex(pf_conf.mal_code[base+3]);
+		} else {
+			int pages = MAL_CODE_SIZE / 4;
+			Serial_printDec((int)pages);
 		}
+		Serial_println();
 #endif
 
 	} else {

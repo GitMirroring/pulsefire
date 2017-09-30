@@ -244,7 +244,6 @@ extern const char pmDataSysTimeTicks[];
 extern const char pmDataSysTimeCsec[];
 extern const char pmDataSysUpTime[];
 extern const char pmDataSysSpeed[];
-extern const char pmDataSysBadIsr[];
 extern const char pmDataAdcValue[];
 extern const char pmDataAdcState[];
 extern const char pmDataAdcStateIdx[];

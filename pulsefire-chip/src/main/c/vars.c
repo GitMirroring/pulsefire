@@ -264,7 +264,6 @@ const CHIP_PTR_TYPE PF_VARS[PF_VARS_PF_SIZE+PF_VARS_AVR_SIZE+PF_VARS_AVR_MEGA_SI
 	{PFVT_32BIT, (CHIP_PTR_TYPE)&pf_data.sys_time_csec,       (CHIP_PTR_TYPE)&pmDataSysTimeCsec,     ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
 	{PFVT_32BIT, (CHIP_PTR_TYPE)&pf_data.sys_uptime,          (CHIP_PTR_TYPE)&pmDataSysUpTime,       ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
 	{PFVT_32BIT, (CHIP_PTR_TYPE)&pf_data.sys_speed,           (CHIP_PTR_TYPE)&pmDataSysSpeed,        ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
-	{PFVT_8BIT,  (CHIP_PTR_TYPE)&pf_data.sys_bad_isr,         (CHIP_PTR_TYPE)&pmDataSysBadIsr,       ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
 
 #ifdef SF_ENABLE_ADC
 	{PFVT_16BIT+(ADC_MAP_MAX<<8),
@@ -488,28 +487,29 @@ uint16_t Vars_getDefaultValue(uint8_t idx) {
 	return Chip_pgm_readWord(&(PF_VARS[idx][PFVF_DEF]));
 }
 
-volatile char* UNPSTR_rm2(const char* dstring) {
-	for (uint8_t i=ZERO;i < UNPSTR_BUFF_SIZE;i++) {
-		pf_data.unpstr_buff_rm2[i]='\0'; // clean buffer
-	}
-	int index = ZERO;
-	while (Chip_pgm_readByte(dstring) != 0x00) {
-		uint8_t c = Chip_pgm_readByte(dstring++);
-		pf_data.unpstr_buff_rm2[index]=c;
-		index++;
-	}
-	return pf_data.unpstr_buff_rm2;
-}
-
 uint16_t Vars_getIndexFromName(volatile char* name) {
+	uint8_t c = ZERO;
+	const char* dstring = ZERO;
+	volatile char* dname = name;
 	for (uint8_t i=ZERO;i < PF_VARS_SIZE;i++) {
 #ifdef SF_ENABLE_ARM_7M
 		if (strcmp(name, (void*)Chip_pgm_readWord(&(PF_VARS[i][PFVF_NAME]))) == ZERO) {
-#else
-		if (strcmp(name, UNPSTR_rm2((void*)Chip_pgm_readWord(&(PF_VARS[i][PFVF_NAME])))) == ZERO) { // TODO: rm _P but not with UNPSTR
-#endif
 			return i;
 		}
+#else
+		c = ZERO;
+		dstring = (void*)Chip_pgm_readWord(&(PF_VARS[i][PFVF_NAME]));
+		dname = name;
+		do {
+			c = Chip_pgm_readByte(dstring++);
+			if (c != *(dname++)) {
+				break;
+			}
+		} while (c != ZERO);
+		if (c == ZERO) {
+			return i;
+		}
+#endif
 	}
 	return QMAP_VAR_NONE;
 }
@@ -1158,8 +1158,11 @@ void Vars_setup(void) {
 #ifdef SF_ENABLE_PWM
 	PWM_calc_data();
 #endif
-	pf_data.idx_adc_value = Vars_getIndexFromName(UNPSTR(pmDataAdcValue));
-	pf_data.idx_dic_value = Vars_getIndexFromName(UNPSTR(pmDataDicValue));
+	pf_data.idx_adc_value = Vars_getIndexFromPtr((CHIP_PTR_TYPE*)&pf_data.adc_value);
+	pf_data.idx_dic_value = Vars_getIndexFromPtr((CHIP_PTR_TYPE*)&pf_data.dic_value);
+
+	pf_data.overflow_buff[19] = ONE;
+
 #ifdef SF_ENABLE_DEBUG
 	Serial_printCharP(PSTR("Vars_setup end."));
 	Serial_println();
@@ -1167,6 +1170,19 @@ void Vars_setup(void) {
 }
 
 void Vars_loop(void) {
+
+	if (pf_data.overflow_buff[19] != ONE) {
+		Serial_printCharP(PSTR("# Err: Overflow "));
+		Serial_printHex(pf_data.overflow_buff[16]);
+		Serial_print(' ');
+		Serial_printHex(pf_data.overflow_buff[17]);
+		Serial_print(' ');
+		Serial_printHex(pf_data.overflow_buff[18]);
+		Serial_print(' ');
+		Serial_printHex(pf_data.overflow_buff[19]);
+		Serial_println();
+	}
+
 	for (uint8_t i=ZERO;i < VARS_INT_NUM_SIZE;i++) {
 		uint16_t idx = pf_data.vars_int_buff[i][0];
 		if (idx == 0xFFFF) {

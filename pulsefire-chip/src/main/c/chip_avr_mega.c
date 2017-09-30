@@ -663,7 +663,4 @@ ISR(USART0_UDRE_vect) {
 	pf_data.serial_tx_idx_int=idx;
 }
 
-ISR(BADISR_vect) {
-	pf_data.sys_bad_isr++;
-}
 

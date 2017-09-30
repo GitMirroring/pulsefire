@@ -41,6 +41,7 @@
 * Chip resets/etc wait dialogs. 
 * headless support and traybar option.
 * move all rxtx code out of init + UI thread.
+* Text Mark log stamps with simple ui. 
 
 ## Pulsefire 2.0
 

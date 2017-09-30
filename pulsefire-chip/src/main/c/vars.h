@@ -84,7 +84,7 @@ typedef union longmap Longmap; */
 #define FREQ_MUL                   100   // freq is in 100 so 11112 = 111.12 Hz.
 #define OUTPUT_MAX                  16   // Max support for 16 outputs.
 #define SERIAL_SPEED              115200 // Connect with this speed.
-#define SERIAL_TX_BUFF_SIZE        100   // serial transmit buffer (chip_flags is longest cmd; 87chars)
+#define SERIAL_TX_BUFF_SIZE        120   // serial transmit buffer (chip_flags is longest cmd; 87chars)
 #define CMD_BUFF_SIZE               40   // max command length
 #define CMD_MAX_ARGS                8    // max 8 arguments to command
 #define CMD_WHITE_SPACE       " \r\t\n"  // All diffent white space chars to split commands on
@@ -283,7 +283,6 @@ typedef struct {
 	volatile uint32_t      sys_time_csec;      // Centri seconds = 1/10 of second ticks.
 	volatile uint32_t      sys_uptime;         // One second ticks
 	volatile uint32_t      sys_speed;          // Speed in hz of main loop
-	volatile uint8_t       sys_bad_isr;        // Counter if bad interrupt happens
 
 #ifdef SF_ENABLE_ADC
 	volatile uint16_t      adc_value[ADC_MAP_MAX]; // Analog input value per input
@@ -382,26 +381,25 @@ typedef struct {
 	// == Special variables because these are not in the VARS list  ==
 
 	volatile char          unpstr_buff[UNPSTR_BUFF_SIZE]; // buffer to copy progmem data into
-	volatile char          unpstr_buff_rm2[UNPSTR_BUFF_SIZE];
-
 	volatile char          cmd_buff[CMD_BUFF_SIZE];       // Command buffer for serial cmds
 	volatile uint8_t       cmd_buff_idx;                  // Command index
+	
 	volatile char          serial_tx_buff[SERIAL_TX_BUFF_SIZE];
 	volatile uint8_t       serial_tx_idx_buff;
 	volatile uint8_t       serial_tx_idx_int;
 	volatile uint8_t       serial_tx_lock;
 	volatile uint8_t       cmd_process;                   // Processing command
-
+	
 	volatile uint16_t      vars_int_buff[VARS_INT_NUM_SIZE][VARS_INT_SIZE]; // print int vars into normal code loop
 	volatile uint16_t      pwm_data[PWM_DATA_MAX][2];
 	volatile uint8_t       pwm_data_size;
 	volatile char          lcd_buff[20];
-
+	
 	volatile uint8_t       spi_int_req;  // note spi_ not in vars !
 	volatile uint8_t       spi_int_pin;
 	volatile uint8_t       spi_int_data8;
 	volatile uint8_t       spi_int_data16;
-
+	
 	volatile uint32_t      sys_loop0_cnt;      // Counter of main loop, not in vars
 	volatile uint16_t      sys_loop1_cnt;      // 20hz loop counter not in vars
 	volatile uint8_t       sys_loop1_cnt_idx;  // 20hz loop index
@@ -410,7 +408,8 @@ typedef struct {
 
 	volatile uint8_t       idx_adc_value; // cache vars id until Vars_getIndexFromName can be done in macro
 	volatile uint8_t       idx_dic_value;
-
+	
+	volatile char          overflow_buff[20]; // stack overflow guard for values above.
 } pf_data_struct;
 
 // All pulsefire variables are stored in one of these structs;
@@ -419,7 +418,7 @@ extern pf_conf_struct pf_conf;
 
 // Dynamicly calculate PF_VARS size based on SF_ENABLE_* flags.
 #define PF_VARS_SIZE Vars_getSize()
-#define PF_VARS_PF_SIZE       35
+#define PF_VARS_PF_SIZE       34
 #ifdef SF_ENABLE_SPI
 	#define PF_VARS_SPI_SIZE  2
 #else

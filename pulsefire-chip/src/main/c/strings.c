@@ -241,7 +241,6 @@ const char pmDataSysTimeTicks[]        CHIP_PROGMEM = "sys_time_ticks";
 const char pmDataSysTimeCsec[]         CHIP_PROGMEM = "sys_time_csec";
 const char pmDataSysUpTime[]           CHIP_PROGMEM = "sys_uptime";
 const char pmDataSysSpeed[]            CHIP_PROGMEM = "sys_speed";
-const char pmDataSysBadIsr[]           CHIP_PROGMEM = "sys_bad_isr";
 const char pmDataAdcValue[]            CHIP_PROGMEM = "adc_value";
 const char pmDataAdcState[]            CHIP_PROGMEM = "adc_state";
 const char pmDataAdcStateIdx[]         CHIP_PROGMEM = "adc_state_idx";

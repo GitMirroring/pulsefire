@@ -171,8 +171,8 @@ void Chip_setup_serial(void) {
 void Chip_out_serial(void) {
 	while (pf_data.serial_tx_lock != ZERO) {}; // wait int is disabled
 	pf_data.serial_tx_lock = pf_data.serial_tx_idx_buff;
-	UCSR0B |=  (ONE<<UDRIE0);
-	UCSR0A |=  (ONE<<TXC0);
+	UCSR0B |= (ONE<<UDRIE0);
+	UCSR0A |= (ONE<<TXC0); // request TXC interupt to start sending
 }
 
 void Chip_setup(void) {
@@ -625,8 +625,4 @@ ISR(USART_UDRE_vect) {
 		idx = ZERO; // loop ring buffer
 	}
 	pf_data.serial_tx_idx_int=idx;
-}
-
-ISR(BADISR_vect) {
-	pf_data.sys_bad_isr++;
 }
