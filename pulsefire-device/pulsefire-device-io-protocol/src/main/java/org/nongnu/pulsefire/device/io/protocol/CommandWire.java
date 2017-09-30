@@ -99,7 +99,9 @@ public class CommandWire {
 		String[] columns = line.split(Command.VALUE_SEPERATOR);
 		
 		
-		if (result.getCommandName()==CommandName.chip_flags | result.getCommandName()==CommandName.chip_build) {
+		if (result.getCommandName()==CommandName.chip_flags
+				|| result.getCommandName()==CommandName.chip_build
+				|| result.getCommandName()==CommandName.chip_free_sram) {
 			columns[0] = line; // small extra checks for these cmds.
 		}
 		// tmp here

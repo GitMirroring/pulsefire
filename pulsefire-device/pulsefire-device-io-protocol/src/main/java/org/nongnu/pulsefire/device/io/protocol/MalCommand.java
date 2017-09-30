@@ -174,7 +174,7 @@ public class MalCommand implements Cloneable {
 		if (value_type==0) {
 			opcode = data.next();
 			opcodes.add(opcode);
-			cmdArgu = cmdArgu << 8 + opcode;
+			cmdArgu = (cmdArgu << 8) + opcode;
 		} else if (value_type==1) {
 			//value = pf_prog.mal_var[cmd_argu];
 			return true;

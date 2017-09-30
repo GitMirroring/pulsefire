@@ -268,7 +268,7 @@ public class JTopPanelSerial extends JPanel implements ActionListener,DeviceConn
 		SwingUtilities.invokeLater(new Runnable() {
 			@Override
 			public void run() {
-				dataRxsCounter.setText(printNiceBytes(rxBytesSpeed));
+				dataRxsCounter.setText(printNiceBytes(rxBytesSpeed)+"/s");
 				cmdRxsCounter.setText(""+rxCmdSpeed);
 				cmdRxsCounter.getParent().repaint();
 			}

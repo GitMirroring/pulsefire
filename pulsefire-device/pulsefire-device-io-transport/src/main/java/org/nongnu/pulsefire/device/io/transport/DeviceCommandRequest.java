@@ -45,7 +45,6 @@ public class DeviceCommandRequest {
 			throw new NullPointerException("request may not be null");
 		}
 		this.request=request;
-		this.requestTime=System.currentTimeMillis();
 	}
 	
 	public void waitForResponseChecked() {
@@ -106,6 +105,10 @@ public class DeviceCommandRequest {
 	
 	public long getRequestTime() {
 		return requestTime;
+	}
+	
+	public void setRequestTime() {
+		requestTime = System.currentTimeMillis();
 	}
 	
 	public long getResponseTime() {

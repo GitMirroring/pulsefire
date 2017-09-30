@@ -38,7 +38,7 @@ import javax.swing.SwingUtilities;
 
 import org.nongnu.pulsefire.device.io.protocol.Command;
 import org.nongnu.pulsefire.device.io.protocol.CommandName;
-import org.nongnu.pulsefire.device.io.transport.DeviceCommandListener;
+import org.nongnu.pulsefire.device.io.transport.DeviceCommandRequest;
 import org.nongnu.pulsefire.device.io.transport.DeviceConnectListener;
 import org.nongnu.pulsefire.device.ui.JComponentFactory;
 import org.nongnu.pulsefire.device.ui.PulseFireUI;
@@ -51,7 +51,7 @@ import org.nongnu.pulsefire.device.ui.components.JMalEditor;
  * 
  * @author Willem Cazander
  */
-public class JTabPanelMal extends AbstractFireTabPanel implements ActionListener, DeviceCommandListener,DeviceConnectListener {
+public class JTabPanelMal extends AbstractFireTabPanel implements ActionListener, DeviceConnectListener {
 
 	private JButton loadButton = null;
 	private JButton saveButton = null;
@@ -68,7 +68,6 @@ public class JTabPanelMal extends AbstractFireTabPanel implements ActionListener
 		SpringLayoutGrid.makeCompactGrid(wrap,2,1);
 		getJPanel().add(wrap);
 		deviceDisconnect();
-		PulseFireUI.getInstance().getDeviceManager().addDeviceCommandListener(CommandName.mal_code, this);
 		PulseFireUI.getInstance().getDeviceManager().addDeviceConnectListener(this);
 	}
 		
@@ -143,7 +142,33 @@ public class JTabPanelMal extends AbstractFireTabPanel implements ActionListener
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		if (loadButton.equals(e.getSource())) {
-			PulseFireUI.getInstance().getDeviceManager().requestCommand(new Command(CommandName.mal_code));
+			PulseFireUI.getInstance().getEventTimeManager().addRunOnce(new Runnable() {
+				@Override
+				public void run() {
+					DeviceCommandRequest req = PulseFireUI.getInstance().getDeviceManager().requestCommand(new Command(CommandName.mal_code));
+					req.waitForResponse();
+					int bytes = Integer.parseInt(req.getResponse().getArgu0());
+					StringBuilder programCode = new StringBuilder();
+					for (int i=0;i<bytes;i++) {
+						Command cmd = new Command(CommandName.mal_code);
+						cmd.setArgu0(""+i*4);
+						DeviceCommandRequest reqCode = PulseFireUI.getInstance().getDeviceManager().requestCommand(cmd);
+						reqCode.waitForResponse();
+						programCode.append(reqCode.getResponse().getArgu0());
+					}
+					
+					// replace code with lib.
+					List<Byte> programData = new ArrayList<Byte>(512);
+					String data = programCode.toString();
+					for (int i=0;i<data.length();i=i+2) {
+						char hex0 = data.charAt(i);
+						char hex1 = data.charAt(i+1);
+						programData.add(((Integer)Integer.parseInt(hex0+""+hex1, 16)).byteValue());
+					}
+					loadProgram(programData);
+				}
+			});
+			
 		} else if (saveButton.equals(e.getSource())) {
 			List<Byte> programData = malEditor.saveData();
 			StringBuilder buf = new StringBuilder();
@@ -160,9 +185,17 @@ public class JTabPanelMal extends AbstractFireTabPanel implements ActionListener
 				@Override
 				public void run() {
 					for (int i=0;i<data.length();i=i+8) {
+						StringBuilder code = new StringBuilder();
+						for (int ii=0;ii<8;ii++) {
+							if (data.length() > (ii+i)) {
+								code.append(data.charAt(ii+i));
+							} else {
+								code.append("F"); // align to 4 byte program block
+							}
+						}
 						Command cmd = new Command(CommandName.mal_code);
 						cmd.setArgu0(""+(i/2));
-						cmd.setArgu1(""+data.charAt(i)+data.charAt(i+1)+data.charAt(i+2)+data.charAt(i+3)+data.charAt(i+4)+data.charAt(i+5)+data.charAt(i+6)+data.charAt(i+7)); // mm
+						cmd.setArgu1(code.toString());
 						PulseFireUI.getInstance().getDeviceManager().requestCommand(cmd).waitForResponse();
 					}
 				}
@@ -195,20 +228,7 @@ public class JTabPanelMal extends AbstractFireTabPanel implements ActionListener
 		
 	}
 	
-	@Override
-	public void commandReceived(Command command) {
-		
-		if (command.getArgu1()!=null) {
-			return; // skip cmd with argu for programing mal chip code.
-		}
-		
-		List<Byte> programData = new ArrayList<Byte>(512);
-		String data = command.getArgu0();
-		for (int i=0;i<data.length();i=i+2) {
-			char hex0 = data.charAt(i);
-			char hex1 = data.charAt(i+1);
-			programData.add(((Integer)Integer.parseInt(hex0+""+hex1, 16)).byteValue());
-		}
+	private void loadProgram(List<Byte> programData) {
 		malEditor.loadData(programData);
 		
 		saveButton.setEnabled(true);

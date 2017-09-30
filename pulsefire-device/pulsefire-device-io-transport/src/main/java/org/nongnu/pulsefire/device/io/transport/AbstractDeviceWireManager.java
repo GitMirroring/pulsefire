@@ -28,7 +28,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.TimeUnit;
 import java.util.logging.Logger;
 
 import org.nongnu.pulsefire.device.io.protocol.Command;
@@ -74,7 +73,7 @@ abstract public class AbstractDeviceWireManager implements DeviceWireManager {
 	@Override
 	public void disconnect(boolean error) {
 		deviceData.clearParameters();
-		sendCommandQueue.clear();
+		clearSendQueue();
 		connectProgress = 0;
 		totalErrors = 0;
 		totalCmdTx = 0;
@@ -82,6 +81,16 @@ abstract public class AbstractDeviceWireManager implements DeviceWireManager {
 		if (isConnected()) {
 			fireSerialConnect(false);
 			deviceVersion = 0;
+		}
+	}
+	
+	private void clearSendQueue() {
+		while (!sendCommandQueue.isEmpty()) {
+			DeviceCommandRequest req = sendCommandQueue.poll();
+			if (req == null) {
+				continue;
+			}
+			req.setResponse(req.getRequest());
 		}
 	}
 	
@@ -181,25 +190,31 @@ abstract public class AbstractDeviceWireManager implements DeviceWireManager {
 		DeviceCommandRequest rc = new DeviceCommandRequest(command);
 		// make specials clear queue for direct effect
 		if (command.getCommandName().equals(CommandName.reset_data)) {
-			sendCommandQueue.clear();
+			clearSendQueue();
 		} else if (command.getCommandName().equals(CommandName.reset_conf)) {
-			sendCommandQueue.clear();
+			clearSendQueue();
 		} else if (command.getCommandName().equals(CommandName.reset_chip)) {
-			sendCommandQueue.clear();
+			clearSendQueue();
 		}
-		sendCommandQueue.add(rc);
+		synchronized (sendCommandQueue) {
+			List<DeviceCommandRequest> rm = new ArrayList<>();
+			for (DeviceCommandRequest req:sendCommandQueue) {
+				if (req.getRequest().getCommandName().equals(command.getCommandName())) {
+					rm.add(req);
+					req.setResponse(req.getRequest());
+				}
+			}
+			sendCommandQueue.removeAll(rm);
+			sendCommandQueue.add(rc);
+		}
 		totalCmdTx++;
 		return rc;
 	}
 	
-	public DeviceCommandRequest pollWaitCommandRequest() throws InterruptedException {
-		return sendCommandQueue.poll(500,TimeUnit.MILLISECONDS);
-	}
-	public DeviceCommandRequest pollCommandRequest() {
-		return sendCommandQueue.poll();
-	}
-	public DeviceCommandRequest peekCommandRequest() {
-		return sendCommandQueue.peek();
+	public DeviceCommandRequest pollCommandRequest() throws InterruptedException {
+		synchronized (sendCommandQueue) {
+			return sendCommandQueue.poll();
+		}
 	}
 	
 	public void addDeviceDataListener(DeviceDataListener dataListener) {
