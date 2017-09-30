@@ -85,6 +85,12 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 	}
 	
 	public void start() {
+		// temp cleanup proto idx'es
+		for (CommandName cmd:CommandName.values()) {
+			CommandNameVersionFactory.configCommandId(0, cmd, -1); // reset so when switching we don't have dup ids, TODO: fix CommandName enum.
+		}
+		
+		
 		Thread out = new Thread(new ProcessOutput());
 		out.setName("PulseFire-Serial-Out");
 		out.start();
@@ -103,7 +109,7 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 					if (sendCommand==null) {
 						pollCommandRequest();
 					} else {
-						softReconnectDevice(true);
+						softReconnectDevice();
 						Thread.sleep(100);
 					}
 				}
@@ -145,7 +151,7 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 	/**
 	 * Check for in system reboot detecting , this should get better someday
 	 */
-	private void softReconnectDevice(boolean testSendCommand) {
+	private void softReconnectDevice() {
 		if (deviceManager.isConnected()==false) {
 			return; // don't check before we are connected.
 		}
@@ -154,13 +160,10 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 				return; // nothing to check
 			}
 			long currTime = System.currentTimeMillis();
-			if (testSendCommand && currTime<sendCommand.getRequestTime()+(15*1000)) {
+			if (currTime < sendCommand.getRequestTime()+(10*1000)) {
 				return;
 			}
-			String errorMessage = "In system reboot requested trying soft reconnect.";
-			if (testSendCommand) {
-				errorMessage += " timeout of: "+sendCommand.getRequest().getLineRaw();
-			}
+			String errorMessage = "In system reboot requested trying soft reconnect; timeout of: "+sendCommand.getRequest().getLineRaw();
 			logger.warning(errorMessage);
 			deviceManager.fireDataReceived("# "+errorMessage); // send to frontend console
 			
@@ -190,16 +193,10 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 	}
 	
 	private void pollCommandRequest() throws InterruptedException, IOException {
-		DeviceCommandRequest send = deviceManager.pollWaitCommandRequest();
+		DeviceCommandRequest send = deviceManager.pollCommandRequest();
 		if (send==null) {
 			return; // nothing to send
 		}
-		DeviceCommandRequest peek = deviceManager.peekCommandRequest();
-		while (peek!=null && send.getRequest().getCommandName().equals(peek.getRequest().getCommandName())) {
-			send.setResponse(send.getRequest()); // release possible waiting requester 
-			send = deviceManager.pollCommandRequest();
-			peek = deviceManager.peekCommandRequest(); // skip over all duplicate commands.
-		}		
 		try {
 			if (send.getRequest().getArgu0()==null) {
 				logger.fine("Send cmd: "+send.getRequest().getCommandName());
@@ -210,6 +207,7 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 			logger.finest("Raw data write: "+writeOut);
 			serialPort.writeString(writeOut,SERIAL_CHARSET);
 			serialPort.writeString("\n",SERIAL_CHARSET);
+			send.setRequestTime();
 			synchronized (sendCommandLock) {
 				sendCommand = send;
 			}
@@ -226,7 +224,6 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 			deviceManager.incTotalError();
 		}
 	}
-	
 	
 	@Override
 	public void serialEvent(SerialPortEvent event) {

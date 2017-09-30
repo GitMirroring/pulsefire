@@ -276,7 +276,7 @@ public enum CommandName {
 	chip_version			(CommandVariableType.CHIP),
 	chip_conf_max			(CommandVariableType.CHIP),
 	chip_conf_size			(CommandVariableType.CHIP),
-	chip_free_sram			(CommandVariableType.CHIP),
+	chip_data_size			(CommandVariableType.CHIP),
 	chip_cpu_freq			(CommandVariableType.CHIP),
 	chip_cpu_type			(CommandVariableType.CHIP),
 	chip_name				(CommandVariableType.CHIP),
@@ -354,6 +354,7 @@ public enum CommandName {
 	cit_0b_com				(CommandVariableType.CONF),
 	info_prog				(CommandVariableType.CMD),
 	sys_bad_isr				(CommandVariableType.DATA),
+	chip_free_sram			(CommandVariableType.CHIP),
 	
 	// Deleted commands v1.0
 	freq_pwm_data			(CommandVariableType.INFO), // renamed
