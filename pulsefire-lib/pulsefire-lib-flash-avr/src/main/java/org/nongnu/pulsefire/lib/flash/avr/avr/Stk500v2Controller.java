@@ -74,20 +74,7 @@ public class Stk500v2Controller extends AbstractStk500Controller {
 		if (logDebug) {
 			logMessage("Send data: "+buf+" ("+Stk500v2Command.valueOfToken(message.getRequest().get(5))+")");
 		}
-		
-		int timeout = 500;
-//		while(input.available()==0) {
-//			timeout--;
-//			if (timeout==0) {
-//				throw new IOException("timeout on read.");
-//			}
-//			try {
-//				Thread.sleep(10);
-//			} catch (InterruptedException e) {
-//			}
-//		}
-		
-		int msgStart = new Byte(serialPort.readBytes(1,timeout)[0]).intValue(); // FIXME: made patch for jssc
+		int msgStart = new Byte(serialPort.readBytes(1,500)[0]).intValue();
 		if (msgStart!=Stk500v2Command.MESSAGE_START.getToken()) {
 			throw new IllegalStateException("got no message_start but: "+msgStart);
 		}
@@ -132,15 +119,15 @@ public class Stk500v2Controller extends AbstractStk500Controller {
 		if (serialPort==null) {
 			return;
 		}
-		progress = 1;
+		setProgress(1);
 		rebootDevice();
-		progress = 2;
+		setProgress(2);
 
 		// Sync serial with device
 		for (int i = 0; i < 5; i++) {
 			doFlashCommand(Stk500v2Command.CMD_SIGN_ON);
 		}
-		progress = 3;
+		setProgress(3);
 		
 		// Check if we are connected
 		FlashMessage msg = doFlashCommand(Stk500v2Command.CMD_SIGN_ON);
@@ -161,7 +148,7 @@ public class Stk500v2Controller extends AbstractStk500Controller {
 		for (int i=4;i<msg.getResponse().size();i++) {
 			buf.append(Character.toChars(msg.getResponse().get(i)));
 		}
-		progress = 6;
+		setProgress(6);
 		logInitProgrammer(buf.toString());
 		
 		FlashMessage versionHw = doFlashCommand(Stk500v2Command.CMD_GET_PARAMETER,Stk500v2Command.PARAM_HW_VER.getToken());
@@ -183,7 +170,7 @@ public class Stk500v2Controller extends AbstractStk500Controller {
 		
 		/*FlashMessage resetPol =*/ doFlashCommand(Stk500v2Command.CMD_SET_PARAMETER,Stk500v2Command.PARAM_RESET_POLARITY.getToken(),0x01);
 
-		progress = 9;
+		setProgress(9);
 		FlashMessage enterIsp = new FlashMessage();
 		prepareMessagePrefix(enterIsp,Stk500v2Command.CMD_ENTER_PROGMODE_ISP);
 		enterIsp.getRequest().add(0xC8); // timeout in ms
@@ -206,6 +193,9 @@ public class Stk500v2Controller extends AbstractStk500Controller {
 		FlashMessage deviceId2 = doFlashCommand(Stk500v2Command.CMD_SPI_MULTI,0x04,0x04,0x00,0x30,0x00,0x02,0x00);
 		int deviceId = deviceId2.getResponse().get(6) + (deviceId1.getResponse().get(6)<<8) + (deviceId0.getResponse().get(6)<<16);
 		logMessage("Device signature: 0x"+Integer.toHexString(deviceId));
+		
+		//FlashException.DEVICE_SIGNATURE_MISMATCH.assertException(flashControllerConfig.getDeviceSignature(), deviceId);
+		
 		if (flashControllerConfig.getDeviceSignature()>0 && flashControllerConfig.getDeviceSignature()!=deviceId) {
 			throw new FlashException("Device signature is different: "+Integer.toHexString(deviceId)+" expected: "+Integer.toHexString(flashControllerConfig.getDeviceSignature()));
 		}
@@ -253,11 +243,10 @@ public class Stk500v2Controller extends AbstractStk500Controller {
 		prepareMessagePostfix(eraseEnterIsp,Stk500v2Command.CMD_ENTER_PROGMODE_ISP);
 		eraseEnterIsp = sendFlashMessage(eraseEnterIsp);
 		
-		progress = 10;
+		setProgress(10);
 		byte[] dataBytes = flashControllerConfig.getFlashData();
 		int pageSize = 0x80;
 		int pages = dataBytes.length/pageSize;
-		logFlashStart();
 		float flashTotalPercentage = 90.0f;
 		if (flashControllerConfig.isFlashVerify()) {
 			flashTotalPercentage = 80.0f;
@@ -265,7 +254,7 @@ public class Stk500v2Controller extends AbstractStk500Controller {
 		doFlashCommand(Stk500v2Command.CMD_LOAD_ADDRESS,0,0,0,0);
 		
 		for (int i=0;i<=pages;i++) {
-			progress = new Float((flashTotalPercentage/pages)*i).intValue()+10;
+			setProgress(new Float((flashTotalPercentage/pages)*i).intValue()+10);
 			
 			FlashMessage flash = new FlashMessage();
 			prepareMessagePrefix(flash,Stk500v2Command.CMD_PROGRAM_FLASH_ISP);
@@ -292,14 +281,13 @@ public class Stk500v2Controller extends AbstractStk500Controller {
 			flash = sendFlashMessage(flash);
 			// check
 		}
-		logFlashStop();
 		
 		if (flashControllerConfig.isFlashVerify()) {
 			logMessage("Reading flash for verify.");
 			doFlashCommand(Stk500v2Command.CMD_LOAD_ADDRESS,0,0,0,0);
 			List<Integer> readBytes = new ArrayList<Integer>(flashControllerConfig.getFlashData().length);
 			for (int i=0;i<=pages;i++) {
-				progress = new Float((10.0f/pages)*i).intValue()+90;
+				setProgress(new Float((10.0f/pages)*i).intValue()+90);
 				
 				FlashMessage flash = new FlashMessage();
 				prepareMessagePrefix(flash,Stk500v2Command.CMD_READ_FLASH_ISP);
@@ -323,6 +311,6 @@ public class Stk500v2Controller extends AbstractStk500Controller {
 		prepareMessagePostfix(leaveIsp,Stk500v2Command.CMD_LEAVE_PROGMODE_ISP);
 		leaveIsp = sendFlashMessage(leaveIsp);
 		
-		progress = 100;
+		setProgress(100);
 	}
 }

@@ -43,11 +43,6 @@ public class FlashControllerConfig {
 	
 	public FlashControllerConfig() {
 	}
-	public FlashControllerConfig(String port,String portProtocol,byte[] flashData) {
-		setPort(port);
-		setPortProtocol(portProtocol);
-		setFlashData(flashData);
-	}
 	
 	public void verifyConfig() throws IllegalArgumentException,NullPointerException {
 		if (port==null) {

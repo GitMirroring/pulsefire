@@ -32,8 +32,8 @@ import java.io.IOException;
  */
 public interface FlashProgramController {
 
-	void addFlashLogListener(FlashLogListener flashLogListener);
-	void removeFlashLogListener(FlashLogListener flashLogListener);
+	void addFlashEventListener(FlashEventListener flashEventListener);
+	void removeFlashEventListener(FlashEventListener flashEventListener);
 	void flash(FlashControllerConfig flashControllerConfig) throws IOException,FlashException;
 	int getProgress();
 }

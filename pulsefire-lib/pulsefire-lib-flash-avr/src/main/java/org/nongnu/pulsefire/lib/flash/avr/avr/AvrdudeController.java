@@ -21,7 +21,7 @@
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-package org.nongnu.pulsefire.lib.flash.avr.avrdude;
+package org.nongnu.pulsefire.lib.flash.avr.avr;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -46,7 +46,7 @@ import org.nongnu.pulsefire.lib.flash.avr.FlashHexReader;
 public class AvrdudeController extends AbstractFlashProgramController {
 
 	@Override
-	public void flash(FlashControllerConfig conf) throws IOException, FlashException {
+	public void flashTimedRun(FlashControllerConfig conf) throws FlashException, IOException {
 		if (conf.getNativeFlashCmd()==null) {
 			throw new FlashException("Can't flash with null nativeFlashCmd in config.");
 		}
@@ -57,7 +57,7 @@ public class AvrdudeController extends AbstractFlashProgramController {
 		if (nativeCmd.canExecute()==false) {
 			throw new FlashException("Can't execute the nativeFlashCmd in config.");
 		}
-		progress = 1;
+		setProgress(1);
 
 		List<String> cmd = new ArrayList<String>(15);
 		cmd.add(nativeCmd.getAbsolutePath());
@@ -112,26 +112,50 @@ public class AvrdudeController extends AbstractFlashProgramController {
 		}
 		logMessage("Exec: "+buf.toString());
 		
-		progress = 2;
+		setProgress(2);
 		ProcessBuilder builder = new ProcessBuilder(cmd);
 		builder.redirectErrorStream(true);
 		Process process = builder.start();
 		InputStream stdout = process.getInputStream ();
 		BufferedReader reader = new BufferedReader(new InputStreamReader(stdout));
-		String line = null;
-		while ((line = reader.readLine ()) != null) {
-			if (line.contains("device initialized")) {
-				progress = 10;
+		
+		char c = 0;
+		int writeLine = -1;
+		
+		StringBuilder lineBuf = new StringBuilder();
+		while ((c = (char) reader.read()) != 0xFFFF) { // note: cast loops -1
+			if (c == '\n' || c=='\r') {
+				if (lineBuf.length() == 0) {
+					continue;
+				}
+				String line = lineBuf.toString();
+				lineBuf = new StringBuilder();
+				
+				if (line.contains("device initialized")) {
+					setProgress(2);
+				}
+				if (line.contains("signature")) {
+					setProgress(10);
+				}
+				
+				if (line.contains("writing flash")) {
+					writeLine = 0;
+				}
+				if (line.contains("flash written")) {
+					writeLine = -1;
+				}
+				logMessage(line);
+			} else {
+				lineBuf.append(c);
+				if (writeLine >= 0 && c == '#') {
+					writeLine++;
+					if (writeLine > 5) {
+						setProgress((writeLine-5)*2+10);
+					}
+				}
 			}
-			if (line.contains("writing")) {
-				progress = 50;
-			}
-			if (line.contains("Thank you")) {
-				progress = 90;
-			}
-			logMessage(line);
 		}
-		progress = 100;
+		setProgress(100);
 		logMessage("Avrdude is done.");
 	}
 }

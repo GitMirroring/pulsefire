@@ -24,9 +24,12 @@
 package org.nongnu.pulsefire.device.ui.tabs;
 
 import java.awt.FlowLayout;
+import java.awt.Window;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -43,7 +46,14 @@ import org.nongnu.pulsefire.device.ui.PulseFireUI;
 import org.nongnu.pulsefire.device.ui.PulseFireUISettingKeys;
 import org.nongnu.pulsefire.device.ui.PulseFireUISettingManager;
 import org.nongnu.pulsefire.device.ui.SpringLayoutGrid;
-import org.nongnu.pulsefire.device.ui.components.JFlashDialog;
+import org.nongnu.pulsefire.device.ui.components.JFireBorder;
+import org.nongnu.pulsefire.device.ui.flash.BuildOptionConverter;
+import org.nongnu.pulsefire.device.ui.flash.BuildOptionParser;
+import org.nongnu.pulsefire.lib.flash.info.FlashFirmware;
+import org.nongnu.pulsefire.lib.flash.info.FlashInfo;
+import org.nongnu.pulsefire.lib.flash.ui.FlashViewController;
+import org.nongnu.pulsefire.lib.flash.ui.swing.FlashSwingUI;
+import org.nongnu.pulsefire.lib.flash.ui.swing.FlashSwingUI.FlashSwingUIIntegration;
 
 /**
  * JTabPanelSettings
@@ -118,18 +128,89 @@ public class JTabPanelPFSettings extends AbstractFireTabPanel {
 		return panel;
 	}
 	
+	private FlashInfo parserFlashInfo() {
+		try {
+			return BuildOptionConverter.convertBuildOptions(BuildOptionParser.readBuildOptionsFile(new File("../../pulsefire-chip/src/main/c/makefile")));
+		} catch (IOException | NullPointerException e) {
+			try {
+				return BuildOptionConverter.convertBuildOptions(BuildOptionParser.readBuildOptionsResource("firmware/makefile"));
+			} catch (IOException | NullPointerException ee) {
+				throw new IllegalStateException("Coult not parse makefile", ee);
+			}
+		}
+	}
+	
 	private JPanel createFlashPanel() {
 		final PulseFireUISettingManager config = PulseFireUI.getInstance().getSettingsManager();
 		JPanel panel = JComponentFactory.createJFirePanel("Flash");
 		panel.setLayout(new SpringLayout());
+		
+		final FlashInfo flashInfo = parserFlashInfo();
 		
 		panel.add(JComponentFactory.createJLabel("Flash Chip"));
 		burnButton = new JButton("Burn");
 		burnButton.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				JFlashDialog flashDialog = new JFlashDialog(PulseFireUI.getInstance().getMainFrame());
-				flashDialog.setVisible(true);
+				
+				FlashSwingUI ui = new FlashSwingUI(new FlashSwingUIIntegration() {
+					
+					@Override
+					public JPanel createTitledBorderPanel(String title) {
+						JPanel panel = new JPanel();
+						panel.setLayout(new FlowLayout(FlowLayout.LEFT,0,0));
+						JFireBorder fireBorder = new JFireBorder(title, panel);
+						panel.setBorder(fireBorder);
+						return panel;
+					}
+					
+					@Override
+					public void doWindowClose(FlashViewController controller, Window window) {
+						window.setVisible(false);
+						window.dispose();
+						if (controller.getFilterFirmwareSet() != null) {
+							config.setSettingString(PulseFireUISettingKeys.FLASH_FILTER_TYPE, controller.getFilterFirmwareSet());
+						} else {
+							config.setSettingString(PulseFireUISettingKeys.FLASH_FILTER_TYPE, "ALL");
+						}
+						config.setSettingString(PulseFireUISettingKeys.FLASH_FILTER_OPTION, controller.saveFilterOptions());
+					}
+					
+					@Override
+					public InputStream loadSchemaImage(FlashFirmware firmware) {
+						if (firmware.getSchematicFile() == null) {
+							return null;
+						}
+						ClassLoader cl = Thread.currentThread().getContextClassLoader();
+						if (cl==null) {
+							cl = this.getClass().getClassLoader();
+						}
+						return cl.getResourceAsStream(firmware.getSchematicFile());
+					}
+					
+					@Override
+					public InputStream loadHexFile(FlashFirmware firmware) {
+						ClassLoader cl = Thread.currentThread().getContextClassLoader();
+						if (cl==null) {
+							cl = this.getClass().getClassLoader();
+						}
+						return cl.getResourceAsStream(firmware.getFirmwareFile());
+					}
+					
+					@Override
+					public String getExportFilePrefix() {
+						return "pulsefire-";
+					}
+
+					@Override
+					public void init(FlashViewController controller) {
+						controller.getFlashControllerConfig().setNativeFlashCmd(config.getSettingString(PulseFireUISettingKeys.AVRDUDE_CMD));
+						controller.getFlashControllerConfig().setNativeFlashConfig(config.getSettingString(PulseFireUISettingKeys.AVRDUDE_CONFIG));
+						controller.setFilterFirmwareSet(config.getSettingString(PulseFireUISettingKeys.FLASH_FILTER_TYPE));
+						controller.loadFilterOptions(config.getSettingString(PulseFireUISettingKeys.FLASH_FILTER_OPTION));
+					}
+				});
+				ui.openFrame(flashInfo, PulseFireUI.getInstance().getMainFrame());
 			}
 		});
 		panel.add(new JLabel());

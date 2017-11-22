@@ -51,8 +51,8 @@ public enum PulseFireUISettingKeys {
 	UI_SPLIT_BOTTOM("570"),
 	UI_SPLIT_BOTTOM_LOG("600"),
 	
-	FLASH_MCU_TYPE("ALL"),
-	FLASH_MCU_SPEED("16Mhz"),
+	FLASH_FILTER_TYPE("atmega328p"),
+	FLASH_FILTER_OPTION("F_CPU=16000000"),
 	
 	LPM_RESULT_FIELDS("dev_volt,dev_amp,dev_temp,dev_freq"),
 	LPM_START("1000"),

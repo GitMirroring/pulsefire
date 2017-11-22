@@ -32,11 +32,11 @@ import java.util.List;
 
 import org.nongnu.pulsefire.lib.flash.avr.FlashControllerConfig;
 import org.nongnu.pulsefire.lib.flash.avr.FlashHexReader;
-import org.nongnu.pulsefire.lib.flash.avr.FlashLogListener;
+import org.nongnu.pulsefire.lib.flash.avr.FlashEventListener;
 import org.nongnu.pulsefire.lib.flash.avr.FlashProgramController;
+import org.nongnu.pulsefire.lib.flash.avr.avr.AvrdudeController;
 import org.nongnu.pulsefire.lib.flash.avr.avr.Stk500Controller;
 import org.nongnu.pulsefire.lib.flash.avr.avr.Stk500v2Controller;
-import org.nongnu.pulsefire.lib.flash.avr.avrdude.AvrdudeController;
 
 /**
  * FlashManager can load the hex file and flash devices based on settings.
@@ -151,10 +151,13 @@ public class FlashManager {
 			}
 		}
 		FlashProgramController fm = createFlashController(config);
-		fm.addFlashLogListener(new FlashLogListener() {
+		fm.addFlashEventListener(new FlashEventListener() {
 			@Override
 			public void flashLogMessage(String message) {
 				System.out.println(message);
+			}
+			@Override
+			public void progressUpdate(int progress) {
 			}
 		});
 		fm.flash(config);
@@ -182,8 +185,22 @@ public class FlashManager {
 			flashControllerConfig.setPortProtocol("stk500v2");
 			backendController = new AvrdudeController();
 		} else {
-			throw new IllegalStateException("Unknown port protocol: "+flashControllerConfig.getPortProtocol());			
+			throw new IllegalStateException("Unknown port protocol: "+flashControllerConfig.getPortProtocol());
 		}
 		return backendController;
+	}
+	
+	static public int getDeviceId(String mcuName) {
+		if (mcuName.startsWith("m168p")) {
+			return 0x1e940b;
+		} else if (mcuName.startsWith("m328p")) {
+			return 0x1e950f;
+		} else if (mcuName.startsWith("m1280")) {
+			return 0x1e9703;
+		} else if (mcuName.startsWith("m2560")) {
+			return 0x1e9801;
+		} else {
+			return 0;
+		}
 	}
 }

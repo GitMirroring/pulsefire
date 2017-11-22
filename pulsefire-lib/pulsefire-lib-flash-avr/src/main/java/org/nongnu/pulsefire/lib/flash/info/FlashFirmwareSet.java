@@ -21,18 +21,60 @@
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-package org.nongnu.pulsefire.lib.flash.avr;
+package org.nongnu.pulsefire.lib.flash.info;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.xml.bind.annotation.XmlElement;
 
 /**
- * FlashLogListener receives flash log messages.
+ * FlashFirmwareSet is a container for FlashFirmwares.
  * 
  * @author Willem Cazander
  */
-public interface FlashLogListener {
-
+public class FlashFirmwareSet extends FlashFirmware {
+	
+	private final List<FlashFirmware> firmwares;
+	private final List<FlashFirmwareSet> firmwareSets;
+	
+	public FlashFirmwareSet() {
+		firmwares = new ArrayList<FlashFirmware>();
+		firmwareSets = new ArrayList<FlashFirmwareSet>();
+	}
+	
+	public FlashFirmwareSet(String name) {
+		this();
+		setName(name);
+	}
+	
 	/**
-	 * Logs an message of the flash controller
-	 * @param message
+	 * @return the firmwares
 	 */
-	void flashLogMessage(String message);
+	@XmlElement(name=AbstractXMLMarshallerElement.FIRMWARE)
+	public List<FlashFirmware> getFirmwares() {
+		return firmwares;
+	}
+	
+	/**
+	 * @param firmware the firmware to add
+	 */
+	public void addFirmware(FlashFirmware firmware) {
+		firmwares.add(firmware);
+	}
+	
+	/**
+	 * @return the firmwareSets
+	 */
+	@XmlElement(name=AbstractXMLMarshallerElement.FIRMWARE_SET)
+	public List<FlashFirmwareSet> getFlashFirmwareSets() {
+		return firmwareSets;
+	}
+	
+	/**
+	 * @param firmwareSet the firmwareSet to add
+	 */
+	public void addFlashFirmwareSet(FlashFirmwareSet firmwareSet) {
+		firmwareSets.add(firmwareSet);
+	}
 }

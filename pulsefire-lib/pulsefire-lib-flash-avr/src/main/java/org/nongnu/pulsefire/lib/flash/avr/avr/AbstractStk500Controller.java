@@ -42,7 +42,7 @@ abstract public class AbstractStk500Controller extends AbstractFlashProgramContr
 
 	protected Logger logger = null;
 	protected SerialPort serialPort = null;
-	//static private final String SERIAL_CHARSET = "US-ASCII";
+	protected int timeout = 1500;
 	
 	public AbstractStk500Controller() {
 		logger = Logger.getLogger(AbstractStk500Controller.class.getName());
@@ -57,12 +57,7 @@ abstract public class AbstractStk500Controller extends AbstractFlashProgramContr
 		}
 		StringBuilder buf = new StringBuilder(30);
 		for (Integer data:message.getRequest()) {
-			
 			serialPort.writeInt(data);
-			//serialPort.writeString("\n",SERIAL_CHARSET);
-			//output.write(data);
-			//output.flush();
-			
 			String hex = Integer.toHexString(data);
 			if (hex.length()==1) {
 				hex = "0"+hex;
@@ -72,7 +67,11 @@ abstract public class AbstractStk500Controller extends AbstractFlashProgramContr
 			}
 			buf.append(hex);
 		}
-		//output.flush();
+		// maybe: check again with jssc and remove this left over of rxtx
+		try { // This sleep is needed for windows flashing to work correctly.
+			Thread.sleep(15); // (note: it worked when logDebug was enabled)
+		} catch (InterruptedException e) {
+		}
 		return readFlashMessage(message,buf);
 	}
 	abstract protected FlashMessage readFlashMessage(FlashMessage message,StringBuilder buf) throws SerialPortException,SerialPortTimeoutException;
@@ -106,6 +105,7 @@ abstract public class AbstractStk500Controller extends AbstractFlashProgramContr
 		} catch (InterruptedException e) {
 			logger.fine("woken");
 		}
+		serialPort.purgePort(SerialPort.PURGE_RXCLEAR + SerialPort.PURGE_TXCLEAR);
 	}
 	
 	protected void disconnectPort() throws FlashException  {
@@ -146,12 +146,9 @@ abstract public class AbstractStk500Controller extends AbstractFlashProgramContr
 		// hook point for clean up.
 	}
 	
-	public void flash(FlashControllerConfig flashControllerConfig) throws FlashException {
+	public void flashTimedRun(FlashControllerConfig flashControllerConfig) throws FlashException {
 		try {
 			flashSafe(flashControllerConfig);
-		//} catch (IOException ie) {
-		//	logMessage("IOError: "+ie.getMessage());
-		//	throw ie;
 		} catch (FlashException flashException) {
 			logMessage("Error: "+flashException.getMessage());
 			throw flashException;

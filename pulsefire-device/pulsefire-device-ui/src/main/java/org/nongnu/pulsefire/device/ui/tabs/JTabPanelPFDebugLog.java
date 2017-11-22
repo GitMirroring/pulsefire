@@ -80,7 +80,7 @@ public class JTabPanelPFDebugLog extends AbstractFireTabPanel implements ActionL
 		
 		logHandler = new UILogHandler();
 		logHandler.setFormatter(new PatternLogFormatter());
-		rootLogger.addHandler(logHandler);
+		//rootLogger.addHandler(logHandler); // TODO: fix dev logging.
 		
 		logLinesMax = new Integer(PulseFireUI.getInstance().getSettingsManager().getSettingString(PulseFireUISettingKeys.CONSOLE_LINES));
 		PulseFireUI.getInstance().getSettingsManager().addSettingListener(PulseFireUISettingKeys.CONSOLE_LINES,this); // we reuse this setting for now

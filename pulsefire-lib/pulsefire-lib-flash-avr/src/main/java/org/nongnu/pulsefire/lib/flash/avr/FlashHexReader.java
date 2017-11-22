@@ -48,7 +48,7 @@ public class FlashHexReader {
 	private Charset charset = Charset.forName("US-ASCII");
 	
 	public byte[] loadHex(File hexFile) throws FileNotFoundException, IOException {
-		return readHexData(new FileInputStream(hexFile));	
+		return loadHex(new FileInputStream(hexFile));	
 	}
 	
 	public byte[] loadHex(String hexResource) throws IOException {
@@ -60,10 +60,10 @@ public class FlashHexReader {
 		if (input==null) {
 			throw new NullPointerException("Could not find resource "+hexResource+" in classpath.");
 		}
-		return readHexData(input);
+		return loadHex(input);
 	}
 	
-	public byte[] readHexData(InputStream input) throws IOException {
+	public byte[] loadHex(InputStream input) throws IOException {
 		ByteArrayOutputStream resultData = new ByteArrayOutputStream(32768);
 		LineNumberReader reader = null;
 		try {

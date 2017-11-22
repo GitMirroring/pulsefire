@@ -51,25 +51,6 @@ public class Stk500Controller extends AbstractStk500Controller {
 		if (logDebug) {
 			logMessage("Send data: "+buf+" ("+Stk500Command.valueOfToken(message.getRequest().get(0))+")");
 		}
-		
-		// TODO: check again with jssc and remove;
-		try { // This sleep is needed for windows flashing to work correctly.
-			Thread.sleep(15); // (note: it worked when logDebug was enabled)
-		} catch (InterruptedException e) {
-		}
-		
-		int timeout = 500;
-//		while(input.available()==0) {
-//			timeout--;
-//			if (timeout==0) {
-//				throw new IOException("timeout on read.");
-//			}
-//			try {
-//				Thread.sleep(10);
-//			} catch (InterruptedException e) {
-//			}
-//		}
-		
 		int responseSize = 2;
 		if (message.getRequest().get(0) == Stk500Command.STK_GET_PARAMETER.getToken()) {
 			responseSize++; // extra read
@@ -115,15 +96,15 @@ public class Stk500Controller extends AbstractStk500Controller {
 		if (serialPort==null) {
 			return;
 		}
-		progress = 1;
+		setProgress(1);
 		rebootDevice();
-		progress = 2;
+		setProgress(2);
 		
 		// Sync serial with device
 		for (int i = 0; i < 5; i++) {
 			doFlashCommand(Stk500Command.STK_GET_SYNC);
 		}
-		progress = 3;
+		setProgress(3);
 		
 		// Check if we are connected
 		FlashMessage msg = doFlashCommand(Stk500Command.STK_GET_SYNC);
@@ -137,7 +118,7 @@ public class Stk500Controller extends AbstractStk500Controller {
 			throw new FlashException("not connected; got: "+msg.getResponse().get(1));
 		}
 		logInitSync();
-		progress = 6;
+		setProgress(6);
 		logInitProgrammer("Arduino");
 		
 		FlashMessage versionHw = doFlashCommand(Stk500Command.STK_GET_PARAMETER,0x80);
@@ -160,8 +141,8 @@ public class Stk500Controller extends AbstractStk500Controller {
 		doFlashCommand(Stk500Command.STK_ENTER_PROGMODE);
 		logMessage("AVR device initialized");
 		
-		FlashMessage deviceSign = doFlashCommand(Stk500Command.STK_READ_SIGN);
-		int deviceId = deviceSign.getResponse().get(3) + (deviceSign.getResponse().get(2)<<8) + (deviceSign.getResponse().get(1)<<16);
+		FlashMessage deviceSign = doFlashCommand(Stk500Command.STK_READ_SIGN); // TODO: where gets that +1 from ?
+		int deviceId = deviceSign.getResponse().get(3) + (deviceSign.getResponse().get(2)<<8) + (deviceSign.getResponse().get(1)+1<<16);
 		logMessage("Device signature: 0x"+Integer.toHexString(deviceId));
 		if (flashControllerConfig.getDeviceSignature()>0 && flashControllerConfig.getDeviceSignature()!=deviceId) {
 			throw new FlashException("Device signature is different: "+Integer.toHexString(deviceId)+" expected: "+Integer.toHexString(flashControllerConfig.getDeviceSignature()));
@@ -199,18 +180,17 @@ public class Stk500Controller extends AbstractStk500Controller {
 		//FlashMessage deviceFlags2 = doFlashCommand(Stk500Command.STK_SET_DEVICE,0x86,0x00,0x00,0x01,0x01,0x01,0x01,0x03,0xFF,0xFF,0xFF,0xFF,0x00,0x80,0x04,0x00,0x00,0x00,0x80,0x00);
 		//FlashMessage deviceFlagsExt2 = doFlashCommand(Stk500Command.STK_SET_DEVICE_EXT,0x05,0x04,0xd7,0xc2,0x00);
 		
-		progress = 10;
+		setProgress(10);
 		byte[] dataBytes = flashControllerConfig.getFlashData();
 		int pageSize = 0x80;
 		int pages = dataBytes.length/pageSize;
-		logFlashStart();
 		float flashTotalPercentage = 90.0f;
 		if (flashControllerConfig.isFlashVerify()) {
 			flashTotalPercentage = 80.0f;
 		}
 		
 		for (int i=0;i<=pages;i++) {
-			progress = new Float((flashTotalPercentage/pages)*i).intValue()+10;
+			setProgress(new Float((flashTotalPercentage/pages)*i).intValue()+10);
 			int address = (i*pageSize)/2;
 			if (flashControllerConfig.isLogDebug()) {
 				logMessage("Set address: "+Integer.toHexString(address));
@@ -236,12 +216,11 @@ public class Stk500Controller extends AbstractStk500Controller {
 			flash = sendFlashMessage(flash);
 			// check
 		}
-		logFlashStop();
 		if (flashControllerConfig.isFlashVerify()) {
 			logMessage("Reading flash for verify.");
 			List<Integer> readBytes = new ArrayList<Integer>(flashControllerConfig.getFlashData().length);
 			for (int i=0;i<=pages;i++) {
-				progress = new Float((10.0f/pages)*i).intValue()+90;
+				setProgress(new Float((10.0f/pages)*i).intValue()+90);
 				int address = (i*pageSize)/2;
 				if (flashControllerConfig.isLogDebug()) {
 					logMessage("Set address: "+Integer.toHexString(address));
@@ -262,6 +241,6 @@ public class Stk500Controller extends AbstractStk500Controller {
 			}
 			flashVerify(readBytes,flashControllerConfig.getFlashData());
 		}
-		progress = 100;
+		setProgress(100);
 	}
 }

@@ -23,6 +23,7 @@
 
 package org.nongnu.pulsefire.lib.flash.avr;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,12 +34,12 @@ import java.util.List;
  */
 abstract public class AbstractFlashProgramController implements FlashProgramController {
 
-	protected List<FlashLogListener> flashLogListeners = null;
-	protected int progress = 0;
+	protected List<FlashEventListener> flashEventListeners = null;
+	private int progress = 0;
 	private long flashStartTime = 0l;
 
 	public AbstractFlashProgramController() {
-		flashLogListeners = new ArrayList<FlashLogListener>(3);
+		flashEventListeners = new ArrayList<FlashEventListener>(3);
 	}
 
 	/**
@@ -48,17 +49,34 @@ abstract public class AbstractFlashProgramController implements FlashProgramCont
 		return progress;
 	}
 	
-	public void addFlashLogListener(FlashLogListener flashLogListener) {
-		flashLogListeners.add(flashLogListener);
+	protected void setProgress(int value) {
+		if (value < progress) {
+			throw new IllegalArgumentException("value: "+value+" is smaller then current progress: "+progress);
+		}
+		if (value > 100) {
+			value = 100; // soft limit
+		}
+		if (value == progress) {
+			return; // auto calcutions
+		}
+		progress = value;
+		for (int i=flashEventListeners.size()-1;i>=0;i--) {
+			FlashEventListener l = flashEventListeners.get(i);
+			l.progressUpdate(progress);
+		}
 	}
 	
-	public void removeFlashLogListener(FlashLogListener flashLogListener) {
-		flashLogListeners.remove(flashLogListener);
+	public void addFlashEventListener(FlashEventListener flashEventListener) {
+		flashEventListeners.add(flashEventListener);
+	}
+	
+	public void removeFlashEventListener(FlashEventListener flashEventListener) {
+		flashEventListeners.remove(flashEventListener);
 	}
 
 	protected void logMessage(String message) {
-		for (int i=flashLogListeners.size()-1;i>=0;i--) {
-			FlashLogListener l = flashLogListeners.get(i);
+		for (int i=flashEventListeners.size()-1;i>=0;i--) {
+			FlashEventListener l = flashEventListeners.get(i);
 			l.flashLogMessage(message);
 		}
 	}
@@ -71,12 +89,12 @@ abstract public class AbstractFlashProgramController implements FlashProgramCont
 		logMessage("Programmer: "+programmer);
 	}
 	
-	protected void logFlashStart() {
+	private void logFlashStart() {
 		logMessage("Start flashing...");
 		flashStartTime = System.currentTimeMillis();
 	}
 	
-	protected void logFlashStop() {
+	private void logFlashStop() {
 		long totalTime = System.currentTimeMillis()-flashStartTime;
 		logMessage("Flashing is done in: "+totalTime+" ms.");
 	}
@@ -94,5 +112,13 @@ abstract public class AbstractFlashProgramController implements FlashProgramCont
 			}
 		}
 		logMessage("Verified "+readBytes.size()+" bytes flash oke.");
+	}
+	
+	abstract protected void flashTimedRun(FlashControllerConfig flashControllerConfig) throws FlashException, IOException;
+	
+	public final void flash(FlashControllerConfig flashControllerConfig) throws FlashException, IOException {
+		logFlashStart();
+		flashTimedRun(flashControllerConfig);
+		logFlashStop();
 	}
 }

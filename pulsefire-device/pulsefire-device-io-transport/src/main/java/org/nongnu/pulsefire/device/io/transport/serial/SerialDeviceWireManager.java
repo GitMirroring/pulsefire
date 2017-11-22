@@ -80,6 +80,7 @@ public class SerialDeviceWireManager extends AbstractDeviceWireManager {
 			SerialPort serialPort = new SerialPort(port);
 			serialPort.openPort();
 			serialPort.setParams(SerialPort.BAUDRATE_115200, SerialPort.DATABITS_8, SerialPort.STOPBITS_1, SerialPort.PARITY_NONE);
+			serialPort.purgePort(SerialPort.PURGE_RXCLEAR + SerialPort.PURGE_TXCLEAR);
 			
 			// Create and start backend thread for serial communication.
 			connectPhase = "Start IO thread";connectProgress = 2;

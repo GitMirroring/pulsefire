@@ -28,15 +28,14 @@ package org.nongnu.pulsefire.lib.flash.avr;
  * 
  * @author Willem Cazander
  */
-public class FlashException extends Exception {
-
-	private static final long serialVersionUID = 6935774672121212468L;
-
+@SuppressWarnings("serial")
+public final class FlashException extends Exception {
+	
 	public FlashException(String message) {
 		super(message);
 	}
 	
-	public FlashException(String message,Exception e) {
-		super(message,e);
+	public FlashException(String message, Exception e) {
+		super(message, e);
 	}
 }

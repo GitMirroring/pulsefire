@@ -151,6 +151,7 @@ atmega2560-1691
 #
 
 atmega328p-1601: MCU = atmega328p
+atmega328p-1601: DESC = Image without lcd and spi.
 atmega328p-1601: F_CPU = 16000000
 atmega328p-1601: CFLAGS += -mmcu=$(MCU)
 atmega328p-1601: PFLAGS += -DSF_ENABLE_PWM
@@ -228,6 +229,7 @@ atmega328p-1603-isp: avr-flash
 
 
 atmega328p-1604: MCU = atmega328p
+atmega328p-1604: DESC = All option maxed out.
 atmega328p-1604: F_CPU = 16000000
 atmega328p-1604: CFLAGS += -mmcu=$(MCU)
 atmega328p-1604: PFLAGS += -DSF_ENABLE_PWM
@@ -255,6 +257,7 @@ atmega328p-1604-isp: avr-flash
 
 
 atmega328p-1691: MCU = atmega328p
+atmega328p-1601: DESC = Minimal image dedicated for server based appliances.
 atmega328p-1691: F_CPU = 16000000
 atmega328p-1691: CFLAGS += -mmcu=$(MCU)
 atmega328p-1691: PFLAGS += -DSF_ENABLE_ADC

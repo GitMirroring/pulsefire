@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<flash-info>
+    <firmware-set name="atmega168p">
+        <firmware-programmer flashVerify="false" mcuType="m168p" protocol="arduino"/>
+        <firmware file="build/atmega168p-1691/pulsefire.hex" name="atmega168p-1691" schematic="sdf">
+            <firmware-flag>MAL</firmware-flag>
+            <firmware-flag>ADC</firmware-flag>
+            <firmware-flag>SPI</firmware-flag>
+            <firmware-option name="F_CPU">16000000</firmware-option>
+        </firmware>
+    </firmware-set>
+    <firmware-set name="atmega328p">
+        <firmware-programmer flashVerify="false" mcuType="m328p" protocol="arduino"/>
+        <firmware file="build/atmega328p-1603/pulsefire.hex" name="atmega328p-1603">
+            <firmware-flag>PWM</firmware-flag>
+            <firmware-flag>ADC</firmware-flag>
+            <firmware-flag>PTC0</firmware-flag>
+            <firmware-flag>PTT</firmware-flag>
+            <firmware-flag>STV</firmware-flag>
+            <firmware-flag>VFC</firmware-flag>
+            <firmware-flag>VSC0</firmware-flag>
+            <firmware-flag>MAL</firmware-flag>
+            <firmware-flag>LCD</firmware-flag>
+            <firmware-option name="F_CPU">16000000</firmware-option>
+        </firmware>
+        <firmware file="build/atmega328p-1602/pulsefire.hex" name="atmega328p-1602">
+            <firmware-flag>PWM</firmware-flag>
+            <firmware-flag>ADC</firmware-flag>
+            <firmware-flag>PTC0</firmware-flag>
+            <firmware-flag>PTT</firmware-flag>
+            <firmware-flag>STV</firmware-flag>
+            <firmware-flag>VFC</firmware-flag>
+            <firmware-flag>VSC0</firmware-flag>
+            <firmware-flag>MAL</firmware-flag>
+            <firmware-flag>SPI</firmware-flag>
+            <firmware-option name="F_CPU">16000000</firmware-option>
+        </firmware>
+        <firmware file="build/atmega328p-1604/pulsefire.hex" name="atmega328p-1604">
+            <firmware-flag>PWM</firmware-flag>
+            <firmware-flag>ADC</firmware-flag>
+            <firmware-flag>PTC0</firmware-flag>
+            <firmware-flag>PTT</firmware-flag>
+            <firmware-flag>STV</firmware-flag>
+            <firmware-flag>VFC</firmware-flag>
+            <firmware-flag>VSC0</firmware-flag>
+            <firmware-flag>MAL</firmware-flag>
+            <firmware-flag>LCD</firmware-flag>
+            <firmware-flag>SPI</firmware-flag>
+            <firmware-option name="F_CPU">16000000</firmware-option>
+        </firmware>
+        <firmware file="build/atmega328p-2001/pulsefire.hex" name="atmega328p-2001">
+            <firmware-flag>PWM</firmware-flag>
+            <firmware-flag>ADC</firmware-flag>
+            <firmware-flag>PTC0</firmware-flag>
+            <firmware-flag>PTT</firmware-flag>
+            <firmware-flag>STV</firmware-flag>
+            <firmware-flag>VFC</firmware-flag>
+            <firmware-flag>VSC0</firmware-flag>
+            <firmware-flag>MAL</firmware-flag>
+            <firmware-option name="F_CPU">20000000</firmware-option>
+        </firmware>
+        <firmware file="build/atmega328p-2002/pulsefire.hex" name="atmega328p-2002">
+            <firmware-flag>PWM</firmware-flag>
+            <firmware-flag>ADC</firmware-flag>
+            <firmware-flag>PTC0</firmware-flag>
+            <firmware-flag>PTT</firmware-flag>
+            <firmware-flag>STV</firmware-flag>
+            <firmware-flag>VFC</firmware-flag>
+            <firmware-flag>VSC0</firmware-flag>
+            <firmware-flag>MAL</firmware-flag>
+            <firmware-flag>SPI</firmware-flag>
+            <firmware-option name="F_CPU">20000000</firmware-option>
+        </firmware>
+        <firmware file="build/atmega328p-2003/pulsefire.hex" name="atmega328p-2003">
+            <firmware-flag>PWM</firmware-flag>
+            <firmware-flag>ADC</firmware-flag>
+            <firmware-flag>PTC0</firmware-flag>
+            <firmware-flag>PTT</firmware-flag>
+            <firmware-flag>STV</firmware-flag>
+            <firmware-flag>VFC</firmware-flag>
+            <firmware-flag>VSC0</firmware-flag>
+            <firmware-flag>MAL</firmware-flag>
+            <firmware-flag>LCD</firmware-flag>
+            <firmware-option name="F_CPU">20000000</firmware-option>
+        </firmware>
+        <firmware file="build/atmega328p-2004/pulsefire.hex" name="atmega328p-2004">
+            <firmware-flag>PWM</firmware-flag>
+            <firmware-flag>ADC</firmware-flag>
+            <firmware-flag>PTC0</firmware-flag>
+            <firmware-flag>PTT</firmware-flag>
+            <firmware-flag>STV</firmware-flag>
+            <firmware-flag>VFC</firmware-flag>
+            <firmware-flag>VSC0</firmware-flag>
+            <firmware-flag>MAL</firmware-flag>
+            <firmware-flag>LCD</firmware-flag>
+            <firmware-flag>SPI</firmware-flag>
+            <firmware-option name="F_CPU">20000000</firmware-option>
+        </firmware>
+        <firmware file="build/atmega328p-1601/pulsefire.hex" name="atmega328p-1601">
+            <firmware-flag>PWM</firmware-flag>
+            <firmware-flag>ADC</firmware-flag>
+            <firmware-flag>PTC0</firmware-flag>
+            <firmware-flag>PTT</firmware-flag>
+            <firmware-flag>STV</firmware-flag>
+            <firmware-flag>VFC</firmware-flag>
+            <firmware-flag>VSC0</firmware-flag>
+            <firmware-flag>MAL</firmware-flag>
+            <firmware-option name="F_CPU">16000000</firmware-option>
+        </firmware>
+        <firmware file="build/atmega328p-1691/pulsefire.hex" name="atmega328p-1691">
+            <firmware-flag>ADC</firmware-flag>
+            <firmware-flag>MAL</firmware-flag>
+            <firmware-flag>SPI</firmware-flag>
+            <firmware-option name="F_CPU">16000000</firmware-option>
+        </firmware>
+        <firmware file="build/atmega328p-2091/pulsefire.hex" name="atmega328p-2091">
+            <firmware-flag>ADC</firmware-flag>
+            <firmware-flag>MAL</firmware-flag>
+            <firmware-flag>SPI</firmware-flag>
+            <firmware-option name="F_CPU">20000000</firmware-option>
+        </firmware>
+    </firmware-set>
+    <firmware-set name="atmega1280">
+        <firmware-programmer flashVerify="false" mcuType="m1280" protocol="arduino"/>
+        <firmware file="build/atmega1280-1601/pulsefire.hex" name="atmega1280-1601">
+            <firmware-flag>PWM</firmware-flag>
+            <firmware-flag>CIP</firmware-flag>
+            <firmware-flag>ADC</firmware-flag>
+            <firmware-flag>PTC0</firmware-flag>
+            <firmware-flag>PTC1</firmware-flag>
+            <firmware-flag>PTT</firmware-flag>
+            <firmware-flag>STV</firmware-flag>
+            <firmware-flag>VFC</firmware-flag>
+            <firmware-flag>VSC0</firmware-flag>
+            <firmware-flag>VSC1</firmware-flag>
+            <firmware-flag>MAL</firmware-flag>
+            <firmware-option name="F_CPU">16000000</firmware-option>
+        </firmware>
+        <firmware file="build/atmega1280-1603/pulsefire.hex" name="atmega1280-1603">
+            <firmware-flag>PWM</firmware-flag>
+            <firmware-flag>CIP</firmware-flag>
+            <firmware-flag>ADC</firmware-flag>
+            <firmware-flag>PTC0</firmware-flag>
+            <firmware-flag>PTC1</firmware-flag>
+            <firmware-flag>PTT</firmware-flag>
+            <firmware-flag>STV</firmware-flag>
+            <firmware-flag>VFC</firmware-flag>
+            <firmware-flag>VSC0</firmware-flag>
+            <firmware-flag>VSC1</firmware-flag>
+            <firmware-flag>MAL</firmware-flag>
+            <firmware-flag>LCD</firmware-flag>
+            <firmware-option name="F_CPU">16000000</firmware-option>
+        </firmware>
+        <firmware file="build/atmega1280-1602/pulsefire.hex" name="atmega1280-1602">
+            <firmware-flag>PWM</firmware-flag>
+            <firmware-flag>CIP</firmware-flag>
+            <firmware-flag>ADC</firmware-flag>
+            <firmware-flag>PTC0</firmware-flag>
+            <firmware-flag>PTC1</firmware-flag>
+            <firmware-flag>PTT</firmware-flag>
+            <firmware-flag>STV</firmware-flag>
+            <firmware-flag>VFC</firmware-flag>
+            <firmware-flag>VSC0</firmware-flag>
+            <firmware-flag>VSC1</firmware-flag>
+            <firmware-flag>MAL</firmware-flag>
+            <firmware-flag>SPI</firmware-flag>
+            <firmware-option name="F_CPU">16000000</firmware-option>
+        </firmware>
+        <firmware file="build/atmega1280-1691/pulsefire.hex" name="atmega1280-1691">
+            <firmware-flag>CIP</firmware-flag>
+            <firmware-flag>ADC</firmware-flag>
+            <firmware-flag>MAL</firmware-flag>
+            <firmware-flag>SPI</firmware-flag>
+            <firmware-option name="F_CPU">16000000</firmware-option>
+        </firmware>
+        <firmware file="build/atmega1280-1604/pulsefire.hex" name="atmega1280-1604">
+            <firmware-flag>PWM</firmware-flag>
+            <firmware-flag>CIP</firmware-flag>
+            <firmware-flag>ADC</firmware-flag>
+            <firmware-flag>PTC0</firmware-flag>
+            <firmware-flag>PTC1</firmware-flag>
+            <firmware-flag>PTT</firmware-flag>
+            <firmware-flag>STV</firmware-flag>
+            <firmware-flag>VFC</firmware-flag>
+            <firmware-flag>VSC0</firmware-flag>
+            <firmware-flag>VSC1</firmware-flag>
+            <firmware-flag>MAL</firmware-flag>
+            <firmware-flag>LCD</firmware-flag>
+            <firmware-flag>SPI</firmware-flag>
+            <firmware-option name="F_CPU">16000000</firmware-option>
+        </firmware>
+    </firmware-set>
+    <firmware-set name="atmega2560">
+        <firmware-programmer flashVerify="false" mcuType="m2560" protocol="stk500v2"/>
+        <firmware file="build/atmega2560-1604/pulsefire.hex" name="atmega2560-1604">
+            <firmware-flag>PWM</firmware-flag>
+            <firmware-flag>CIP</firmware-flag>
+            <firmware-flag>ADC</firmware-flag>
+            <firmware-flag>PTC0</firmware-flag>
+            <firmware-flag>PTC1</firmware-flag>
+            <firmware-flag>PTT</firmware-flag>
+            <firmware-flag>STV</firmware-flag>
+            <firmware-flag>VFC</firmware-flag>
+            <firmware-flag>VSC0</firmware-flag>
+            <firmware-flag>VSC1</firmware-flag>
+            <firmware-flag>MAL</firmware-flag>
+            <firmware-flag>LCD</firmware-flag>
+            <firmware-flag>SPI</firmware-flag>
+            <firmware-option name="F_CPU">16000000</firmware-option>
+        </firmware>
+        <firmware file="build/atmega2560-1601/pulsefire.hex" name="atmega2560-1601">
+            <firmware-flag>PWM</firmware-flag>
+            <firmware-flag>CIP</firmware-flag>
+            <firmware-flag>ADC</firmware-flag>
+            <firmware-flag>PTC0</firmware-flag>
+            <firmware-flag>PTC1</firmware-flag>
+            <firmware-flag>PTT</firmware-flag>
+            <firmware-flag>STV</firmware-flag>
+            <firmware-flag>VFC</firmware-flag>
+            <firmware-flag>VSC0</firmware-flag>
+            <firmware-flag>VSC1</firmware-flag>
+            <firmware-flag>MAL</firmware-flag>
+            <firmware-option name="F_CPU">16000000</firmware-option>
+        </firmware>
+        <firmware file="build/atmega2560-1602/pulsefire.hex" name="atmega2560-1602">
+            <firmware-flag>PWM</firmware-flag>
+            <firmware-flag>CIP</firmware-flag>
+            <firmware-flag>ADC</firmware-flag>
+            <firmware-flag>PTC0</firmware-flag>
+            <firmware-flag>PTC1</firmware-flag>
+            <firmware-flag>PTT</firmware-flag>
+            <firmware-flag>STV</firmware-flag>
+            <firmware-flag>VFC</firmware-flag>
+            <firmware-flag>VSC0</firmware-flag>
+            <firmware-flag>VSC1</firmware-flag>
+            <firmware-flag>MAL</firmware-flag>
+            <firmware-flag>SPI</firmware-flag>
+            <firmware-option name="F_CPU">16000000</firmware-option>
+        </firmware>
+        <firmware file="build/atmega2560-1603/pulsefire.hex" name="atmega2560-1603">
+            <firmware-flag>PWM</firmware-flag>
+            <firmware-flag>CIP</firmware-flag>
+            <firmware-flag>ADC</firmware-flag>
+            <firmware-flag>PTC0</firmware-flag>
+            <firmware-flag>PTC1</firmware-flag>
+            <firmware-flag>PTT</firmware-flag>
+            <firmware-flag>STV</firmware-flag>
+            <firmware-flag>VFC</firmware-flag>
+            <firmware-flag>VSC0</firmware-flag>
+            <firmware-flag>VSC1</firmware-flag>
+            <firmware-flag>MAL</firmware-flag>
+            <firmware-flag>LCD</firmware-flag>
+            <firmware-option name="F_CPU">16000000</firmware-option>
+        </firmware>
+        <firmware file="build/atmega2560-1691/pulsefire.hex" name="atmega2560-1691">
+            <firmware-flag>ADC</firmware-flag>
+            <firmware-flag>CIP</firmware-flag>
+            <firmware-flag>MAL</firmware-flag>
+            <firmware-flag>SPI</firmware-flag>
+            <firmware-option name="F_CPU">16000000</firmware-option>
+        </firmware>
+    </firmware-set>
+</flash-info>
