@@ -37,7 +37,7 @@ Pin#	I/O		DEFAULT		SPI			LCD			LCD+SPI		PulseFire
 - 1     OUT     USB-TX      <--         <--         <--
 - 2     OUT     OSC-3B      <--         <--         <--         CIP 1
 - 3     OUT     OSC-3C      <--         <--         <--         CIP 1
-- 4     n/a     free        free        free        free
+- 4     n/a     free        <--         <--         <--
 - 5     OUT     OSC-3A      <--         <--         <--         CIP 1
 - 6     OUT     OSC-4A      <--         <--         <--         CIP 2
 - 7     OUT     OSC-4B      <--         <--         <--         CIP 2
@@ -71,8 +71,8 @@ Pin#	I/O		DEFAULT		SPI			LCD			LCD+SPI		PulseFire
 - 35    OUT     PC2         <--         <--         <--
 - 36    OUT     PC1         <--         <--         <--
 - 37    OUT     PC0         <--         <--         <--
-- 38    OUT     free        free        LCD-RS      LCD-RS
-- 39    OUT     free        free        LCD-E       LCD-E
+- 38    OUT     free        <--         LCD-RS      LCD-RS
+- 39    OUT     free        <--         LCD-E       LCD-E
 - 40    OUT     DIC-MUX1    <--         <--         <--
 - 41    OUT     DIC-MUX0    <--         <--         <--
 - 42    IN      DIC-3       <--         <--         <--
