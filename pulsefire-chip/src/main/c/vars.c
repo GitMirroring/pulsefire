@@ -45,7 +45,7 @@ PF variable fields metadata:
 const CHIP_PTR_TYPE PF_VARS[PF_VARS_PF_SIZE+PF_VARS_AVR_SIZE+PF_VARS_AVR_MEGA_SIZE+
   PF_VARS_CIP_SIZE+PF_VARS_SPI_SIZE+PF_VARS_VSC0_SIZE+PF_VARS_VSC1_SIZE+
   PF_VARS_PWM_SIZE+PF_VARS_LCD_SIZE+
-  PF_VARS_ADC_SIZE+PF_VARS_PTC0_SIZE+PF_VARS_PTC1_SIZE+
+  PF_VARS_PTC0_SIZE+PF_VARS_PTC1_SIZE+
   PF_VARS_PTT_SIZE+PF_VARS_STV_SIZE+PF_VARS_VFC_SIZE+
   PF_VARS_MAL_SIZE][PFVF_DEF+ONE] CHIP_PROGMEM = {
 
@@ -206,12 +206,10 @@ const CHIP_PTR_TYPE PF_VARS[PF_VARS_PF_SIZE+PF_VARS_AVR_SIZE+PF_VARS_AVR_MEGA_SI
 	{PFVT_8BIT,  (CHIP_PTR_TYPE)&pf_conf.mal_wait,            (CHIP_PTR_TYPE)&pmConfMALWait,         0xFF,                PFVB_NONE,                      ZERO},
 #endif
 
-#ifdef SF_ENABLE_ADC
 	{PFVT_16BIT+(QMAP_SIZE<<13)+(ADC_MAP_MAX<<8),
 			(CHIP_PTR_TYPE)&pf_conf.adc_map,                  (CHIP_PTR_TYPE)&pmConfAdcMap,          0xFFFF,              PFVB_NOMAP+PFVB_NOMENU,         0xFFFF},
 	{PFVT_16BIT, (CHIP_PTR_TYPE)&pf_conf.adc_enable,          (CHIP_PTR_TYPE)&pmConfAdcEnable,       0xFFFF,              PFVB_NOMAP+PFVB_NOMENU,         ZERO},
 	{PFVT_8BIT,  (CHIP_PTR_TYPE)&pf_conf.adc_jitter,          (CHIP_PTR_TYPE)&pmConfAdcJitter,       0xFF,                PFVB_NOMAP+PFVB_NOMENU,         DEFAULT_SYS_ADC_JITTER},
-#endif
 
 	{PFVT_16BIT+(QMAP_SIZE<<13)+(INT_MAP_MAX<<8),
                  (CHIP_PTR_TYPE)&pf_conf.int_map,             (CHIP_PTR_TYPE)&pmConfIntMap,          0xFFFF,              PFVB_NOMAP+PFVB_NOMENU,         0xFFFF},
@@ -265,13 +263,11 @@ const CHIP_PTR_TYPE PF_VARS[PF_VARS_PF_SIZE+PF_VARS_AVR_SIZE+PF_VARS_AVR_MEGA_SI
 	{PFVT_32BIT, (CHIP_PTR_TYPE)&pf_data.sys_uptime,          (CHIP_PTR_TYPE)&pmDataSysUpTime,       ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
 	{PFVT_16BIT, (CHIP_PTR_TYPE)&pf_data.sys_speed,           (CHIP_PTR_TYPE)&pmDataSysSpeed,        ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
 
-#ifdef SF_ENABLE_ADC
 	{PFVT_16BIT+(ADC_MAP_MAX<<8),
 			(CHIP_PTR_TYPE)&pf_data.adc_value,                (CHIP_PTR_TYPE)&pmDataAdcValue,        0xFFFF,              PFVB_DATA+PFVB_NOMAP+PFVB_PUSH, ZERO},
 	{PFVT_8BIT,  (CHIP_PTR_TYPE)&pf_data.adc_state,           (CHIP_PTR_TYPE)&pmDataAdcState,        ADC_STATE_DONE,      PFVB_DATA+PFVB_NOMAP,           ADC_STATE_IDLE},
 	{PFVT_8BIT,  (CHIP_PTR_TYPE)&pf_data.adc_state_idx,       (CHIP_PTR_TYPE)&pmDataAdcStateIdx,     ADC_MAP_MAX,         PFVB_DATA+PFVB_NOMAP,           ZERO},
 	{PFVT_16BIT, (CHIP_PTR_TYPE)&pf_data.adc_state_value,     (CHIP_PTR_TYPE)&pmDataAdcStateValue,   0xFFFF,              PFVB_DATA+PFVB_NOMAP,           ZERO},
-#endif
 
 	{PFVT_16BIT, (CHIP_PTR_TYPE)&pf_data.int_0freq,           (CHIP_PTR_TYPE)&pmDataInt0Freq,        0xFFFF,              PFVB_DATA+PFVB_NOMAP,           ZERO},
 	{PFVT_16BIT, (CHIP_PTR_TYPE)&pf_data.int_0freq_cnt,       (CHIP_PTR_TYPE)&pmDataInt0FreqCnt,     0xFFFF,              PFVB_DATA+PFVB_NOMAP,           ZERO},

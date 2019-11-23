@@ -107,23 +107,19 @@ atmega328p-1601 \
 atmega328p-1602 \
 atmega328p-1603 \
 atmega328p-1604 \
-atmega328p-1691 \
 atmega328p-2001 \
 atmega328p-2002 \
 atmega328p-2003 \
 atmega328p-2004 \
-atmega328p-2091 \
-atmega168p-1691 \
+atmega168p-1601 \
 atmega1280-1601 \
 atmega1280-1602 \
 atmega1280-1603 \
 atmega1280-1604 \
-atmega1280-1691 \
 atmega2560-1601 \
 atmega2560-1602 \
 atmega2560-1603 \
-atmega2560-1604 \
-atmega2560-1691 
+atmega2560-1604
 
 #
 # ---- Note on check of firmware upload size;
@@ -134,7 +130,7 @@ atmega2560-1691
 # atmega1280
 #    has max upload size is 126976
 #
-# atmega168p
+# atmega328p
 #    has max upload size is 30720
 #    Current image is 27312 (#1604)
 #
@@ -151,11 +147,10 @@ atmega2560-1691
 #
 
 atmega328p-1601: MCU = atmega328p
-atmega328p-1601: DESC = Image without lcd and spi.
+atmega328p-1601: DESC = no lcd and no spi.
 atmega328p-1601: F_CPU = 16000000
 atmega328p-1601: CFLAGS += -mmcu=$(MCU)
 atmega328p-1601: PFLAGS += -DSF_ENABLE_PWM
-atmega328p-1601: PFLAGS += -DSF_ENABLE_ADC
 atmega328p-1601: PFLAGS += -DSF_ENABLE_PTC0
 atmega328p-1601: PFLAGS += -DSF_ENABLE_PTT
 atmega328p-1601: PFLAGS += -DSF_ENABLE_STV
@@ -177,10 +172,10 @@ atmega328p-1601-isp: avr-flash
 
 
 atmega328p-1602: MCU = atmega328p
+atmega328p-1602: DESC = with spi and no lcd.
 atmega328p-1602: F_CPU = 16000000
 atmega328p-1602: CFLAGS += -mmcu=$(MCU)
 atmega328p-1602: PFLAGS += -DSF_ENABLE_PWM
-atmega328p-1602: PFLAGS += -DSF_ENABLE_ADC
 atmega328p-1602: PFLAGS += -DSF_ENABLE_PTC0
 atmega328p-1602: PFLAGS += -DSF_ENABLE_PTT
 atmega328p-1602: PFLAGS += -DSF_ENABLE_STV
@@ -203,10 +198,10 @@ atmega328p-1602-isp: avr-flash
 
 
 atmega328p-1603: MCU = atmega328p
+atmega328p-1603: DESC = with lcd and no spi.
 atmega328p-1603: F_CPU = 16000000
 atmega328p-1603: CFLAGS += -mmcu=$(MCU)
 atmega328p-1603: PFLAGS += -DSF_ENABLE_PWM
-atmega328p-1603: PFLAGS += -DSF_ENABLE_ADC
 atmega328p-1603: PFLAGS += -DSF_ENABLE_PTC0
 atmega328p-1603: PFLAGS += -DSF_ENABLE_PTT
 atmega328p-1603: PFLAGS += -DSF_ENABLE_STV
@@ -229,11 +224,10 @@ atmega328p-1603-isp: avr-flash
 
 
 atmega328p-1604: MCU = atmega328p
-atmega328p-1604: DESC = All option maxed out.
+atmega328p-1604: DESC = with spi and with lcd.
 atmega328p-1604: F_CPU = 16000000
 atmega328p-1604: CFLAGS += -mmcu=$(MCU)
 atmega328p-1604: PFLAGS += -DSF_ENABLE_PWM
-atmega328p-1604: PFLAGS += -DSF_ENABLE_ADC
 atmega328p-1604: PFLAGS += -DSF_ENABLE_PTC0
 atmega328p-1604: PFLAGS += -DSF_ENABLE_PTT
 atmega328p-1604: PFLAGS += -DSF_ENABLE_STV
@@ -256,32 +250,10 @@ atmega328p-1604-isp: ISP_PROG = arduino
 atmega328p-1604-isp: avr-flash
 
 
-atmega328p-1691: MCU = atmega328p
-atmega328p-1601: DESC = Minimal image dedicated for server based appliances.
-atmega328p-1691: F_CPU = 16000000
-atmega328p-1691: CFLAGS += -mmcu=$(MCU)
-atmega328p-1691: PFLAGS += -DSF_ENABLE_ADC
-atmega328p-1691: PFLAGS += -DSF_ENABLE_MAL
-atmega328p-1691: PFLAGS += -DSF_ENABLE_SPI
-atmega328p-1691: TARGET = atmega328p-1691
-atmega328p-1691: $(TPATH)/atmega328p-1691/pulsefire.hex
-$(TPATH)/atmega328p-1691/pulsefire.hex:
-	mkdir -p $(TPATH)/$(TARGET)
-	$(CC) $(SOURCE) -o $(TPATH)/$(TARGET)/$(PF).elf $(AVRFLAGS) $(PFLAGS) $(LDFLAGS)
-	$(OBJCOPY) -O ihex -R .eeprom $(TPATH)/$(TARGET)/$(PF).elf $(TPATH)/$(TARGET)/$(PF).hex
-
-atmega328p-1691-isp: atmega328p-1691
-atmega328p-1691-isp: TARGET = atmega328p-1691
-atmega328p-1691-isp: ISP_MCU = m328p
-atmega328p-1691-isp: ISP_PROG = arduino
-atmega328p-1691-isp: avr-flash
-
-
 atmega328p-2001: MCU = atmega328p
 atmega328p-2001: F_CPU = 20000000
 atmega328p-2001: CFLAGS += -mmcu=$(MCU)
 atmega328p-2001: PFLAGS += -DSF_ENABLE_PWM
-atmega328p-2001: PFLAGS += -DSF_ENABLE_ADC
 atmega328p-2001: PFLAGS += -DSF_ENABLE_PTC0
 atmega328p-2001: PFLAGS += -DSF_ENABLE_PTT
 atmega328p-2001: PFLAGS += -DSF_ENABLE_STV
@@ -306,7 +278,6 @@ atmega328p-2002: MCU = atmega328p
 atmega328p-2002: F_CPU = 20000000
 atmega328p-2002: CFLAGS += -mmcu=$(MCU)
 atmega328p-2002: PFLAGS += -DSF_ENABLE_PWM
-atmega328p-2002: PFLAGS += -DSF_ENABLE_ADC
 atmega328p-2002: PFLAGS += -DSF_ENABLE_PTC0
 atmega328p-2002: PFLAGS += -DSF_ENABLE_PTT
 atmega328p-2002: PFLAGS += -DSF_ENABLE_STV
@@ -332,7 +303,6 @@ atmega328p-2003: MCU = atmega328p
 atmega328p-2003: F_CPU = 20000000
 atmega328p-2003: CFLAGS += -mmcu=$(MCU)
 atmega328p-2003: PFLAGS += -DSF_ENABLE_PWM
-atmega328p-2003: PFLAGS += -DSF_ENABLE_ADC
 atmega328p-2003: PFLAGS += -DSF_ENABLE_PTC0
 atmega328p-2003: PFLAGS += -DSF_ENABLE_PTT
 atmega328p-2003: PFLAGS += -DSF_ENABLE_STV
@@ -358,7 +328,6 @@ atmega328p-2004: MCU = atmega328p
 atmega328p-2004: F_CPU = 20000000
 atmega328p-2004: CFLAGS += -mmcu=$(MCU)
 atmega328p-2004: PFLAGS += -DSF_ENABLE_PWM
-atmega328p-2004: PFLAGS += -DSF_ENABLE_ADC
 atmega328p-2004: PFLAGS += -DSF_ENABLE_PTC0
 atmega328p-2004: PFLAGS += -DSF_ENABLE_PTT
 atmega328p-2004: PFLAGS += -DSF_ENABLE_STV
@@ -381,25 +350,6 @@ atmega328p-2004-isp: ISP_PROG = arduino
 atmega328p-2004-isp: avr-flash
 
 
-atmega328p-2091: MCU = atmega328p
-atmega328p-2091: F_CPU = 20000000
-atmega328p-2091: CFLAGS += -mmcu=$(MCU)
-atmega328p-2091: PFLAGS += -DSF_ENABLE_ADC
-atmega328p-2091: PFLAGS += -DSF_ENABLE_MAL
-atmega328p-2091: PFLAGS += -DSF_ENABLE_SPI
-atmega328p-2091: TARGET = atmega328p-2091
-atmega328p-2091: $(TPATH)/atmega328p-2091/pulsefire.hex
-$(TPATH)/atmega328p-2091/pulsefire.hex:
-	mkdir -p $(TPATH)/$(TARGET)
-	$(CC) $(SOURCE) -o $(TPATH)/$(TARGET)/$(PF).elf $(AVRFLAGS) $(PFLAGS) $(LDFLAGS)
-	$(OBJCOPY) -O ihex -R .eeprom $(TPATH)/$(TARGET)/$(PF).elf $(TPATH)/$(TARGET)/$(PF).hex
-
-atmega328p-2091-isp: atmega328p-2091
-atmega328p-2091-isp: TARGET = atmega328p-2091
-atmega328p-2091-isp: ISP_MCU = m328p
-atmega328p-2091-isp: ISP_PROG = arduino
-atmega328p-2091-isp: avr-flash
-
 
 #
 #====================================
@@ -407,24 +357,23 @@ atmega328p-2091-isp: avr-flash
 #====================================
 #
 
-atmega168p-1691: MCU = atmega168p
-atmega168p-1691: F_CPU = 16000000
-atmega168p-1691: CFLAGS += -mmcu=$(MCU)
-atmega168p-1691: PFLAGS += -DSF_ENABLE_MAL
-atmega168p-1691: PFLAGS += -DSF_ENABLE_ADC
-atmega168p-1691: PFLAGS += -DSF_ENABLE_SPI
-atmega168p-1691: TARGET = atmega168p-1691
-atmega168p-1691: $(TPATH)/atmega168p-1691/pulsefire.hex
-$(TPATH)/atmega168p-1691/pulsefire.hex:
+atmega168p-1601: MCU = atmega168p
+atmega168p-1601: F_CPU = 16000000
+atmega168p-1601: CFLAGS += -mmcu=$(MCU)
+atmega168p-1601: PFLAGS += -DSF_ENABLE_MAL
+atmega168p-1601: PFLAGS += -DSF_ENABLE_SPI
+atmega168p-1601: TARGET = atmega168p-1601
+atmega168p-1601: $(TPATH)/atmega168p-1601/pulsefire.hex
+$(TPATH)/atmega168p-1601/pulsefire.hex:
 	mkdir -p $(TPATH)/$(TARGET)
 	$(CC) $(SOURCE) -o $(TPATH)/$(TARGET)/$(PF).elf $(AVRFLAGS) $(PFLAGS) $(LDFLAGS)
 	$(OBJCOPY) -O ihex -R .eeprom $(TPATH)/$(TARGET)/$(PF).elf $(TPATH)/$(TARGET)/$(PF).hex
 
-atmega168p-1691-isp: atmega168p-1691
-atmega168p-1691-isp: TARGET = atmega168p-1691
-atmega168p-1691-isp: ISP_MCU = m168p
-atmega168p-1691-isp: ISP_PROG = arduino
-atmega168p-1691-isp: avr-flash
+atmega168p-1601-isp: atmega168p-1601
+atmega168p-1601-isp: TARGET = atmega168p-1601
+atmega168p-1601-isp: ISP_MCU = m168p
+atmega168p-1601-isp: ISP_PROG = arduino
+atmega168p-1601-isp: avr-flash
 
 #
 #====================================
@@ -437,7 +386,6 @@ atmega1280-1601: F_CPU = 16000000
 atmega1280-1601: CFLAGS += -mmcu=$(MCU)
 atmega1280-1601: PFLAGS += -DSF_ENABLE_PWM
 atmega1280-1601: PFLAGS += -DSF_ENABLE_CIP
-atmega1280-1601: PFLAGS += -DSF_ENABLE_ADC
 atmega1280-1601: PFLAGS += -DSF_ENABLE_PTC0
 atmega1280-1601: PFLAGS += -DSF_ENABLE_PTC1
 atmega1280-1601: PFLAGS += -DSF_ENABLE_PTT
@@ -464,7 +412,6 @@ atmega1280-1602: F_CPU = 16000000
 atmega1280-1602: CFLAGS += -mmcu=$(MCU)
 atmega1280-1602: PFLAGS += -DSF_ENABLE_PWM
 atmega1280-1602: PFLAGS += -DSF_ENABLE_CIP
-atmega1280-1602: PFLAGS += -DSF_ENABLE_ADC
 atmega1280-1602: PFLAGS += -DSF_ENABLE_PTC0
 atmega1280-1602: PFLAGS += -DSF_ENABLE_PTC1
 atmega1280-1602: PFLAGS += -DSF_ENABLE_PTT
@@ -493,7 +440,6 @@ atmega1280-1603: F_CPU = 16000000
 atmega1280-1603: CFLAGS += -mmcu=$(MCU)
 atmega1280-1603: PFLAGS += -DSF_ENABLE_PWM
 atmega1280-1603: PFLAGS += -DSF_ENABLE_CIP
-atmega1280-1603: PFLAGS += -DSF_ENABLE_ADC
 atmega1280-1603: PFLAGS += -DSF_ENABLE_PTC0
 atmega1280-1603: PFLAGS += -DSF_ENABLE_PTC1
 atmega1280-1603: PFLAGS += -DSF_ENABLE_PTT
@@ -522,7 +468,6 @@ atmega1280-1604: F_CPU = 16000000
 atmega1280-1604: CFLAGS += -mmcu=$(MCU)
 atmega1280-1604: PFLAGS += -DSF_ENABLE_PWM
 atmega1280-1604: PFLAGS += -DSF_ENABLE_CIP
-atmega1280-1604: PFLAGS += -DSF_ENABLE_ADC
 atmega1280-1604: PFLAGS += -DSF_ENABLE_PTC0
 atmega1280-1604: PFLAGS += -DSF_ENABLE_PTC1
 atmega1280-1604: PFLAGS += -DSF_ENABLE_PTT
@@ -547,33 +492,11 @@ atmega1280-1604-isp: ISP_PROG = stk500
 atmega1280-1604-isp: avr-flash
 
 
-atmega1280-1691: MCU = atmega1280
-atmega1280-1691: F_CPU = 16000000
-atmega1280-1691: CFLAGS += -mmcu=$(MCU)
-atmega1280-1691: PFLAGS += -DSF_ENABLE_CIP
-atmega1280-1691: PFLAGS += -DSF_ENABLE_ADC
-atmega1280-1691: PFLAGS += -DSF_ENABLE_MAL
-atmega1280-1691: PFLAGS += -DSF_ENABLE_SPI
-atmega1280-1691: TARGET = atmega1280-1691
-atmega1280-1691: $(TPATH)/atmega1280-1691/pulsefire.hex
-$(TPATH)/atmega1280-1691/pulsefire.hex:
-	mkdir -p $(TPATH)/$(TARGET)
-	$(CC) $(SOURCE) -o $(TPATH)/$(TARGET)/$(PF).elf $(AVRFLAGS) $(PFLAGS) $(LDFLAGS)
-	$(OBJCOPY) -O ihex -R .eeprom $(TPATH)/$(TARGET)/$(PF).elf $(TPATH)/$(TARGET)/$(PF).hex
-
-atmega1280-1691-isp: atmega1280-1691
-atmega1280-1691-isp: TARGET = atmega1280-1691
-atmega1280-1691-isp: ISP_MCU = m1280
-atmega1280-1691-isp: ISP_PROG = stk500
-atmega1280-1691-isp: avr-flash
-
-
 atmega2560-1601: MCU = atmega2560
 atmega2560-1601: F_CPU = 16000000
 atmega2560-1601: CFLAGS += -mmcu=$(MCU)
 atmega2560-1601: PFLAGS += -DSF_ENABLE_PWM
 atmega2560-1601: PFLAGS += -DSF_ENABLE_CIP
-atmega2560-1601: PFLAGS += -DSF_ENABLE_ADC
 atmega2560-1601: PFLAGS += -DSF_ENABLE_PTC0
 atmega2560-1601: PFLAGS += -DSF_ENABLE_PTC1
 atmega2560-1601: PFLAGS += -DSF_ENABLE_PTT
@@ -601,7 +524,6 @@ atmega2560-1602: F_CPU = 16000000
 atmega2560-1602: CFLAGS += -mmcu=$(MCU)
 atmega2560-1602: PFLAGS += -DSF_ENABLE_PWM
 atmega2560-1602: PFLAGS += -DSF_ENABLE_CIP
-atmega2560-1602: PFLAGS += -DSF_ENABLE_ADC
 atmega2560-1602: PFLAGS += -DSF_ENABLE_PTC0
 atmega2560-1602: PFLAGS += -DSF_ENABLE_PTC1
 atmega2560-1602: PFLAGS += -DSF_ENABLE_PTT
@@ -630,7 +552,6 @@ atmega2560-1603: F_CPU = 16000000
 atmega2560-1603: CFLAGS += -mmcu=$(MCU)
 atmega2560-1603: PFLAGS += -DSF_ENABLE_PWM
 atmega2560-1603: PFLAGS += -DSF_ENABLE_CIP
-atmega2560-1603: PFLAGS += -DSF_ENABLE_ADC
 atmega2560-1603: PFLAGS += -DSF_ENABLE_PTC0
 atmega2560-1603: PFLAGS += -DSF_ENABLE_PTC1
 atmega2560-1603: PFLAGS += -DSF_ENABLE_PTT
@@ -659,7 +580,6 @@ atmega2560-1604: F_CPU = 16000000
 atmega2560-1604: CFLAGS += -mmcu=$(MCU)
 atmega2560-1604: PFLAGS += -DSF_ENABLE_PWM
 atmega2560-1604: PFLAGS += -DSF_ENABLE_CIP
-atmega2560-1604: PFLAGS += -DSF_ENABLE_ADC
 atmega2560-1604: PFLAGS += -DSF_ENABLE_PTC0
 atmega2560-1604: PFLAGS += -DSF_ENABLE_PTC1
 atmega2560-1604: PFLAGS += -DSF_ENABLE_PTT
@@ -684,32 +604,10 @@ atmega2560-1604-isp: ISP_PROG = stk500v2
 atmega2560-1604-isp: avr-flash
 
 
-atmega2560-1691: MCU = atmega2560
-atmega2560-1691: F_CPU = 16000000
-atmega2560-1691: CFLAGS += -mmcu=$(MCU)
-atmega2560-1691: PFLAGS += -DSF_ENABLE_ADC
-atmega2560-1691: PFLAGS += -DSF_ENABLE_CIP
-atmega2560-1691: PFLAGS += -DSF_ENABLE_MAL
-atmega2560-1691: PFLAGS += -DSF_ENABLE_SPI
-atmega2560-1691: TARGET = atmega2560-1691
-atmega2560-1691: $(TPATH)/atmega2560-1691/pulsefire.hex
-$(TPATH)/atmega2560-1691/pulsefire.hex:
-	mkdir -p $(TPATH)/$(TARGET)
-	$(CC) $(SOURCE) -o $(TPATH)/$(TARGET)/$(PF).elf $(AVRFLAGS) $(PFLAGS) $(LDFLAGS)
-	$(OBJCOPY) -O ihex -R .eeprom $(TPATH)/$(TARGET)/$(PF).elf $(TPATH)/$(TARGET)/$(PF).hex
-
-atmega2560-1691-isp: atmega2560-1691
-atmega2560-1691-isp: TARGET = atmega2560-1691
-atmega2560-1691-isp: ISP_MCU = m2560
-atmega2560-1691-isp: ISP_PROG = stk500v2
-atmega2560-1691-isp: avr-flash
-
-
 arm-lpc1343-7201: MCU = cortex-m3
 arm-lpc1343-7201: F_CPU = 72000000
 arm-lpc1343-7201: CFLAGS += -mcpu=$(MCU) -mthumb
 arm-lpc1343-7201: PFLAGS += -DSF_ENABLE_PWM
-arm-lpc1343-7201: PFLAGS += -DSF_ENABLE_ADC
 arm-lpc1343-7201: PFLAGS += -DSF_ENABLE_PTC0
 arm-lpc1343-7201: PFLAGS += -DSF_ENABLE_PTC1
 arm-lpc1343-7201: PFLAGS += -DSF_ENABLE_PTT

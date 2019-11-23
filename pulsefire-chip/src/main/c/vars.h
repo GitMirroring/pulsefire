@@ -111,11 +111,9 @@ typedef struct {
 	volatile uint8_t       spi_clock;              // Hardware spi clock speed
 	volatile uint8_t       spi_chips;              // bitwise spi chip selects
 #endif 
-#ifdef SF_ENABLE_ADC
 	volatile uint8_t       adc_jitter;                      // Minmal adc value change until variable update
 	volatile uint16_t      adc_enable;                      // Per input enable bit field.
 	volatile uint16_t      adc_map[ADC_MAP_MAX][QMAP_SIZE]; // Map analog inputs to variable
-#endif
 
 	volatile uint8_t       dic_mux;                         // Dic multiplex enable
 	volatile uint16_t      dic_enable;                      // Per input enable bit field.
@@ -283,12 +281,10 @@ typedef struct {
 	volatile uint32_t      sys_uptime;         // One second ticks
 	volatile uint16_t      sys_speed;          // Speed in hz of main loop
 
-#ifdef SF_ENABLE_ADC
 	volatile uint16_t      adc_value[ADC_MAP_MAX]; // Analog input value per input
 	volatile uint8_t       adc_state;              // State of adc
 	volatile uint8_t       adc_state_idx;          // input idx for requested adc value
 	volatile uint16_t      adc_state_value;        // input value of requested adc
-#endif
 
 	volatile uint16_t      int_0freq;              // int0 freq
 	volatile uint16_t      int_0freq_cnt;          // int0 freq counter
@@ -418,7 +414,7 @@ extern pf_conf_struct pf_conf;
 
 // Dynamicly calculate PF_VARS size based on SF_ENABLE_* flags.
 #define PF_VARS_SIZE Vars_getSize()
-#define PF_VARS_PF_SIZE       34
+#define PF_VARS_PF_SIZE       34+7
 #ifdef SF_ENABLE_SPI
 	#define PF_VARS_SPI_SIZE  2
 #else
@@ -438,11 +434,6 @@ extern pf_conf_struct pf_conf;
 	#define PF_VARS_LCD_SIZE  13
 #else
 	#define PF_VARS_LCD_SIZE  0
-#endif
-#ifdef SF_ENABLE_ADC
-	#define PF_VARS_ADC_SIZE  7
-#else
-	#define PF_VARS_ADC_SIZE  0
 #endif
 #ifdef SF_ENABLE_PTC0
 	#define PF_VARS_PTC0_SIZE 8

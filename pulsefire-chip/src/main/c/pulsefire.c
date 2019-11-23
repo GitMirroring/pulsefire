@@ -78,9 +78,7 @@ int main(void) {
 		}
 		Vars_loop();
 		Serial_loop();
-#ifdef SF_ENABLE_ADC
 		Adc_loop();
-#endif
 
 		// Time divider function
 		uint16_t current_time = (uint16_t)pf_data.sys_time_csec; // note: overflow protection

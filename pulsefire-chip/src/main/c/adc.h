@@ -30,10 +30,8 @@
 #include "ptc.h"
 #include "utils.h"
 
-#ifdef SF_ENABLE_ADC
 void Adc_loop(void);
 void Adc_do_int(uint16_t result);
-#endif
 
 // end include
 #endif

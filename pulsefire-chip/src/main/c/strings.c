@@ -280,7 +280,6 @@ const char pmChipFlagPWM[]             CHIP_PROGMEM = "PWM ";
 const char pmChipFlagSPI[]             CHIP_PROGMEM = "SPI ";
 const char pmChipFlagCIP[]             CHIP_PROGMEM = "CIP ";
 const char pmChipFlagLCD[]             CHIP_PROGMEM = "LCD ";
-const char pmChipFlagADC[]             CHIP_PROGMEM = "ADC ";
 const char pmChipFlagPTC0[]            CHIP_PROGMEM = "PTC0 ";
 const char pmChipFlagPTC1[]            CHIP_PROGMEM = "PTC1 ";
 const char pmChipFlagPTT[]             CHIP_PROGMEM = "PTT ";

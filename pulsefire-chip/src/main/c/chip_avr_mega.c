@@ -47,8 +47,8 @@ Pin#	I/O		DEFAULT		SPI			LCD			LCD+SPI		PulseFire
 - 11    OUT     OSC-1A      <--         <--         <--         CIP 0
 - 12    OUT     OSC-1B      <--         <--         <--         CIP 0
 - 13    OUT     OSC-1C      <--         <--         <--         CIP 0
-- 14    OUT     HTX-TX      <--         <--         <--         HARDWARE DEBUG TRANSMIT OUTPUT
-- 15    IN      HTX-RX      <--         <--         <--
+- 14    OUT     free        <--         <--         <--         (tx1)
+- 15    IN      free        <--         <--         <--         (rx1)
 - 16    n/a     free
 - 17    n/a     free
 - 18    IN      INT3        <--         <--         <--         INT 1
@@ -582,9 +582,7 @@ ISR(TIMER0_OVF_vect) {
 }
 
 ISR(ADC_vect) {
-#ifdef SF_ENABLE_ADC
 	Adc_do_int(ADCW);
-#endif
 }
 
 ISR(TIMER5_COMPA_vect) {

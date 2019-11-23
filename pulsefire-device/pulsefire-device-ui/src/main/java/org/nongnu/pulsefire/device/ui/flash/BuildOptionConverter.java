@@ -49,7 +49,6 @@ public class BuildOptionConverter {
 		fit.addFirmwareFlag(new FlashInfoTextValue("LCD", "Liques Crytal Display"));
 		fit.addFirmwareFlag(new FlashInfoTextValue("PWM", "Pulse With Modulation"));
 		fit.addFirmwareFlag(new FlashInfoTextValue("MAL", "Micro Assamlbly Language"));
-		fit.addFirmwareFlag(new FlashInfoTextValue("ADC", "Analog to Digital Converter"));
 		fit.addFirmwareFlag(new FlashInfoTextValue("STV", "Safety Treshhold Values"));
 		fit.addFirmwareFlag(new FlashInfoTextValue("VFC", "Virtual Feedback Channels"));
 		fit.addFirmwareFlag(new FlashInfoTextValue("CIP", "Chip Internal PWM"));

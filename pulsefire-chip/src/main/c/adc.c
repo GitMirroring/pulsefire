@@ -24,14 +24,11 @@
 
 #include "adc.h"
 
-#ifdef SF_ENABLE_ADC
 void Adc_do_int(uint16_t result) {
 	pf_data.adc_state = ADC_STATE_DONE;
 	pf_data.adc_state_value = result;
 }
-#endif
 
-#ifdef SF_ENABLE_ADC
 void Adc_do_value(void) {
 	uint8_t i = pf_data.adc_state_idx;
 	uint16_t valueAdc    = pf_data.adc_state_value; // analogRead(i);
@@ -56,10 +53,8 @@ void Adc_do_value(void) {
 		Vars_setValue(pf_conf.adc_map[i][QMAP_VAR],pf_conf.adc_map[i][QMAP_VAR_IDX],ZERO,valueAdc);
 	}
 }
-#endif
 
 // read out analog values.
-#ifdef SF_ENABLE_ADC
 void Adc_loop(void) {
 	if (pf_data.adc_state==ADC_STATE_RUN) {
 		return; // wait more
@@ -92,6 +87,4 @@ void Adc_loop(void) {
 	pf_data.adc_state_idx=pf_data.adc_state_idx;
 	Chip_in_adc(pf_data.adc_state_idx); // request adc readout
 }
-#endif
-
 

@@ -251,9 +251,6 @@ void cmd_print_info_chip(void) {
 #ifdef SF_ENABLE_LCD
 	Serial_printCharP(pmChipFlagLCD);
 #endif
-#ifdef SF_ENABLE_ADC
-	Serial_printCharP(pmChipFlagADC);
-#endif
 #ifdef SF_ENABLE_STV
 	Serial_printCharP(pmChipFlagSTV);
 #endif

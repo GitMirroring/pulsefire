@@ -29,7 +29,6 @@
 // SoftwareFlags to enable features by the build, see makefile.
 #//define SF_ENABLE_PWM               // enable pwm code       (+...)
 #//define SF_ENABLE_CIP               // enable cip code       (+...) (DEP: MEGA)
-#//define SF_ENABLE_ADC               // enable adc code       (+...)
 #//define SF_ENABLE_PTC0              // enable ptc timer0     (+...)
 #//define SF_ENABLE_PTC1              // enable ptc timer1     (+...)
 #//define SF_ENABLE_PTT               // enable ptt timers     (+...)

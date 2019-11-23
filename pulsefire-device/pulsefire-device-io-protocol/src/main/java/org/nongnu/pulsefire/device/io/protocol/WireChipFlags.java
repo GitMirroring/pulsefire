@@ -33,8 +33,6 @@ public enum WireChipFlags {
 	PWM,
 	CIP,
 	LCD,
-	LPM,
-	ADC,
 	SPI,
 	STV,
 	PTC0,
@@ -51,6 +49,8 @@ public enum WireChipFlags {
 	ARM_7M;
 	
 	/* rmed in v1.1 */
+	//ADC,
+	//LPM,
 	//SWC
 	//CIT,
 	//PPM,

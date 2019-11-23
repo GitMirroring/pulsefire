@@ -571,9 +571,7 @@ ISR(TIMER0_OVF_vect) {
 }
 
 ISR(ADC_vect) {
-#ifdef SF_ENABLE_ADC
 	Adc_do_int(ADCW);
-#endif
 }
 
 ISR(TIMER1_COMPA_vect) {

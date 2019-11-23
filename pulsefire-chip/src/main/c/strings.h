@@ -283,7 +283,6 @@ extern const char pmChipFlagPWM[];
 extern const char pmChipFlagSPI[];
 extern const char pmChipFlagCIP[];
 extern const char pmChipFlagLCD[];
-extern const char pmChipFlagADC[];
 extern const char pmChipFlagPTC0[];
 extern const char pmChipFlagPTC1[];
 extern const char pmChipFlagPTT[];

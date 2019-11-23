@@ -477,7 +477,7 @@ void Lcd_draw_adc(void) {
 		}
 		Lcd_cursor(ZERO,line);
 		line++;
-		Lcd_printCharP(pmChipFlagADC);
+		Lcd_printCharP(pmDataAdcValue);
 		Lcd_print(i);
 		Lcd_write(CMD_EQUALS,LCD_SEND_DATA);
 		Lcd_printNum(valueAdc,5);
