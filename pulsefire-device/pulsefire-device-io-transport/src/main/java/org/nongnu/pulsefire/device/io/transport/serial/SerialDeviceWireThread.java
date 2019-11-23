@@ -90,7 +90,6 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 			CommandNameVersionFactory.configCommandId(0, cmd, -1); // reset so when switching we don't have dup ids, TODO: fix CommandName enum.
 		}
 		
-		
 		Thread out = new Thread(new ProcessOutput());
 		out.setName("PulseFire-Serial-Out");
 		out.start();
@@ -230,8 +229,7 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 		if (event.getEventType() != SerialPortEvent.RXCHAR) {
 			return;
 		}
-		if (!serialPort.isOpened())
-		{
+		if (!serialPort.isOpened()) {
 			return;
 		}
 		try {
@@ -243,13 +241,14 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 				if (c == Command.LINE_END) {
 					String scannedInput = readBuffer.toString().trim();
 					readBuffer = new StringBuffer();
-					logger.finest("Raw data read: "+scannedInput);
+					logger.finest("Raw data read: '"+scannedInput+"'");
 					processCmdQueue.add(scannedInput);
 					continue;
 				}
 				readBuffer.append((char) c);
 				if (seenPromt==false && readBuffer.toString().startsWith(PULSE_FIRE_PROMT)) {
 					logger.finer("Seen promt continue login");
+					readBuffer = new StringBuffer();
 					seenPromt = true; // Remove promt from line and flag it.
 				}
 			}
@@ -264,8 +263,6 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 			return; // skip empty lines from fire data.
 		}
 		
-		deviceManager.fireDataReceived(scannedInput);
-		
 		if (scannedInput.startsWith(PULSE_FIRE_ERROR)) {
 			synchronized (sendCommandLock) {
 				if (sendCommand!=null) {
@@ -275,6 +272,7 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 			}
 		}
 		if (scannedInput.startsWith("#")) {
+			deviceManager.fireDataReceived(scannedInput);
 			return; // Skip all comments lines, except '# Err:' see above if.
 		}
 		
@@ -287,6 +285,7 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 		}
 		
 		if (scannedInput.contains("=")==false) {
+			deviceManager.fireDataReceived(scannedInput);
 			return; // all command except 'local echo' and 'help output' data have = char in it so skip line.
 		}
 		
@@ -325,13 +324,16 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 		} catch (CommandWireException cwe) {
 			deviceManager.incTotalError();
 			logger.log(Level.WARNING,cwe.getMessage());
+			deviceManager.fireDataReceived(scannedInput);
 		} catch (Exception parseException) {
 			deviceManager.incTotalError();
 			logger.log(Level.WARNING,parseException.getMessage(),parseException);
+			deviceManager.fireDataReceived(scannedInput);
 		}
 		if (cmd==null) {
 			return;
 		}
+		deviceManager.fireDataReceived(CommandWire.encodeCommand(cmd)); // decode hex data commands
 		
 		try {
 			updateDeviceData(cmd,t);

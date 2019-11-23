@@ -490,6 +490,10 @@ public enum CommandName {
 		return CommandName.I18N_PREFIX+"."+name()+".label";
 	}
 	
+	public String getKeyAction() {
+		return CommandName.I18N_PREFIX+"."+name()+".action";
+	}
+	
 	public String getKeyDescription() {
 		return CommandName.I18N_PREFIX+"."+name()+".description";
 	}

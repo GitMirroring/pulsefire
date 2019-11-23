@@ -38,7 +38,7 @@ import org.nongnu.pulsefire.device.ui.time.EventTimeTrigger;
  */
 public class PulseFireDataPuller implements Runnable,DeviceConnectListener,PulseFireUISettingListener {
 
-	static public final int INIT_SPEED = 8000;
+	static public final int INIT_SPEED = 500;
 	private volatile boolean run = false;
 	private volatile boolean runOnce = true;
 	private volatile boolean runPause = false;

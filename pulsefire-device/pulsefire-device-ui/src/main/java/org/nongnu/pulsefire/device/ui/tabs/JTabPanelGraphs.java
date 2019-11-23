@@ -37,6 +37,7 @@ import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SpringLayout;
+import javax.swing.SwingUtilities;
 
 import org.nongnu.pulsefire.device.io.protocol.CommandName;
 import org.nongnu.pulsefire.device.io.transport.DeviceConnectListener;
@@ -117,7 +118,19 @@ public class JTabPanelGraphs extends AbstractFireTabPanel implements ActionListe
 	
 	@Override
 	public void deviceConnect() {
-		
+		SwingUtilities.invokeLater(new Runnable() {
+			public void run() {
+				createGraphGrid();
+			}
+		});
+	}
+	
+	@Override
+	public void deviceDisconnect() {
+		graphPanel.removeAll();
+	}
+	
+	private void createGraphGrid() {
 		String graphStr = PulseFireUI.getInstance().getSettingsManager().getSettingString(PulseFireUISettingKeys.GRAPH_LIST);
 		List<CommandName> graphs = null;
 		if (graphStr.isEmpty()==false) {
@@ -169,15 +182,17 @@ public class JTabPanelGraphs extends AbstractFireTabPanel implements ActionListe
 		}
 	}
 	
-	@Override
-	public void deviceDisconnect() {
+
+	
+	private void rebuildGraphs() {
 		graphPanel.removeAll();
+		createGraphGrid();
 	}
 	
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		if (sizeBox.equals(e.getSource())) {
-			resizeGraphs();
+			rebuildGraphs();
 			PulseFireUI.getInstance().getSettingsManager().setSettingInteger(PulseFireUISettingKeys.GRAPH_SIZE,sizeBox.getSelectedIndex());
 		} else if (columnBox.equals(e.getSource())) {
 			makeGraphGrid();
@@ -209,7 +224,6 @@ public class JTabPanelGraphs extends AbstractFireTabPanel implements ActionListe
 	}
 	
 	public void settingUpdated(PulseFireUISettingKeys key,String value) {
-		deviceDisconnect(); // reuse connect code to fix listed graphs.
-		deviceConnect();
+		rebuildGraphs();
 	}
 }

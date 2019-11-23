@@ -120,6 +120,7 @@ public class SerialDeviceWireManager extends AbstractDeviceWireManager {
 					infoChip = requestCommand(new Command(CommandName.info_chip)); // request again
 				}
 			}
+			infoChip.waitForResponseChecked();
 			
 			// Let do rest of connect by abstract parent
 			boolean result = doSafeConnect(infoChip);

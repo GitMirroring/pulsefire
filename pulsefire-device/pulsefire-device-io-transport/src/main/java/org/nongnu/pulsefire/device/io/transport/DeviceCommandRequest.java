@@ -35,10 +35,10 @@ import org.nongnu.pulsefire.device.io.protocol.CommandVariableType;
 public class DeviceCommandRequest {
 	
 	private Command request = null;
-	private Command response = null;
+	private volatile Command response = null;
 	private Exception error = null;
 	private long requestTime = 0l;
-	private long responseTime = 0l;
+	private volatile long responseTime = 0l;
 	
 	public DeviceCommandRequest(Command request) {
 		if(request==null) {
@@ -84,11 +84,11 @@ public class DeviceCommandRequest {
 	}
 	
 	public void setResponse(Command response) {
-		if(response==null) {
+		if (response==null) {
 			throw new NullPointerException("response may not be null");
 		}
-		this.response=response;
 		this.responseTime=System.currentTimeMillis();
+		this.response=response;
 	}
 	
 	public Command getResponse() {

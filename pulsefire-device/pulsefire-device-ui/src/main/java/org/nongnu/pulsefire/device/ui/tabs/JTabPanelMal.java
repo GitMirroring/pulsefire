@@ -114,18 +114,22 @@ public class JTabPanelMal extends AbstractFireTabPanel implements ActionListener
 	
 	@Override
 	public void deviceConnect() {
-		if (CommandName.mal_fire.isDisabled()) {
-			return;
-		}
-		Command flags = PulseFireUI.getInstance().getDeviceData().getDeviceParameter(CommandName.chip_flags);
-		if (flags==null || flags.getArgu0().contains("MAL")==false ) {
-			return;
-		}
-		fireIndexBox.removeAllItems();
-		for (int i=0;i<CommandName.mal_fire.getMaxIndexA();i++) {
-			fireIndexBox.addItem(i);
-		}
-		loadButton.setEnabled(true);
+		SwingUtilities.invokeLater(new Runnable() {
+			public void run() {
+				if (CommandName.mal_fire.isDisabled()) {
+					return;
+				}
+				Command flags = PulseFireUI.getInstance().getDeviceData().getDeviceParameter(CommandName.chip_flags);
+				if (flags==null || flags.getArgu0().contains("MAL")==false ) {
+					return;
+				}
+				fireIndexBox.removeAllItems();
+				for (int i=0;i<CommandName.mal_fire.getMaxIndexA();i++) {
+					fireIndexBox.addItem(i);
+				}
+				loadButton.setEnabled(true);
+			}
+		});
 	}
 	
 	@Override

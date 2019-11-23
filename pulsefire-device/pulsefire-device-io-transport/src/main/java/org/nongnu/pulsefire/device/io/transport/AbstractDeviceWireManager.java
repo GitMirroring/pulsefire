@@ -154,16 +154,20 @@ abstract public class AbstractDeviceWireManager implements DeviceWireManager {
 			requestCommand(new Command(CommandName.info_prog)).waitForResponseChecked();
 		}
 		
-		// Turn conf push changes on as last.
+		// Turn conf push changes (in hex) on as last.
 		connectPhase = "req_tx_push";connectProgress = 90;
 		requestCommand(new Command(CommandName.req_tx_push,	"1")).waitForResponseChecked();
+		if (deviceVersion>=11) {
+			connectPhase = "req_tx_hex";connectProgress = 92;
+			requestCommand(new Command(CommandName.req_tx_hex,	"1")).waitForResponseChecked();
+		}
 		
 		connectPhase = "Fire events";connectProgress = 95;
 		if (isConnected()) {
 			fireSerialConnect(true);
 		}
 		connectPhase = "Connected";connectProgress = 100;
-		return true;		
+		return true;
 	}
 	
 	public boolean isConnected() {

@@ -97,7 +97,7 @@ public class JCommandPwmInfo extends JPanel implements DeviceCommandListener {
 		
 		Command pulseStepsCommand = deviceData.getDeviceParameter(CommandName.pulse_steps);
 		Command pwmStepsCommand = deviceData.getDeviceParameter(CommandName.info_pwm_size);
-		if (pwmStepsCommand==null) {
+		if (pwmStepsCommand==null || pulseStepsCommand==null) {
 			g2.setPaint(pulseColor);
 			for (int i=0;i<displayText.length;i++) {
 				g2.drawString(displayText[i], 10, h/2-30+i*12);
@@ -116,8 +116,12 @@ public class JCommandPwmInfo extends JPanel implements DeviceCommandListener {
 			if (stepData==null) {
 				continue;
 			}
-			int time = Integer.parseInt(stepData.getArgu2());
-			totalTime+= time;
+			try {
+				int time = Integer.parseInt(stepData.getArgu2());
+				totalTime+= time;
+			} catch (NumberFormatException nfe) {
+				return; // bogus data when chip reboots.
+			}
 		}
 		if (totalTime==0) {
 			return; // no time

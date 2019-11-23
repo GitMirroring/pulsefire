@@ -53,7 +53,11 @@ public class JCommandButton extends JButton implements ActionListener {
 			throw new NullPointerException("Can't make command button with null command name.");
 		}
 		command = new Command(commandName);
-		setText(PulseFireUI.getInstance().getContext().getResourceMap().getString(commandName.getKeyLabel()));
+		if (PulseFireUI.getInstance().getContext().getResourceMap().containsKey(commandName.getKeyAction())) {
+			setText(PulseFireUI.getInstance().getContext().getResourceMap().getString(commandName.getKeyAction()));
+		} else {
+			setText(PulseFireUI.getInstance().getContext().getResourceMap().getString(commandName.getKeyLabel()));
+		}
 		if (index != null) {
 			setText(getText()+" "+index);
 		}

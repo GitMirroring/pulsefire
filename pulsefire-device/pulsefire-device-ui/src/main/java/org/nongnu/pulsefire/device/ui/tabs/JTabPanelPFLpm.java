@@ -64,7 +64,6 @@ import javax.swing.table.AbstractTableModel;
 
 import org.nongnu.pulsefire.device.io.protocol.Command;
 import org.nongnu.pulsefire.device.io.protocol.CommandName;
-import org.nongnu.pulsefire.device.io.protocol.CommandNameMeta;
 import org.nongnu.pulsefire.device.io.protocol.CommandVariableType;
 import org.nongnu.pulsefire.device.io.transport.DeviceCommandListener;
 import org.nongnu.pulsefire.device.io.transport.DeviceConnectListener;
