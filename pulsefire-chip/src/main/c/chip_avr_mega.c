@@ -163,24 +163,6 @@ void Chip_setup_serial(void) {
 	// Enable pull-up on D0/RX, to supress line noise
 	DDRE &= ~_BV(PINE0);
 	PORTE |= _BV(PINE0);
-
-#ifdef SF_ENABLE_DEBUG_HTX
-	UCSR3A = (1<<U2X0); // use double so error rate is only 2.1%.
-	ubrr = (F_CPU/4/SERIAL_SPEED-ONE)/2;
-	if (ubrr > 4095) {
-		UCSR3A = ZERO;
-		ubrr = (F_CPU/8/SERIAL_SPEED-ONE)/2;
-	}
-	UBRR3H = ubrr>>8;  // set baud rate
-	UBRR3L = ubrr;
-
-	UCSR3B = (1<<RXEN0)|(1<<TXEN0)|(1<<RXCIE0)/*|(1<UDRIE0)*/;  // enable Rx & Tx
-	UCSR3C = (1<<UCSZ00) | (1<<UCSZ01);          // 8n1
-
-	// Enable pull-up on D0/RX, to supress line noise
-	DDRJ &= ~_BV(PINJ0);
-	PORTJ |= _BV(PINJ0);
-#endif
 }
 
 void Chip_out_serial(void) {
@@ -538,13 +520,6 @@ void Chip_out_doc(void) {
 #endif
 	}
 }
-
-#ifdef SF_ENABLE_DEBUG_HTX
-void Chip_out_debug_htx(char c) {
-	while ( !(UCSR3A & (1<<UDRE0)));
-	UDR3 = c;
-}
-#endif
 
 void Chip_in_int_pin(uint8_t pin,uint8_t enable) {
 	if (pin==ZERO) {

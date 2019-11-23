@@ -36,7 +36,6 @@
 #include "mal.h"
 #include "stv.h"
 #include "pwm.h"
-#include "debug.h"
 
 // Defines Types
 typedef uint8_t boolean;

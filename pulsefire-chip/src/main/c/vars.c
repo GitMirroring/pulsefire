@@ -524,10 +524,6 @@ uint16_t Vars_getIndexFromPtr(uint16_t* ptr) {
 }
 
 uint16_t Vars_getValue(uint8_t idx,uint8_t idxA,uint8_t idxB) {
-#ifdef SF_ENABLE_DEBUG_HTX
-	Debug_htx_c('g');
-	Debug_htx_hex8(idx);
-#endif
 	boolean indexedA   = Vars_isIndexA(idx);
 	boolean indexedB   = Vars_isIndexB(idx);
 	uint8_t idxMaxA    = Vars_getIndexAMax(idx);
@@ -724,10 +720,6 @@ uint16_t Vars_setValueImpl(uint8_t idx,uint8_t idxA,uint8_t idxB,uint16_t value,
 	if (idx > PF_VARS_SIZE) {
 		return value;
 	}
-#ifdef SF_ENABLE_DEBUG_HTX
-	Debug_htx_c('s');
-	Debug_htx_hex8(idx);
-#endif
 	if (sys_vvm_is_variable_locked(idx,idxA) != QMAP_VAR_IDX_ALL) {
 		return Vars_getValue(idx,idxA,idxB); // locked
 	}
@@ -1188,10 +1180,6 @@ void Vars_loop(void) {
 		if (idx == 0xFFFF) {
 			continue;
 		}
-#ifdef SF_ENABLE_DEBUG_HTX
-		Debug_htx_c('v');
-		Debug_htx_hex8(idx);
-#endif
 		// copy data
 		uint16_t idxA  = pf_data.vars_int_buff[i][1];
 		uint16_t value = pf_data.vars_int_buff[i][2];
@@ -1200,9 +1188,6 @@ void Vars_loop(void) {
 		pf_data.vars_int_buff[i][0] = 0xFFFF; // onyl non-0xFFFF value is free so this shuold be int save.
 		// print data
 		Serial_printVar(idx,idxA,value);
-#ifdef SF_ENABLE_DEBUG_HTX
-		Debug_htx_c('!');
-#endif
 	}
 }
 
