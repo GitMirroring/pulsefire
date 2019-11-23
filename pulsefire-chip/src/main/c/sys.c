@@ -83,8 +83,10 @@ void Sys_loop(void) {
 	pf_data.sys_uptime++;
 
 	// Update main loop speed
-	pf_data.sys_speed = pf_data.sys_loop0_cnt;
-	pf_data.sys_loop0_cnt = ZERO;
+	if (pf_data.sys_loop0_cnt > 0) {
+		pf_data.sys_speed = pf_data.sys_loop0_cnt;
+	}
+	pf_data.sys_loop0_cnt = ONE;
 
 #ifdef SF_ENABLE_PWM
 	// also update pulse_fire_freq here when is different
@@ -98,7 +100,6 @@ void Sys_loop(void) {
 		Vars_setValue(Vars_getIndexFromPtr((CHIP_PTR_TYPE*)&pf_data.int_0freq_cnt),ZERO,ZERO,pf_data.int_0freq_cnt);
 	}
 	if (pf_data.int_1freq_cnt != pf_data.int_1freq) {
-
 		Vars_setValue(Vars_getIndexFromPtr((CHIP_PTR_TYPE*)&pf_data.int_1freq_cnt),ZERO,ZERO,pf_data.int_1freq_cnt);
 	}
 

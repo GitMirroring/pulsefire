@@ -68,7 +68,7 @@ typedef union longmap Longmap; */
 #define PWM_DATA_MAX     (16*4)+(3*10)+1 // PWM output steps buffer.
 #define PMCMDLIST_SIZE             19    // Array size of other commands.
 #define UNPSTR_BUFF_SIZE           64    // max string lenght to copy from flash.
-#define WDT_MAIN_TIMEOUT         WDTO_4S // if main loop takes more than 4 sec then reset device.
+#define WDT_MAIN_TIMEOUT         WDTO_8S // if main loop takes more than 4 sec then reset device.
 #define SPI_CLOCK_MAX               3    // 4 spi clock modes
 #define ADC_VALUE_MAX            1023    // 10bit adc in avr chips
 #define LCD_PLP_MAX                 4    // Lcd plp always has 4 values.
@@ -282,7 +282,7 @@ typedef struct {
 	volatile uint8_t       sys_time_ticks;     // Timer ticks
 	volatile uint32_t      sys_time_csec;      // Centri seconds = 1/10 of second ticks.
 	volatile uint32_t      sys_uptime;         // One second ticks
-	volatile uint32_t      sys_speed;          // Speed in hz of main loop
+	volatile uint16_t      sys_speed;          // Speed in hz of main loop
 
 #ifdef SF_ENABLE_ADC
 	volatile uint16_t      adc_value[ADC_MAP_MAX]; // Analog input value per input
@@ -400,9 +400,10 @@ typedef struct {
 	volatile uint8_t       spi_int_data8;
 	volatile uint8_t       spi_int_data16;
 	
-	volatile uint32_t      sys_loop0_cnt;      // Counter of main loop, not in vars
-	volatile uint16_t      sys_loop1_cnt;      // 20hz loop counter not in vars
-	volatile uint8_t       sys_loop1_cnt_idx;  // 20hz loop index
+	volatile uint16_t      sys_loop0_cnt;       // Counter of main loop, not in vars
+	volatile uint16_t      sys_loop1_prev_time; // time overflow guard not in vars
+	volatile uint16_t      sys_loop1_cnt;       // 20hz loop counter not in vars
+	volatile uint8_t       sys_loop1_cnt_idx;   // 20hz loop index
 
 	volatile uint8_t       mal_pc_fire;        // Temp store pc when run from trigger (NOTE; not in PF_VARS)
 

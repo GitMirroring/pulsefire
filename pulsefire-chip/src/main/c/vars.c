@@ -263,7 +263,7 @@ const CHIP_PTR_TYPE PF_VARS[PF_VARS_PF_SIZE+PF_VARS_AVR_SIZE+PF_VARS_AVR_MEGA_SI
 	{PFVT_8BIT,  (CHIP_PTR_TYPE)&pf_data.sys_time_ticks,      (CHIP_PTR_TYPE)&pmDataSysTimeTicks,    ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
 	{PFVT_32BIT, (CHIP_PTR_TYPE)&pf_data.sys_time_csec,       (CHIP_PTR_TYPE)&pmDataSysTimeCsec,     ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
 	{PFVT_32BIT, (CHIP_PTR_TYPE)&pf_data.sys_uptime,          (CHIP_PTR_TYPE)&pmDataSysUpTime,       ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
-	{PFVT_32BIT, (CHIP_PTR_TYPE)&pf_data.sys_speed,           (CHIP_PTR_TYPE)&pmDataSysSpeed,        ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
+	{PFVT_16BIT, (CHIP_PTR_TYPE)&pf_data.sys_speed,           (CHIP_PTR_TYPE)&pmDataSysSpeed,        ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
 
 #ifdef SF_ENABLE_ADC
 	{PFVT_16BIT+(ADC_MAP_MAX<<8),
@@ -1124,7 +1124,7 @@ void Vars_setup(void) {
 	Serial_println();
 #endif
 	// Reset prog to init state
-	pf_data.sys_loop0_cnt        = ZERO;
+	pf_data.sys_loop0_cnt        = ONE;
 	pf_data.sys_loop1_cnt        = ZERO;
 	pf_data.sys_loop1_cnt_idx    = ZERO;
 	pf_data.req_tx_push          = ZERO;

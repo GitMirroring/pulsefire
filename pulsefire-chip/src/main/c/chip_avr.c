@@ -268,16 +268,12 @@ void Chip_setup(void) {
 	wdt_enable(WDT_MAIN_TIMEOUT); // enable watchdog timer, so if main loop to slow then reboot
 }
 
-uint32_t Chip_centi_secs(void) {
-	return pf_data.sys_time_csec;
-}
-
-
 void Chip_delay(uint16_t delay) {
 	for (uint16_t i=ZERO;i<=delay;i++) {
 		_delay_ms(ONE);
 	}
 }
+
 void Chip_delayU(uint16_t delay) {
 	for (uint16_t i=ZERO;i<=delay;i++) {
 		_delay_us(ONE);

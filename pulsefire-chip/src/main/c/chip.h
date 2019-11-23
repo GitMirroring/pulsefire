@@ -64,7 +64,6 @@ void Chip_delay(uint16_t delay);
 void Chip_delayU(uint16_t delay);
 void Chip_sei(void);
 const char* Chip_cpu_type(void);
-uint32_t Chip_centi_secs(void);
 
 uint8_t digitalRead(volatile uint8_t *port,uint8_t pin);
 void digitalWrite(volatile uint8_t *port,uint8_t pin,uint8_t value);

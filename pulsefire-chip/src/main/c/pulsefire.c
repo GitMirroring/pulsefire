@@ -72,7 +72,11 @@ int main(void) {
 	Serial_println();
 	for(;;) {
 		// High speed loop
-		pf_data.sys_loop0_cnt++;
+		uint16_t loop0_cnt = pf_data.sys_loop0_cnt;
+		if (loop0_cnt > 0) {
+			loop0_cnt++;
+			pf_data.sys_loop0_cnt = loop0_cnt;
+		}
 		Vars_loop();
 		Serial_loop();
 #ifdef SF_ENABLE_ADC
@@ -80,11 +84,16 @@ int main(void) {
 #endif
 
 		// Time divider function
-		uint16_t current_time = (uint16_t)Chip_centi_secs();
+		uint16_t current_time = (uint16_t)pf_data.sys_time_csec; // note: overflow protection
+		if (pf_data.sys_loop1_prev_time < (current_time & 0xFF00)) {
+			pf_data.sys_loop1_cnt = current_time; // time wrap, TODO; add correct time offset
+		}
 		if (current_time < pf_data.sys_loop1_cnt) {
 			continue;
 		}
+		pf_data.sys_loop1_prev_time = current_time & 0xFF00;
 		pf_data.sys_loop1_cnt = current_time + 5;
+
 		uint16_t idx = pf_data.sys_loop1_cnt_idx;
 		uint8_t idxOne = idx & ONE;
 		pf_data.sys_loop1_cnt_idx++;
@@ -95,10 +104,6 @@ int main(void) {
 		Debug_htx_c('M');
 		Debug_htx_c('\n');
 #endif
-#ifdef SF_ENABLE_DEBUG_HTX
-		//Debug_htx_c('T');
-#endif
-
 		// Main 20 hz loop
 		Chip_out_doc();
 		Dic_loop();

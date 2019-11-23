@@ -317,7 +317,7 @@ void Lcd_draw_menu(void) {
 	if (pf_data.lcd_menu_state == LCD_MENU_STATE_OFF && input0 == ONE && input1 == ONE) {
 		return; // nothing is pressed
 	}
-	uint32_t current_time = Chip_centi_secs();
+	uint32_t current_time = pf_data.sys_time_csec;
 	if (pf_data.lcd_menu_state != LCD_MENU_STATE_OFF && input0 == ONE && input1 == ONE) {
 
 		if (current_time < pf_data.lcd_menu_time_cnt) {
@@ -329,7 +329,7 @@ void Lcd_draw_menu(void) {
 		pf_data.lcd_menu_mul       = ONE;
 		return; // exit menu after idle counter timeout
 	}
-	pf_data.lcd_menu_time_cnt = current_time + LCD_MENU_TIMEOUT;
+	pf_data.lcd_menu_time_cnt = current_time + LCD_MENU_TIMEOUT; // TODO: overflow protection
 
 	if (pf_data.lcd_menu_state == LCD_MENU_STATE_OFF) {
 		if (input0 == ZERO) {
