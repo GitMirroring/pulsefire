@@ -35,20 +35,20 @@
 * Remove all config data from CommandName enum to support multiple connections in one classloader.
 * (~20%)id + i18n all ui components.
 * Custom graph panel(s)
-* Nice inner bottom fire border panel for inputs panel.
 * Pretty abstract dialog and impl on all dialogs.
 * MAL load/save dialog.
 * Chip resets/etc wait dialogs. 
 * headless support and traybar option.
 * move all rxtx code out of init + UI thread.
 * Text Mark log stamps with simple ui. 
+* Add all description to makefile
+* Add all schema images to makefile + support in flash dialog
 
 ## Pulsefire 2.0
 
-* storage build on mongo or pg
-* server version
+* server version + pg
 * Convert to c++ with modules
-* Message interface
+* binary message interface
 * Add ethernet support.
-* Port to arm7/9 aka BeagleBoard-Bone / PandaBoard
+* Port to Pi/etc
 
