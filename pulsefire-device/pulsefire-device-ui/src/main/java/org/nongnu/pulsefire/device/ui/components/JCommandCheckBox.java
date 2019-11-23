@@ -48,7 +48,7 @@ public class JCommandCheckBox extends JCheckBox implements ActionListener,Device
 	private int bit = -1;
 	private int idx = -1;
 	private volatile boolean noEvent = false;
-	private Boolean enabledOverride = true;
+	private Boolean enabledOverride = null;
 
 	public JCommandCheckBox(CommandName commandName) {
 		this(commandName,-1,-1);
