@@ -92,7 +92,7 @@ public class PulseFireUI extends SingleFrameApplication {
 		try {
 			Class<?> nameClass = PulseFireUIBuildInfo.class;
 			Class<?> infoClass = Class.forName(nameClass.getPackage().getName()+"."+nameClass.getSimpleName()+"Impl");
-			buildInfo = (PulseFireUIBuildInfo)infoClass.newInstance();
+			buildInfo = (PulseFireUIBuildInfo)infoClass.getDeclaredConstructor().newInstance();
 			return;
 		} catch (Exception e) {
 			logger.warning("Could not load build info impl fallback to local one.");

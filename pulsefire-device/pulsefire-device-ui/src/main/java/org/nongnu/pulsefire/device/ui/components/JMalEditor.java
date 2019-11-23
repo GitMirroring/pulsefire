@@ -462,7 +462,7 @@ public class JMalEditor extends JPanel implements ActionListener {
 							if (value.isEmpty()) {
 								value = "0";
 							}
-							malCommand.setCmdArgu(new Integer(value));
+							malCommand.setCmdArgu(Integer.parseInt(value));
 							malCommand.compile();
 							// only update text label else event loop
 							malCommandDataLabel.setText(malCommand.toString()+" ["+malCommand.toStringHexOpcodes()+"]");

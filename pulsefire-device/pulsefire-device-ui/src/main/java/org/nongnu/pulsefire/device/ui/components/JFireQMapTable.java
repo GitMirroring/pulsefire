@@ -258,7 +258,7 @@ public class JFireQMapTable extends JPanel {
 			if (col!=4) {
 				return true;
 			}
-			Integer mapIdx = new Integer(cmdName);
+			Integer mapIdx = Integer.valueOf(cmdName);
 			for (CommandName c:CommandName.values()) {
 				if (c.isMappable() && mapIdx.equals(c.getMapIndex()) && c.isIndexedA()) {
 					return true;
@@ -346,7 +346,7 @@ public class JFireQMapTable extends JPanel {
 			if (value.toString().isEmpty()) {
 				return component;
 			}
-			Integer valueInt = new Integer(value.toString());
+			Integer valueInt = Integer.valueOf(value.toString());
 			component.setModel(new SpinnerNumberModel((int)valueInt,0,0xFFFF,1));
 			return component;
 		}
@@ -412,7 +412,7 @@ public class JFireQMapTable extends JPanel {
 			}
 			Integer valueInt = null;
 			try {
-				valueInt = new Integer((String)value);
+				valueInt = Integer.valueOf((String)value);
 			} catch (NumberFormatException nfe) {
 				component.setText("NONE");
 				return component;
@@ -453,7 +453,7 @@ public class JFireQMapTable extends JPanel {
 			});
 			Integer valueInt = null;
 			try {
-				valueInt = new Integer(value.toString());
+				valueInt = Integer.valueOf(value.toString());
 			} catch (NumberFormatException nfe) {
 				return component;
 			}
@@ -535,7 +535,7 @@ public class JFireQMapTable extends JPanel {
 				component.addItem(value.toString());
 				return component;
 			}
-			Integer mapIdx = new Integer(cmdName);
+			Integer mapIdx = Integer.valueOf(cmdName);
 			for (CommandName c:CommandName.values()) {
 				if (c.isMappable() && mapIdx.equals(c.getMapIndex())) {
 					if (c.isIndexedA()==false) {

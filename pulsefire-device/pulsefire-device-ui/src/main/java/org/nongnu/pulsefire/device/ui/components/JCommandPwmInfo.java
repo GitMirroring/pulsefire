@@ -104,11 +104,11 @@ public class JCommandPwmInfo extends JPanel implements DeviceCommandListener {
 			}
 			return;
 		}
-		int pulseSteps = new Integer(pulseStepsCommand.getArgu0());
+		int pulseSteps = Integer.parseInt(pulseStepsCommand.getArgu0());
 		if (pulseSteps==0) {
 			return; // nothing to draw. /0
 		}
-		int steps = new Integer(pwmStepsCommand.getArgu0());
+		int steps = Integer.parseInt(pwmStepsCommand.getArgu0());
 		int pulseHeight = h/pulseSteps/2;
 		int totalTime = 0;
 		for (int i=0;i<steps;i++) {

@@ -107,7 +107,7 @@ public class JCommandComboBox extends JComboBox<String> implements ActionListene
 			if (command.getArgu1()==null) {
 				return;
 			}
-			if (new Integer(command.getArgu1()).equals(idx)==false) {
+			if (Integer.valueOf(command.getArgu1()).equals(idx)==false) {
 				return; // not for me.
 			}
 		}

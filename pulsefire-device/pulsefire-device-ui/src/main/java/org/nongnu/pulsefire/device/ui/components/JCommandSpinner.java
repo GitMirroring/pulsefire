@@ -65,7 +65,7 @@ public class JCommandSpinner extends JPanel implements DeviceCommandListener,Dev
 		long maximum = commandName.getMaxValue();
 		long minimum = 0l;
 		long value = 0l;
-		spinnerModel = new SpinnerNumberModel(new Long(value), new Long(minimum), new Long(maximum), new Long(stepSize));
+		spinnerModel = new SpinnerNumberModel(Long.valueOf(value), Long.valueOf(minimum), Long.valueOf(maximum), Long.valueOf(stepSize));
 		spinner = new JSpinner(spinnerModel);
 		spinner.setName("commandname."+commandName.name()+".spinner");
 		spinner.addChangeListener(this);

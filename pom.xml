@@ -48,9 +48,6 @@
 		<url>http://savannah.nongnu.org/bugs/?group=pulsefire</url>
 		<system>savannah</system>
 	</issueManagement>
-	<prerequisites>
-		<maven>3.0.1</maven>
-	</prerequisites>
 	<modules>
 		<module>pulsefire-build</module>
 		<module>pulsefire-chip</module>

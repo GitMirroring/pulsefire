@@ -125,7 +125,7 @@ public class JCommandChipLoad extends JPanel implements DeviceCommandListener {
 	}
 	
 	private int getLoadSpeed() {
-		int notConnectValue = new Float(SPEED_AVG_NORMAL+SPEED_AVG_NORMAL).intValue(); 
+		int notConnectValue = Float.valueOf(SPEED_AVG_NORMAL+SPEED_AVG_NORMAL).intValue(); 
 		if (!PulseFireUI.getInstance().getDeviceManager().isConnected()) {
 			return notConnectValue;
 		}
@@ -133,7 +133,7 @@ public class JCommandChipLoad extends JPanel implements DeviceCommandListener {
 		if (sysSpeedCommand==null) {
 			return notConnectValue;
 		}
-		int sysSpeed = new Integer(sysSpeedCommand.getArgu0());
+		int sysSpeed = Integer.parseInt(sysSpeedCommand.getArgu0());
 		if (sysSpeed == 0) {
 			return notConnectValue; // until data is received ...
 		}
@@ -147,7 +147,7 @@ public class JCommandChipLoad extends JPanel implements DeviceCommandListener {
 			return 0;
 		}
 		float load = PROCENT_100-(((float)sysSpeed/sysSpeedNormal)*PROCENT_100);
-		return new Float(load).intValue(); 
+		return Float.valueOf(load).intValue(); 
 	}
 	
 	@Override

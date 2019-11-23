@@ -96,7 +96,7 @@ public class JCommandCheckBox extends JCheckBox implements ActionListener,Device
 					return;
 				}
 				int andBits = 1 << bit;
-				int data = new Integer(cmd.getArgu0());
+				int data = Integer.parseInt(cmd.getArgu0());
 				if ((data & andBits)==0) {
 					command.setArgu0(""+(data + andBits));
 				} else {
@@ -109,7 +109,7 @@ public class JCommandCheckBox extends JCheckBox implements ActionListener,Device
 					return;
 				}
 				int andBits = 1 << bit;
-				int data = new Integer(cmd.getArgu0());
+				int data = Integer.parseInt(cmd.getArgu0());
 				if ((data & andBits)==0) {
 					command.setArgu0(""+(data + andBits));
 				} else {
@@ -136,7 +136,7 @@ public class JCommandCheckBox extends JCheckBox implements ActionListener,Device
 		} else {
 			if (idx == -1) {
 				int andBits = 1 << bit;
-				int data = new Integer(command.getArgu0());
+				int data = Integer.parseInt(command.getArgu0());
 				try {
 					noEvent = true;
 					setSelected((data & andBits)>0);
@@ -147,7 +147,7 @@ public class JCommandCheckBox extends JCheckBox implements ActionListener,Device
 				if (command.getArgu1()==null) {
 					return;
 				}
-				if (new Integer(command.getArgu1()).equals(idx)==false) {
+				if (Integer.valueOf(command.getArgu1()).equals(idx)==false) {
 					return; // not for me.
 				}
 				Command cmd = PulseFireUI.getInstance().getDeviceData().getDeviceParameterIndexed(command, idx);
@@ -155,7 +155,7 @@ public class JCommandCheckBox extends JCheckBox implements ActionListener,Device
 					return;
 				}
 				int andBits = 1 << bit;
-				int data = new Integer(cmd.getArgu0());
+				int data = Integer.parseInt(cmd.getArgu0());
 				try {
 					noEvent = true;
 					setSelected((data & andBits)>0);

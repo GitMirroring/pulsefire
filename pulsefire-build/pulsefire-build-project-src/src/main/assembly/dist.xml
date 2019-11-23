@@ -33,7 +33,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   <fileSets>
     <fileSet>
       <directory>${project.parent.parent.basedir}</directory>
-      <outputDirectory>/</outputDirectory>
+      <outputDirectory>.</outputDirectory>
       <excludes>
         <exclude>**/*.log</exclude>
         <exclude>**/${project.build.directory}/**</exclude>

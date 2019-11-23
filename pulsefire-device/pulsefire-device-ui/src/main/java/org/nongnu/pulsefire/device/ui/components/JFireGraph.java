@@ -246,19 +246,19 @@ public class JFireGraph extends JPanel {
 			if (CommandName.dev_amp==commandName) {
 				Command cmd = PulseFireUI.getInstance().getDeviceData().getDeviceParameter(CommandName.dev_amp_dot);
 				if (cmd!=null && cmd.getArgu0()!=null && cmd.getArgu0().isEmpty()==false) {
-					dotIndex = new Integer(cmd.getArgu0());
+					dotIndex = Integer.parseInt(cmd.getArgu0());
 				}
 			}
 			if (CommandName.dev_volt==commandName) {
 				Command cmd = PulseFireUI.getInstance().getDeviceData().getDeviceParameter(CommandName.dev_volt_dot);
 				if (cmd!=null && cmd.getArgu0()!=null && cmd.getArgu0().isEmpty()==false) {
-					dotIndex = new Integer(cmd.getArgu0());
+					dotIndex = Integer.parseInt(cmd.getArgu0());
 				}
 			}
 			if (CommandName.dev_temp==commandName) {
 				Command cmd = PulseFireUI.getInstance().getDeviceData().getDeviceParameter(CommandName.dev_temp_dot);
 				if (cmd!=null && cmd.getArgu0()!=null && cmd.getArgu0().isEmpty()==false) {
-					dotIndex = new Integer(cmd.getArgu0());
+					dotIndex = Integer.parseInt(cmd.getArgu0());
 				}
 			}
 			if (dotIndex>0) {

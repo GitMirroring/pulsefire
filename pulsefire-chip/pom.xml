@@ -27,7 +27,7 @@
 									<goal>run</goal>
 								</goals>
 								<configuration>
-									<tasks>
+									<target>
 										<mkdir dir="target/classes/firmware" />
 										<copy file="src/main/c/makefile" todir="target/classes/firmware" />
 										<mkdir dir="target/firmware-build" />
@@ -45,7 +45,7 @@
 													in artifact, note switch to jar packing filtering is better for cmd builds -->
 											</fileset>
 										</copy>
-									</tasks>
+									</target>
 								</configuration>
 							</execution>
 						</executions>
