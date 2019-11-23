@@ -60,28 +60,28 @@
 	</modules>
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<project.build.javaVersion>1.7</project.build.javaVersion>
+		<project.build.javaVersion>11</project.build.javaVersion>
 
 		<!-- Build plugin versions -->
-		<maven-compiler-plugin.version>3.0</maven-compiler-plugin.version>
-		<maven-source-plugin.version>2.2.1</maven-source-plugin.version>
-		<maven-javadoc-plugin.version>2.9</maven-javadoc-plugin.version>
-		<maven-assembly-plugin.version>2.4</maven-assembly-plugin.version>
-		<maven-antrun-plugin.version>1.7</maven-antrun-plugin.version>
-		<maven-site-plugin.version>3.2</maven-site-plugin.version>
-		<maven-pmd-plugin.version>3.0.1</maven-pmd-plugin.version>
-		<maven-surefire-plugin.version>2.13</maven-surefire-plugin.version>
-		<maven-surefire-report-plugin.version>2.14.1</maven-surefire-report-plugin.version>
-		<maven-checkstyle-plugin.version>2.10</maven-checkstyle-plugin.version>
-		<maven-enforcer-plugin.version>1.0-beta-1</maven-enforcer-plugin.version>
-		<maven-project-info-reports-plugin.version>2.6</maven-project-info-reports-plugin.version>
-		<maven-release-plugin.version>2.4</maven-release-plugin.version>
-		<maven-changelog-plugin.version>2.2</maven-changelog-plugin.version>
+		<maven-compiler-plugin.version>3.8.1</maven-compiler-plugin.version>
+		<maven-source-plugin.version>3.2.0</maven-source-plugin.version>
+		<maven-javadoc-plugin.version>3.1.1</maven-javadoc-plugin.version>
+		<maven-assembly-plugin.version>3.2.0</maven-assembly-plugin.version>
+		<maven-antrun-plugin.version>1.8</maven-antrun-plugin.version>
+		<maven-site-plugin.version>3.8.2</maven-site-plugin.version>
+		<maven-pmd-plugin.version>3.12.0</maven-pmd-plugin.version>
+		<maven-surefire-plugin.version>3.0.0-M4</maven-surefire-plugin.version>
+		<maven-surefire-report-plugin.version>maven-surefire-report-plugin</maven-surefire-report-plugin.version>
+		<maven-checkstyle-plugin.version>3.1.0</maven-checkstyle-plugin.version>
+		<maven-enforcer-plugin.version>3.0.0-M3</maven-enforcer-plugin.version>
+		<maven-project-info-reports-plugin.version>3.0.0</maven-project-info-reports-plugin.version>
+		<maven-release-plugin.version>2.5.3</maven-release-plugin.version>
+		<maven-changelog-plugin.version>2.3</maven-changelog-plugin.version>
 
 		<!-- Build non-maven plugin versions -->
 		<launch4j-maven-plugin.version>1.5.2</launch4j-maven-plugin.version>
 		<findbugs-maven-plugin.version>3.0.0</findbugs-maven-plugin.version>
-		<cobertura-maven-plugin.version>2.6</cobertura-maven-plugin.version>
+		<cobertura-maven-plugin.version>2.7</cobertura-maven-plugin.version>
 		<taglist-maven-plugin.version>2.4</taglist-maven-plugin.version>
 		<docbkx-maven-plugin.version>2.0.14</docbkx-maven-plugin.version>
 
@@ -156,8 +156,7 @@
 				<version>${maven-compiler-plugin.version}</version>
 				<configuration>
 					<encoding>${project.build.sourceEncoding}</encoding>
-					<source>${project.build.javaVersion}</source>
-					<target>${project.build.javaVersion}</target>
+					<release>${project.build.javaVersion}</release>
 					<showDeprecation>true</showDeprecation>
 					<showWarnings>true</showWarnings>
 					<optimize>true</optimize>

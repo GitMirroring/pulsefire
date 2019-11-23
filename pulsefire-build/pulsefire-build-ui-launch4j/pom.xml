@@ -31,7 +31,7 @@
 	<description>Builds pulsefire.exe</description>
 	<profiles>
 		<profile>
-			<id>pf-build</id>
+			<id>pf-build2</id>
 			<build>
 				<plugins>
 					<plugin>
