@@ -210,23 +210,23 @@ public class MalCommand implements Cloneable {
 		case LOAD:
 			switch (valueType) {
 			case RAW_VALUE:
-				opcode = new Integer(getCmdArgu() >> 8).byteValue();
+				opcode = Integer.valueOf(getCmdArgu() >> 8).byteValue();
 				opcodes.add(opcode);
-				opcode = new Integer(getCmdArgu() & 0xFF).byteValue();
+				opcode = Integer.valueOf(getCmdArgu() & 0xFF).byteValue();
 				opcodes.add(opcode);
 				break;
 			case PF_VALUE:
 			case PF_VALUE_SET:
-				opcode = new Integer(getCmdArgu() & 0xFF).byteValue();
+				opcode = Integer.valueOf(getCmdArgu() & 0xFF).byteValue();
 				opcodes.add(opcode);
 				CommandName cmd = CommandName.valueOfMapIndex(getCmdArgu());
 				if (cmd.isIndexedA()) {
-					opcode = new Integer(getCmdArguIdx() & 0xFF).byteValue();
+					opcode = Integer.valueOf(getCmdArguIdx() & 0xFF).byteValue();
 					opcodes.add(opcode);
 				}
 				break;
 			default:
-				opcode = new Integer(getCmdArgu() & 0xFF).byteValue();
+				opcode = Integer.valueOf(getCmdArgu() & 0xFF).byteValue();
 				opcodes.add(opcode);
 				break;
 			}
@@ -246,9 +246,9 @@ public class MalCommand implements Cloneable {
 			case STOP:
 				break;
 			case GOTO:
-				opcode = new Integer(getCmdArgu() >> 8).byteValue();
+				opcode = Integer.valueOf(getCmdArgu() >> 8).byteValue();
 				opcodes.add(opcode);
-				opcode = new Integer(getCmdArgu()).byteValue();
+				opcode = Integer.valueOf(getCmdArgu()).byteValue();
 				opcodes.add(opcode);
 				break;
 			case IF:
@@ -261,24 +261,24 @@ public class MalCommand implements Cloneable {
 		case RESERVED:
 			break;
 		case LAST_CMD:
-			opcodes.add(new Integer(0xFF).byteValue());
+			opcodes.add(Integer.valueOf(0xFF).byteValue());
 			break;
 		}
 	}
 	
 	private void compileExtOp() {
-		byte opcode = new Integer(getCmdArgu()).byteValue();
+		byte opcode = Integer.valueOf(getCmdArgu()).byteValue();
 		opcodes.add(opcode);
 		switch (valueType) {
 		case RAW_VALUE:
-			opcode = new Integer(getCmdArgu() >> 8).byteValue();
+			opcode = Integer.valueOf(getCmdArgu() >> 8).byteValue();
 			opcodes.add(opcode);
 			break;
 		case PF_VALUE:
 		case PF_VALUE_SET:
 			CommandName cmd = CommandName.valueOfMapIndex(getCmdArgu());
 			if (cmd.isIndexedA()) {
-				opcode = new Integer(getCmdArguIdx() & 0xFF).byteValue();
+				opcode = Integer.valueOf(getCmdArguIdx() & 0xFF).byteValue();
 				opcodes.add(opcode);
 			}
 			break;

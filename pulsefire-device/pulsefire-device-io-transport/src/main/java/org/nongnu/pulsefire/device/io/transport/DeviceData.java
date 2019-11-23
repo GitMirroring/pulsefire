@@ -66,11 +66,11 @@ public class DeviceData {
 			Integer key = null;
 			if (commandName.isIndexedB()) {
 				if (command.getArgu0()!=null) {
-					key = new Integer(command.getArgu0());
+					key = Integer.valueOf(command.getArgu0());
 				}
 			} else {
 				if (command.getArgu1()!=null) {
-					key = new Integer(command.getArgu1());
+					key = Integer.valueOf(command.getArgu1());
 				}
 			}
 			if (key!=null) {

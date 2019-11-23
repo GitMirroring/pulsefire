@@ -116,7 +116,7 @@ abstract public class AbstractDeviceWireManager implements DeviceWireManager {
 			connectPhase = "Err on "+CommandName.chip_version.name();
 			return false;
 		}
-		int deviceVersion = new Double(Double.parseDouble(version.getArgu0())*10).intValue();
+		int deviceVersion = Double.valueOf(Double.parseDouble(version.getArgu0())*10).intValue();
 		logger.info("Chip version: "+deviceVersion);
 		if (CommandNameVersionFactory.configCommandName(deviceVersion)==false) {
 			disconnect(true);

@@ -162,7 +162,7 @@ public class CommandWire {
 		if (command.getArgu1()!=null) {
 			buff.append(Command.VALUE_SEPERATOR);
 			if (mapName && command.getCommandName().isIndexedB() && "65535".equals(command.getArgu1())==false) {
-				CommandName cmdName = CommandName.valueOfMapIndex(new Integer(command.getArgu1()));
+				CommandName cmdName = CommandName.valueOfMapIndex(Integer.parseInt(command.getArgu1()));
 				buff.append(cmdName.name());
 			} else {
 				buff.append(command.getArgu1());

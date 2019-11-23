@@ -64,9 +64,9 @@ public class Stk500v2Controller extends AbstractStk500Controller {
 		}
 		byte checksum = 0;
 		for (Integer data:msg.getRequest()) {
-			checksum = new Integer(checksum^data.byteValue()).byteValue();
+			checksum = Integer.valueOf(checksum^data.byteValue()).byteValue();
 		} 
-		msg.getRequest().add(new Integer(checksum)); // add calculated checksum
+		msg.getRequest().add(Integer.valueOf(checksum)); // add calculated checksum
 	}
 	
 	@Override
@@ -74,24 +74,24 @@ public class Stk500v2Controller extends AbstractStk500Controller {
 		if (logDebug) {
 			logMessage("Send data: "+buf+" ("+Stk500v2Command.valueOfToken(message.getRequest().get(5))+")");
 		}
-		int msgStart = new Byte(serialPort.readBytes(1,500)[0]).intValue();
+		int msgStart = Byte.valueOf(serialPort.readBytes(1,500)[0]).intValue();
 		if (msgStart!=Stk500v2Command.MESSAGE_START.getToken()) {
 			throw new IllegalStateException("got no message_start but: "+msgStart);
 		}
-		int msgNum = new Byte(serialPort.readBytes(1,timeout)[0]).intValue();
+		int msgNum = Byte.valueOf(serialPort.readBytes(1,timeout)[0]).intValue();
 		if (msgNum>256) {
 			throw new IllegalStateException("to large message number: "+msgNum);
 		}
 		
-		int sizeH = new Byte(serialPort.readBytes(1,timeout)[0]).intValue();
-		int sizeL = new Byte(serialPort.readBytes(1,timeout)[0]).intValue();
+		int sizeH = Byte.valueOf(serialPort.readBytes(1,timeout)[0]).intValue();
+		int sizeL = Byte.valueOf(serialPort.readBytes(1,timeout)[0]).intValue();
 		int responseSize = sizeL + (sizeH<<8) + 1;
 		
 		byte[] serialData = serialPort.readBytes(responseSize, timeout);
 		buf = new StringBuilder(30);
 		
 		for (byte data:serialData) {
-			message.getResponse().add(new Byte(data).intValue());
+			message.getResponse().add(Byte.valueOf(data).intValue());
 			String hex = Integer.toHexString(data);
 			if (hex.length()==1) {
 				hex = "0"+hex;
@@ -101,7 +101,7 @@ public class Stk500v2Controller extends AbstractStk500Controller {
 			}
 			buf.append(hex);
 		}
-		int checksum = new Byte(serialPort.readBytes(1,timeout)[0]).intValue();
+		int checksum = Byte.valueOf(serialPort.readBytes(1,timeout)[0]).intValue();
 		if (logDebug) {
 			logMessage("Read data: "+buf+" sum: "+checksum);
 		}
@@ -161,7 +161,7 @@ public class Stk500v2Controller extends AbstractStk500Controller {
 		FlashMessage topCard = doFlashCommand(Stk500v2Command.CMD_GET_PARAMETER,Stk500v2Command.PARAM_TOPCARD_DETECT.getToken());
 		logMessage("Topcard: "+Integer.toHexString(topCard.getResponse().get(3)));
 		FlashMessage vTarget = doFlashCommand(Stk500v2Command.CMD_GET_PARAMETER,Stk500v2Command.PARAM_VTARGET.getToken());
-		double voltageTarget = new Double(vTarget.getResponse().get(3))/10;
+		double voltageTarget = Double.valueOf(vTarget.getResponse().get(3))/10;
 		logMessage("Vtarget: "+voltageTarget);
 		/*FlashMessage sckTime =*/ doFlashCommand(Stk500v2Command.CMD_GET_PARAMETER,Stk500v2Command.PARAM_SCK_DURATION.getToken());
 		/*FlashMessage vAdjust =*/ doFlashCommand(Stk500v2Command.CMD_GET_PARAMETER,Stk500v2Command.PARAM_VADJUST.getToken());
@@ -254,7 +254,7 @@ public class Stk500v2Controller extends AbstractStk500Controller {
 		doFlashCommand(Stk500v2Command.CMD_LOAD_ADDRESS,0,0,0,0);
 		
 		for (int i=0;i<=pages;i++) {
-			setProgress(new Float((flashTotalPercentage/pages)*i).intValue()+10);
+			setProgress(Float.valueOf((flashTotalPercentage/pages)*i).intValue()+10);
 			
 			FlashMessage flash = new FlashMessage();
 			prepareMessagePrefix(flash,Stk500v2Command.CMD_PROGRAM_FLASH_ISP);
@@ -287,7 +287,7 @@ public class Stk500v2Controller extends AbstractStk500Controller {
 			doFlashCommand(Stk500v2Command.CMD_LOAD_ADDRESS,0,0,0,0);
 			List<Integer> readBytes = new ArrayList<Integer>(flashControllerConfig.getFlashData().length);
 			for (int i=0;i<=pages;i++) {
-				setProgress(new Float((10.0f/pages)*i).intValue()+90);
+				setProgress(Float.valueOf((10.0f/pages)*i).intValue()+90);
 				
 				FlashMessage flash = new FlashMessage();
 				prepareMessagePrefix(flash,Stk500v2Command.CMD_READ_FLASH_ISP);

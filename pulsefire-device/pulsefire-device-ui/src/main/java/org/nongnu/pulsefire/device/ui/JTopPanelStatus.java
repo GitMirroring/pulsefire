@@ -175,7 +175,7 @@ public class JTopPanelStatus extends JPanel {
 		StringBuilder buf = new StringBuilder(100);
 		buf.append("0b");
 		for (int i=15;i>=0;i--) {
-			int value = new Integer(cmd.getArgu0());
+			int value = Integer.parseInt(cmd.getArgu0());
 			int result = (value >> i) & 1;
 			buf.append(result);
 		}

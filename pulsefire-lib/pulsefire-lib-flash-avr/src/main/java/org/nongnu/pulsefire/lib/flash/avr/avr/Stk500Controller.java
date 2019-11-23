@@ -68,7 +68,7 @@ public class Stk500Controller extends AbstractStk500Controller {
 		buf = new StringBuilder(30);
 		
 		for (byte data:serialData) {
-			message.getResponse().add(new Byte(data).intValue());
+			message.getResponse().add(Byte.valueOf(data).intValue());
 			
 			String hex = Integer.toHexString(data);
 			if (hex.length()==1) {
@@ -132,7 +132,7 @@ public class Stk500Controller extends AbstractStk500Controller {
 		/*FlashMessage osc0 =*/ doFlashCommand(Stk500Command.STK_GET_PARAMETER,0x86);
 		/*FlashMessage osc1 =*/ doFlashCommand(Stk500Command.STK_GET_PARAMETER,0x87);
 		/*FlashMessage sck =*/ doFlashCommand(Stk500Command.STK_GET_PARAMETER,0x89);
-		double voltageTarget = new Double(vtarget.getResponse().get(1))/10;
+		double voltageTarget = Double.valueOf(vtarget.getResponse().get(1))/10;
 		logMessage("Vtarget: "+voltageTarget);
 		
 		//FlashMessage deviceFlags = doFlashCommand(Stk500Command.STK_SET_DEVICE,0x86,0x00,0x00,0x01,0x01,0x01,0x01,0x03,0xFF,0xFF,0xFF,0xFF,0x00,0x80,0x04,0x00,0x00,0x00,0x80,0x00);
@@ -190,7 +190,7 @@ public class Stk500Controller extends AbstractStk500Controller {
 		}
 		
 		for (int i=0;i<=pages;i++) {
-			setProgress(new Float((flashTotalPercentage/pages)*i).intValue()+10);
+			setProgress(Float.valueOf((flashTotalPercentage/pages)*i).intValue()+10);
 			int address = (i*pageSize)/2;
 			if (flashControllerConfig.isLogDebug()) {
 				logMessage("Set address: "+Integer.toHexString(address));
@@ -220,7 +220,7 @@ public class Stk500Controller extends AbstractStk500Controller {
 			logMessage("Reading flash for verify.");
 			List<Integer> readBytes = new ArrayList<Integer>(flashControllerConfig.getFlashData().length);
 			for (int i=0;i<=pages;i++) {
-				setProgress(new Float((10.0f/pages)*i).intValue()+90);
+				setProgress(Float.valueOf((10.0f/pages)*i).intValue()+90);
 				int address = (i*pageSize)/2;
 				if (flashControllerConfig.isLogDebug()) {
 					logMessage("Set address: "+Integer.toHexString(address));

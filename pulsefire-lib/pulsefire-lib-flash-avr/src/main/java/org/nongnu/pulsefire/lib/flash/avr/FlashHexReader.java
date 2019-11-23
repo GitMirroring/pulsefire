@@ -82,12 +82,12 @@ public class FlashHexReader {
 					byte dataByte = (byte)Integer.parseInt(line.substring(idx,idx+2), INTEGER_HEX);
 					dataLine[i] = dataByte;
 				}
-				byte checksumLine = new Integer(Integer.parseInt(line.substring(line.length()-2,line.length()), INTEGER_HEX)).byteValue();
-				byte checksumParsed = new Integer(byteCount+(address&0xFF)+(address>>8)+recordType).byteValue();
+				byte checksumLine = Integer.valueOf(Integer.parseInt(line.substring(line.length()-2,line.length()), INTEGER_HEX)).byteValue();
+				byte checksumParsed = Integer.valueOf(byteCount+(address&0xFF)+(address>>8)+recordType).byteValue();
 				for (int i=0;i<byteCount;i++) {
 					checksumParsed += dataLine[i];
 				}
-				checksumParsed = new Integer((checksumParsed % 255) * 0xFF).byteValue(); 
+				checksumParsed = Integer.valueOf((checksumParsed % 255) * 0xFF).byteValue(); 
 				if (checksumLine != checksumParsed) {
 					throw new IllegalArgumentException("Invalid checksum on line: "+reader.getLineNumber()+" expected: "+Integer.toHexString(checksumLine)+" got: "+Integer.toHexString(checksumParsed));
 				}
@@ -135,7 +135,7 @@ public class FlashHexReader {
 				}
 				writer.append(address);
 				byte recordType = 0;
-				byte checksumParsed = new Integer(lineSize+(i&0xFF)+(i>>8)+recordType).byteValue();
+				byte checksumParsed = Integer.valueOf(lineSize+(i&0xFF)+(i>>8)+recordType).byteValue();
 				writer.append("00"); // record type
 				for (int ii=i;ii<(i+lineSize) && ii<data.length;ii++) {
 					String dataStr = Integer.toHexString(data[ii]).toUpperCase();
@@ -148,7 +148,7 @@ public class FlashHexReader {
 					writer.append(dataStr);
 					checksumParsed += data[ii];
 				}
-				checksumParsed = new Integer((checksumParsed % 255) * 0xFF).byteValue();
+				checksumParsed = Integer.valueOf((checksumParsed % 255) * 0xFF).byteValue();
 				String checkSumStr = Integer.toHexString(checksumParsed).toUpperCase();
 				if (checkSumStr.length()==1) {
 					writer.append("0");

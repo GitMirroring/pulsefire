@@ -189,12 +189,12 @@ public class PulseFireTimeData implements DeviceConnectListener {
 			//}
 			Integer arguValue = null;
 			try {
-				arguValue = new Integer(command.getArgu0());
+				arguValue = Integer.valueOf(command.getArgu0());
 			} catch (NumberFormatException nfe) {
 				return; // fixme in prot layer in v2.0
 			}
 			if (command.getCommandName().isIndexedA()) {
-				timeData.dataPointIdx[new Integer(command.getArgu1())]=arguValue;
+				timeData.dataPointIdx[Integer.valueOf(command.getArgu1())]=arguValue;
 			} else {
 				timeData.dataPoint=arguValue;
 			}

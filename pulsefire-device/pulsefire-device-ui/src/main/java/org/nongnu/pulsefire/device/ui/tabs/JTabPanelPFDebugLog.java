@@ -82,7 +82,7 @@ public class JTabPanelPFDebugLog extends AbstractFireTabPanel implements ActionL
 		logHandler.setFormatter(new PatternLogFormatter());
 		//rootLogger.addHandler(logHandler); // TODO: fix dev logging.
 		
-		logLinesMax = new Integer(PulseFireUI.getInstance().getSettingsManager().getSettingString(PulseFireUISettingKeys.CONSOLE_LINES));
+		logLinesMax = Integer.parseInt(PulseFireUI.getInstance().getSettingsManager().getSettingString(PulseFireUISettingKeys.CONSOLE_LINES));
 		PulseFireUI.getInstance().getSettingsManager().addSettingListener(PulseFireUISettingKeys.CONSOLE_LINES,this); // we reuse this setting for now
 	}
 	
@@ -185,7 +185,7 @@ public class JTabPanelPFDebugLog extends AbstractFireTabPanel implements ActionL
 	}
 	
 	public void settingUpdated(PulseFireUISettingKeys key,String value) {
-		logLinesMax = new Integer(value);
+		logLinesMax = Integer.parseInt(value);
 		logTextArea.setText("");
 	}
 }

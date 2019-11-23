@@ -107,7 +107,7 @@ public class PulseFireDataPuller implements Runnable,DeviceConnectListener,Pulse
 	public void settingUpdated(PulseFireUISettingKeys key, String value) {
 		EventTimeTrigger trig = PulseFireUI.getInstance().getEventTimeManager().getEventTimeTriggerByName("refreshData");
 		if (trig!=null) {
-			trig.setTimeStep(new Integer(value));
+			trig.setTimeStep(Integer.parseInt(value));
 			trig.setTimeNextRun(trig.getRunStartTime()+trig.getTimeStep());
 		}
 	}

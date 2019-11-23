@@ -69,7 +69,7 @@ public class JPanelConsole extends JPanel implements DeviceDataListener,DeviceCo
 		// Use simple time based format for console logging
 		timeFormat = new SimpleDateFormat("HH:mm:ss");
 		incomingData = new ArrayList<String>(200);
-		consoleLogLinesMax = new Integer(PulseFireUI.getInstance().getSettingsManager().getSettingString(PulseFireUISettingKeys.CONSOLE_LINES));
+		consoleLogLinesMax = Integer.valueOf(PulseFireUI.getInstance().getSettingsManager().getSettingString(PulseFireUISettingKeys.CONSOLE_LINES));
 		// Config panel and inner panel
 		setLayout(new GridLayout(1,1)); // take max size
 		setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
@@ -219,7 +219,7 @@ public class JPanelConsole extends JPanel implements DeviceDataListener,DeviceCo
 	}
 	
 	public void settingUpdated(PulseFireUISettingKeys key,String value) {
-		consoleLogLinesMax = new Integer(value);
+		consoleLogLinesMax = Integer.valueOf(value);
 		synchronized (consoleLog) {
 			consoleLog.setText("");
 		}

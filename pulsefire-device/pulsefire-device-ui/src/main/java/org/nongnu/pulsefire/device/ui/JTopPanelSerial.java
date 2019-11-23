@@ -220,7 +220,7 @@ public class JTopPanelSerial extends JPanel implements ActionListener,DeviceConn
 		connectDialog = null;
 		portsComboBox.setEnabled(false);
 		connectButtton.setText("Disconnect");
-		versionLabel.setText(""+new Float(PulseFireUI.getInstance().getDeviceManager().getDeviceVersion())/10);
+		versionLabel.setText(""+Float.valueOf(PulseFireUI.getInstance().getDeviceManager().getDeviceVersion())/10);
 	}
 	
 	@Override

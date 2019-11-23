@@ -68,7 +68,7 @@ public class JTabPanelPwm extends AbstractFireTabPanel  {
 		PulseFireUI.getInstance().getDeviceManager().addDeviceCommandListener(CommandName.pulse_mode, new DeviceCommandListener() {
 			@Override
 			public void commandReceived(Command command) {
-				int modeNumber = new Integer(command.getArgu0());
+				int modeNumber = Integer.parseInt(command.getArgu0());
 				WirePulseMode mode = WirePulseMode.values()[modeNumber];
 				cardLayout.show(cardPanel, mode.name());
 			}

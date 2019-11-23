@@ -210,10 +210,10 @@ public class JTabPanelMal extends AbstractFireTabPanel implements ActionListener
 				programData.add((byte)0x40);
 				programData.add((byte)0x20);
 				programData.add((byte)0x00);
-				programData.add((new Integer(4*CommandName.mal_fire.getMaxIndexA()).byteValue()));
+				programData.add((Integer.valueOf(4*CommandName.mal_fire.getMaxIndexA()).byteValue()));
 			}
 			for (int i=0;i<malEditor.getMaxProgramSize()-(CommandName.mal_fire.getMaxIndexA()*4);i++) {
-				programData.add(new Integer(255).byteValue());
+				programData.add(Integer.valueOf(255).byteValue());
 			}
 			malEditor.loadData(programData);
 			SwingUtilities.invokeLater(new Runnable() {

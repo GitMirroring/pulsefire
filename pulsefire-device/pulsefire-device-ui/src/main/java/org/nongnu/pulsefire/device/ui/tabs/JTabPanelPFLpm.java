@@ -554,7 +554,7 @@ public class JTabPanelPFLpm extends AbstractFireTabPanel implements ActionListen
 			Collections.sort(data, new Comparator<LpmTuneStep>() {
 				@Override
 				public int compare(LpmTuneStep o1, LpmTuneStep o2) {
-					return new Integer(o1.getOrder()).compareTo(o2.getOrder());
+					return Integer.valueOf(o1.getOrder()).compareTo(o2.getOrder());
 				}
 			});
 			fireTableDataChanged();
@@ -1191,10 +1191,10 @@ public class JTabPanelPFLpm extends AbstractFireTabPanel implements ActionListen
 		}
 		
 		Integer adcPort = PulseFireUI.getInstance().getSettingsManager().getSettingInteger(PulseFireUISettingKeys.LPM_LEVEL_ADC);
-		if (adcPort.equals(new Integer(command.getArgu1()))==false) {
+		if (adcPort.equals(Integer.valueOf(command.getArgu1()))==false) {
 			return; // other port
 		}
-		lpm_level = new Integer(command.getArgu0());
+		lpm_level = Integer.parseInt(command.getArgu0());
 		
 		if (lpm_state == LpmState.LPM_RUN) {
 			int lpm_start = PulseFireUI.getInstance().getSettingsManager().getSettingInteger(PulseFireUISettingKeys.LPM_START);

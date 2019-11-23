@@ -166,7 +166,7 @@ public class JComponentEnableStateListener implements DeviceConnectListener,Devi
 		if (command==null) {
 			return true;
 		}
-		Integer mode = new Integer(command.getArgu0()); 
+		Integer mode = Integer.valueOf(command.getArgu0()); 
 		WirePulseMode[] modes = WirePulseMode.values();
 		for (int i=0;i<modes.length;i++) {
 			if (mode.equals(i)) {

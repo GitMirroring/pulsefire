@@ -113,7 +113,7 @@ public class BuildOptionParser {
 					continue;
 				}
 				if (lineOption[0].startsWith("F_CPU")) {
-					option.speed=new Integer(lineOption[1].trim());
+					option.speed=Integer.valueOf(lineOption[1].trim());
 					continue;
 				}
 				if (lineOption[0].startsWith("ISP_MCU")) {

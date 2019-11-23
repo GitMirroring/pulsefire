@@ -21,7 +21,7 @@
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-package org.nongnu.pulsefire.device.flash;
+package org.nongnu.pulsefire.lib.flash.avr;
 
 import java.io.File;
 import java.io.FileOutputStream;

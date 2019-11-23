@@ -378,12 +378,12 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 			// new in 1.1 full vars table copy with info_vars;
 			int deviceVersion = deviceManager.getDeviceVersion();
 			CommandName cmdName = cmd.getCommandName();
-			Integer id = new Integer(cmd.getArgu0());
-			Integer bitType = new Integer(cmd.getArgu1());
-			Integer idxA = new Integer(cmd.getArgu2());
-			Integer idxB = new Integer(cmd.getArgu3());
-			Long maxValue = new Long(cmd.getArgu4());
-			Integer bits = new Integer(cmd.getArgu5());
+			Integer id = Integer.valueOf(cmd.getArgu0());
+			Integer bitType = Integer.valueOf(cmd.getArgu1());
+			Integer idxA = Integer.valueOf(cmd.getArgu2());
+			Integer idxB = Integer.valueOf(cmd.getArgu3());
+			Long maxValue = Long.valueOf(cmd.getArgu4());
+			Integer bits = Integer.valueOf(cmd.getArgu5());
 			//int defaultValue = new Integer(cmd.getArgu6());
 			
 			// fill new meta data per connection
@@ -423,7 +423,7 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 			return; // todo check it.
 		}
 		int deviceVersion = deviceManager.getDeviceVersion();
-		Integer value = new Integer(res);
+		Integer value = Integer.valueOf(res);
 		CommandName cmdName = cmd.getCommandName();
 		if (t==1) {
 			CommandNameVersionFactory.configCommandMax(deviceVersion, cmdName, value);
@@ -435,7 +435,7 @@ public class SerialDeviceWireThread implements SerialPortEventListener {
 		} else if (t==3) {
 			CommandNameVersionFactory.configCommandMaxIndexA(deviceVersion, cmdName, value);
 			if (cmd.getArgu1()!=null && "null".equals(cmd.getArgu1())==false) {
-				CommandNameVersionFactory.configCommandMaxIndexB(deviceVersion, cmdName, new Integer(cmd.getArgu1()));
+				CommandNameVersionFactory.configCommandMaxIndexB(deviceVersion, cmdName, Integer.valueOf(cmd.getArgu1()));
 			}
 		} else if (t==4) {
 			CommandNameVersionFactory.configCommandId(deviceVersion, cmdName, value);
