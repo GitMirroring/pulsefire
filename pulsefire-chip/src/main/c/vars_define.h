@@ -44,7 +44,7 @@
 // Customizable data
 #define LCD_INIT_MSG_TIME         555    // Welcome message timeout
 #define LCD_TEST_DOT_TIME          17    // 17ms per col test dot delay
-#define LCD_MENU_TIMEOUT         4000    // Exit menu after 4000ms 
+#define LCD_MENU_TIMEOUT            4    // Exit menu after 4s 
 #define SYS_INPUT_DELAY           300    // Delay after user input
 #define CHIP_INFO_NAME "MyFreePulseBox"  // Max 16 chars for Manufacture name box-type.
 #define CHIP_INFO_NAME_ID "71296105195"  // Max 16 chars for Manufacture name box-type ID.

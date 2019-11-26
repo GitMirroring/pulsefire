@@ -259,7 +259,7 @@ const CHIP_PTR_TYPE PF_VARS[PF_VARS_PF_SIZE+PF_VARS_AVR_SIZE+PF_VARS_AVR_MEGA_SI
 // =============== pf_data vars = +64
 
 	{PFVT_8BIT,  (CHIP_PTR_TYPE)&pf_data.sys_time_ticks,      (CHIP_PTR_TYPE)&pmDataSysTimeTicks,    ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
-	{PFVT_32BIT, (CHIP_PTR_TYPE)&pf_data.sys_time_csec,       (CHIP_PTR_TYPE)&pmDataSysTimeCsec,     ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
+	{PFVT_8BIT,  (CHIP_PTR_TYPE)&pf_data.sys_time_csec,       (CHIP_PTR_TYPE)&pmDataSysTimeCsec,     ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
 	{PFVT_32BIT, (CHIP_PTR_TYPE)&pf_data.sys_uptime,          (CHIP_PTR_TYPE)&pmDataSysUpTime,       ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
 	{PFVT_16BIT, (CHIP_PTR_TYPE)&pf_data.sys_speed,           (CHIP_PTR_TYPE)&pmDataSysSpeed,        ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
 
@@ -350,7 +350,7 @@ const CHIP_PTR_TYPE PF_VARS[PF_VARS_PF_SIZE+PF_VARS_AVR_SIZE+PF_VARS_AVR_MEGA_SI
 #endif
 
 #ifdef SF_ENABLE_MAL
-	{PFVT_8BIT,  (CHIP_PTR_TYPE)&pf_data.mal_pc,              (CHIP_PTR_TYPE)&pmDataMALPc,           0xFF,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,            ZERO},
+	{PFVT_16BIT, (CHIP_PTR_TYPE)&pf_data.mal_pc,              (CHIP_PTR_TYPE)&pmDataMALPc,           ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,            ZERO},
 	{PFVT_8BIT,  (CHIP_PTR_TYPE)&pf_data.mal_state,           (CHIP_PTR_TYPE)&pmDataMALState,        0xFF,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,            ZERO},
 	{PFVT_16BIT+(OUTPUT_MAX<<8),
 			(CHIP_PTR_TYPE)&pf_data.mal_var,                  (CHIP_PTR_TYPE)&pmDataMALVar,          0xFFFF,              PFVB_DATA+PFVB_NORST+PFVB_NOMAP,            ZERO},
@@ -1112,9 +1112,10 @@ void Vars_setup(void) {
 	Serial_println();
 #endif
 	// Reset prog to init state
-	pf_data.sys_loop0_cnt        = ONE;
-	pf_data.sys_loop1_cnt        = ZERO;
-	pf_data.sys_loop1_cnt_idx    = ZERO;
+	pf_data.sys_loop_cnt         = ONE;
+	pf_data.sys_loop_time        = ZERO;
+	pf_data.sys_loop_time_idx    = ZERO;
+	pf_data.sys_loop_run         = ZERO;
 	pf_data.req_tx_push          = ZERO;
 	pf_data.req_tx_echo          = ONE;
 	pf_data.req_tx_promt         = ONE;

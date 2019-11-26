@@ -277,7 +277,7 @@ typedef struct {
 // PulseFire internal data
 typedef struct {
 	volatile uint8_t       sys_time_ticks;     // Timer ticks
-	volatile uint32_t      sys_time_csec;      // Centri seconds = 1/10 of second ticks.
+	volatile uint8_t       sys_time_csec;      // Centri seconds = 1/100 of second ticks.
 	volatile uint32_t      sys_uptime;         // One second ticks
 	volatile uint16_t      sys_speed;          // Speed in hz of main loop
 
@@ -355,7 +355,7 @@ typedef struct {
 #endif
 
 #ifdef SF_ENABLE_MAL
-	volatile uint8_t       mal_pc;               // Mal program counter
+	volatile uint16_t      mal_pc;               // Mal program counter
 	volatile uint8_t       mal_state;            // program state
 	volatile uint16_t      mal_var[MAL_VAR_MAX]; // mal internal variables
 	volatile uint8_t       mal_wait_cnt;         // mal wait cnt
@@ -395,12 +395,12 @@ typedef struct {
 	volatile uint8_t       spi_int_data8;
 	volatile uint8_t       spi_int_data16;
 	
-	volatile uint16_t      sys_loop0_cnt;       // Counter of main loop, not in vars
-	volatile uint16_t      sys_loop1_prev_time; // time overflow guard not in vars
-	volatile uint16_t      sys_loop1_cnt;       // 20hz loop counter not in vars
-	volatile uint8_t       sys_loop1_cnt_idx;   // 20hz loop index
+	volatile uint16_t      sys_loop_cnt;        // Counter of main loop, not in vars
+	volatile uint8_t       sys_loop_time;       // counts to 5 for 20hz idx inc.
+	volatile uint8_t       sys_loop_time_idx;   // 20hz idx counter
+	volatile uint8_t       sys_loop_run;        // current loop time idx 
 
-	volatile uint8_t       mal_pc_fire;        // Temp store pc when run from trigger (NOTE; not in PF_VARS)
+	volatile uint16_t      mal_pc_fire;         // Temp store pc when run from trigger (NOTE; not in PF_VARS)
 
 	volatile uint8_t       idx_adc_value; // cache vars id until Vars_getIndexFromName can be done in macro
 	volatile uint8_t       idx_dic_value;

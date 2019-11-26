@@ -71,32 +71,22 @@ int main(void) {
 	Serial_println();
 	for(;;) {
 		// High speed loop
-		uint16_t loop0_cnt = pf_data.sys_loop0_cnt;
-		if (loop0_cnt > 0) {
-			loop0_cnt++;
-			pf_data.sys_loop0_cnt = loop0_cnt;
+		uint16_t loop_cnt = pf_data.sys_loop_cnt;
+		if (loop_cnt > 0) {
+			loop_cnt++;
+			pf_data.sys_loop_cnt = loop_cnt;
 		}
 		Vars_loop();
 		Serial_loop();
 		Adc_loop();
 
 		// Time divider function
-		uint16_t current_time = (uint16_t)pf_data.sys_time_csec; // note: overflow protection
-		if (pf_data.sys_loop1_prev_time < (current_time & 0xFF00)) {
-			pf_data.sys_loop1_cnt = current_time; // time wrap, TODO; add correct time offset
-		}
-		if (current_time < pf_data.sys_loop1_cnt) {
+		uint8_t run_loop = pf_data.sys_loop_run;
+		if (run_loop == 0xFF) {
 			continue;
 		}
-		pf_data.sys_loop1_prev_time = current_time & 0xFF00;
-		pf_data.sys_loop1_cnt = current_time + 5;
-
-		uint16_t idx = pf_data.sys_loop1_cnt_idx;
-		uint8_t idxOne = idx & ONE;
-		pf_data.sys_loop1_cnt_idx++;
-		if (idx > 20) {
-			pf_data.sys_loop1_cnt_idx = ZERO;
-		}
+		pf_data.sys_loop_run = 0xFF; // zero is value so use max to flag runned
+		uint8_t run_loop_one = run_loop & ONE;
 
 		// Main 20 hz loop
 		Chip_out_doc();
@@ -115,12 +105,12 @@ int main(void) {
 #endif
 
 		// Duel 10 hz loop
-		if (idxOne == ZERO) {
+		if (run_loop_one == ZERO) {
 #ifdef SF_ENABLE_MAL
 			Mal_loop();
 #endif
 		}
-		if (idxOne == ONE) {
+		if (run_loop_one == ONE) {
 #ifdef SF_ENABLE_PTT
 			Ptt_loop();
 #endif
@@ -128,18 +118,18 @@ int main(void) {
 
 		// 5 Hz loop
 #ifdef SF_ENABLE_LCD
-		if ((idx & (ONE+ONE+ONE)) == ZERO) {
+		if ((run_loop & (ONE+ONE+ONE)) == ZERO) {
 			Lcd_loop();
 		}
 #endif
 
 		// Duel 1Hz loop
 #ifdef SF_ENABLE_STV
-		if (idx==2) {
+		if (run_loop == 2) {
 			Stv_loop();
 		}
 #endif
-		if (idx==12) {
+		if (run_loop == 12) {
 			Chip_loop();
 			Sys_loop();
 		}

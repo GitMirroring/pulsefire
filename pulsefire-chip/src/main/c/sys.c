@@ -26,11 +26,35 @@
 #include "sys.h"
 
 void Sys_time_int(void) {
-	pf_data.sys_time_ticks++;
-	if (pf_data.sys_time_ticks >= (F_CPU/8/256/100)) { // 78 fits in 8bit on avr8
-		pf_data.sys_time_ticks=ZERO;
-		pf_data.sys_time_csec++;
+	uint8_t time_tick = pf_data.sys_time_ticks;
+	time_tick++;
+	if (time_tick >= (F_CPU/8/256/100)) { // 78 fits in 8bit on avr8
+		time_tick = ZERO;
+		
+		uint8_t time_csec = pf_data.sys_time_csec;
+		time_csec++;
+		if (time_csec >= 100) {
+			time_csec = ZERO;
+		}
+		pf_data.sys_time_csec = time_csec;
+		
+		// devide time to 20hz and provide single shot time pulse
+		uint8_t time_loop = pf_data.sys_loop_time;
+		time_loop++;
+		if (time_loop >= 5) {
+			time_loop = ZERO;
+		
+			uint8_t time_idx = pf_data.sys_loop_time_idx;
+			time_idx++;
+			if (time_idx >= 20) {
+				time_idx = ZERO;
+			}
+			pf_data.sys_loop_time_idx = time_idx;
+			pf_data.sys_loop_run = time_idx;
+		}
+		pf_data.sys_loop_time = time_loop;
 	}
+	pf_data.sys_time_ticks = time_tick;
 }
 
 void Sys_do_int(uint8_t pin_int) {
@@ -83,10 +107,10 @@ void Sys_loop(void) {
 	pf_data.sys_uptime++;
 
 	// Update main loop speed
-	if (pf_data.sys_loop0_cnt > 0) {
-		pf_data.sys_speed = pf_data.sys_loop0_cnt;
+	if (pf_data.sys_loop_cnt > 0) {
+		pf_data.sys_speed = pf_data.sys_loop_cnt;
 	}
-	pf_data.sys_loop0_cnt = ONE;
+	pf_data.sys_loop_cnt = ONE;
 
 #ifdef SF_ENABLE_PWM
 	// also update pulse_fire_freq here when is different

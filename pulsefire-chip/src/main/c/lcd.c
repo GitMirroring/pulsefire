@@ -317,9 +317,8 @@ void Lcd_draw_menu(void) {
 	if (pf_data.lcd_menu_state == LCD_MENU_STATE_OFF && input0 == ONE && input1 == ONE) {
 		return; // nothing is pressed
 	}
-	uint32_t current_time = pf_data.sys_time_csec;
+	uint32_t current_time = pf_data.sys_uptime;
 	if (pf_data.lcd_menu_state != LCD_MENU_STATE_OFF && input0 == ONE && input1 == ONE) {
-
 		if (current_time < pf_data.lcd_menu_time_cnt) {
 			return; // no input to process
 		}
