@@ -48,6 +48,7 @@
 									<goal>single</goal>
 								</goals>
 								<configuration>
+									<finalName>pulsefire-project-src</finalName>
 									<descriptors>
 										<descriptor>src/main/assembly/dist.xml</descriptor>
 									</descriptors>

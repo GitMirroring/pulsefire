@@ -135,7 +135,7 @@ public class JTabPanelPFSettings extends AbstractFireTabPanel {
 			try {
 				return BuildOptionConverter.convertBuildOptions(BuildOptionParser.readBuildOptionsResource("firmware/makefile"));
 			} catch (IOException | NullPointerException ee) {
-				throw new IllegalStateException("Coult not parse makefile", ee);
+				throw new IllegalStateException("Couln't not parse makefile", ee);
 			}
 		}
 	}

@@ -21,18 +21,7 @@
 :: SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ::
 @echo off
-setlocal enableextensions
-
-:: Run in app dir
-cd /d %~dp0
-
-:: Config variables
-set JAVA_OPTS=-Xms64m -Xmx256m -splash:splash.png
-set MAIN_CLASS=org.nongnu.pulsefire.device.ui.PulseFireUI
-set CP=lib\*
-
-:: Launch application
-java %JAVA_OPTS% -cp "%CP%" -Djava.library.path=. %MAIN_CLASS%
-
+set DIR=%~dp0
+"%DIR%\jre\bin\pulsefire-ui.bat" -splash:splash.png
 endlocal 
 :: EOF

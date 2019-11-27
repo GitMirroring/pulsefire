@@ -35,22 +35,6 @@ make clean all;
 
 note: firmwares manual build do not show in application.
 
-## Run hardware debug
-
-Hardware setup;
-- mega is on ttyACM1
-- uno is on ttyACM0
-- wire uno RESET to GND
-- wire uno TX-1 to mega TX3-14 
-
-Flash mega with htx firmware;
-cd pulsefire-chip/src/main/c/;
-make clean atmega2560-todo-isp ISP_PORT=/dev/ttyACM1;
-
-Start debug console;
-stty -F /dev/ttyACM0 cs8 115200 ignbrk -brkint -icrnl -imaxbel -opost -onlcr -isig -icanon -iexten -echo -echoe -echok -echoctl -echoke noflsh -ixon -crtscts
-cat < /dev/ttyACM0
-
 ## Test Flash code manual
 
 cd project-root/;

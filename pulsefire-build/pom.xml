@@ -30,10 +30,9 @@
 	<description>Parent container for building end-user artifacts.</description>
 	<packaging>pom</packaging>
 	<modules>
-		<module>pulsefire-build-ui-launch4j</module>
 		<module>pulsefire-build-ui-dist</module>
 		<module>pulsefire-build-project-src</module>
-		<module>pulsefire-build-ui-doc</module>
+		<module>pulsefire-build-dist</module>
 	</modules>
 	<dependencies>
 		<dependency>

@@ -12,7 +12,7 @@
 	<description>Java api to flash avr devices from hex data.</description>
 	<dependencies>
 		<dependency>
-			<groupId>org.scream3r</groupId>
+			<groupId>io.github.java-native.jssc</groupId>
 			<artifactId>jssc</artifactId>
 			<version>${jssc.version}</version>
 		</dependency>

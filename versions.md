@@ -61,6 +61,8 @@
 * Dropped "==" was 'get' indicator now all response is single equals sign. 
 * Made adc skip readout if input not enabled.
 * GUI: Replace serial libary rxtx for jssc.
+* Fixed main loop time overflow and made sys counters smaller.
+* GUI: Updated to java 11 with native build images.
 
 ## Version 1.0.4
 * Changed ptc_Xcnt and ptt_cntX to 16bit so mapping works with values above 255. 

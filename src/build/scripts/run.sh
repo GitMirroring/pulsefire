@@ -24,15 +24,6 @@
 
 # Run in app dir
 cd `dirname $0`;
-
-# Config variables
-JAVA="java";
-JAVA_OPTS="-Xms64m -Xmx256m -splash:splash.png";
-MAIN_CLASS="org.nongnu.pulsefire.device.ui.PulseFireUI";
-CP=`echo lib/*.jar | sed 's/ /:/g'`;
-
-# Launch application 
-$JAVA $JAVA_OPTS -cp $CP -Djava.library.path=. $MAIN_CLASS;
-
+jre/bin/pulsefire-ui -splash:splash.png
 # EOF
 
