@@ -136,7 +136,7 @@ public class FlashSwingUI {
 	
 	public JFrame openFrame(FlashInfo flashInfo, JFrame optionalParent) {
 		frame = new JFrame();
-		frame.setTitle("Flash chip firmware");
+		frame.setTitle("Flash Chip Firmware");
 		frame.setMinimumSize(new Dimension(640,480));
 		frame.setPreferredSize(new Dimension(999,666));
 		frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
@@ -155,6 +155,7 @@ public class FlashSwingUI {
 		frame.pack();
 		if (optionalParent!=null) {
 			frame.setLocationRelativeTo(optionalParent);
+			frame.setIconImage(optionalParent.getIconImage());
 		}
 		frame.setVisible(true);
 		
@@ -225,9 +226,15 @@ public class FlashSwingUI {
 					if (ff.getSchematicFile() == null) {
 						continue;
 					}
-					
+					if (ff.getSchematicFile().isEmpty()) {
+						continue;
+					}
 					try {
 						InputStream is = flashSwingUIIntegration.loadSchemaImage(ff);
+						if (is == null) {
+							logger.warning("Couln't load image resource: "+ff.getSchematicFile());
+							continue;
+						}
 						Image image = ImageIO.read(is);
 						schemaMap.put(ff.getName(), new ImageIcon(image)); // TODO: fix keying per set
 					} catch (IOException e) {
