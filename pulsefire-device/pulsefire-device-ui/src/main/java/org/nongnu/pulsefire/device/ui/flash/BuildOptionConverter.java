@@ -88,6 +88,9 @@ public class BuildOptionConverter {
 			ff.setName(bo.name);
 			ff.setDescription(bo.description);
 			ff.setFirmwareFile("firmware/"+bo.name+"/pulsefire.hex");
+			//if (bo.name.startsWith("atmega328p")) {
+			//	ff.setSchematicFile("firmware/"+bo.name+"/pins.png");
+			//}
 			for (String flag:bo.flags) {
 				if (flag.startsWith("-DSF_ENABLE_"))
 				{
