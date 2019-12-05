@@ -3,7 +3,7 @@
 	<parent>
 		<groupId>org.nongnu.pulsefire.lib</groupId>
 		<artifactId>pulsefire-lib</artifactId>
-		<version>1.1.0</version>
+		<version>1.1.1-SNAPSHOT</version>
 	</parent>
 	<artifactId>pulsefire-lib-flash-avr</artifactId>
 	<name>pulsefire-lib-flash-avr</name>
