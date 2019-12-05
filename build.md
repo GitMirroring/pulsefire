@@ -3,33 +3,26 @@
 
 ## Requirements
 
-* java sdk 1.7 or higher.
+* java jdk 11 or higher.
 * maven 3 or higher.
 * make/avr-gcc (apt-get install make gcc-avr avr-libc avrdude)
-* for launch4j build on 64b os get ia32-libs installed.
 
 ## Create build artifacts
 
 cd project-root/;
 mvn -Ppf-build clean package;
 
-Which results in zip/tar/gz archieves in the different build targets;
-ls pulsefire-build/pulsefire-build-*/target/*
+Which results in zip archieves in the build targets;
+ls pulsefire-build/pulsefire-build-dist/target/*.zip
 
-## Run via maven
-
-cd project-root/;
-mvn clean install;
-cd pulsefire-java/pulsefire-device-ui/;
-mvn exec:java -Dexec.mainClass="org.nongnu.pulsefire.device.ui.PulseFireUI"
 
 ## Build manual chip code
 
 cd project-root/;
 cd pulsefire-chip/src/main/c/;
-make clean atmega328p-007;
+make clean atmega328p-1601;
 or
-make clean atmega328p-007-isp;
+make clean atmega328p-1601-isp;
 or 
 make clean all;
 

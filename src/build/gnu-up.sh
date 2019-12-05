@@ -39,9 +39,7 @@ cd `dirname $0`/../..;
 
 # Copy to one new dir.
 mkdir -p target/gnu-up/$2;
-mv pulsefire-build/pulsefire-build-ui-launch4j/target/*.zip target/gnu-up/$2;
-mv pulsefire-build/pulsefire-build-ui-dist/target/*-bin.* target/gnu-up/$2;
-mv pulsefire-build/pulsefire-build-project-src/target/*-dist.* target/gnu-up/$2;
+mv pulsefire-build/pulsefire-build-dist/target/*.zip target/gnu-up/$2;
 
 # Sign per file we want to upload.
 for FILE in `ls target/gnu-up/$2/*`; do
