@@ -147,7 +147,7 @@ atmega2560-1604
 #
 
 atmega328p-1601: MCU = atmega328p
-atmega328p-1601: DESC = no lcd and no spi.
+atmega328p-1601: DESC = no spi and no lcd.
 atmega328p-1601: F_CPU = 16000000
 atmega328p-1601: CFLAGS += -mmcu=$(MCU)
 atmega328p-1601: PFLAGS += -DSF_ENABLE_PWM
@@ -198,7 +198,7 @@ atmega328p-1602-isp: avr-flash
 
 
 atmega328p-1603: MCU = atmega328p
-atmega328p-1603: DESC = with lcd and no spi.
+atmega328p-1603: DESC = no spi and with lcd.
 atmega328p-1603: F_CPU = 16000000
 atmega328p-1603: CFLAGS += -mmcu=$(MCU)
 atmega328p-1603: PFLAGS += -DSF_ENABLE_PWM
@@ -252,6 +252,7 @@ atmega328p-1604-isp: avr-flash
 
 atmega328p-2001: MCU = atmega328p
 atmega328p-2001: F_CPU = 20000000
+atmega328p-2001: DESC = no spi and no lcd.
 atmega328p-2001: CFLAGS += -mmcu=$(MCU)
 atmega328p-2001: PFLAGS += -DSF_ENABLE_PWM
 atmega328p-2001: PFLAGS += -DSF_ENABLE_PTC0
@@ -276,6 +277,7 @@ atmega328p-2001-isp: avr-flash
 
 atmega328p-2002: MCU = atmega328p
 atmega328p-2002: F_CPU = 20000000
+atmega328p-2002: DESC = with spi and no lcd.
 atmega328p-2002: CFLAGS += -mmcu=$(MCU)
 atmega328p-2002: PFLAGS += -DSF_ENABLE_PWM
 atmega328p-2002: PFLAGS += -DSF_ENABLE_PTC0
@@ -301,6 +303,7 @@ atmega328p-2002-isp: avr-flash
 
 atmega328p-2003: MCU = atmega328p
 atmega328p-2003: F_CPU = 20000000
+atmega328p-2003: DESC = no spi and with lcd.
 atmega328p-2003: CFLAGS += -mmcu=$(MCU)
 atmega328p-2003: PFLAGS += -DSF_ENABLE_PWM
 atmega328p-2003: PFLAGS += -DSF_ENABLE_PTC0
@@ -326,6 +329,7 @@ atmega328p-2003-isp: avr-flash
 
 atmega328p-2004: MCU = atmega328p
 atmega328p-2004: F_CPU = 20000000
+atmega328p-2004: DESC = with spi and with lcd.
 atmega328p-2004: CFLAGS += -mmcu=$(MCU)
 atmega328p-2004: PFLAGS += -DSF_ENABLE_PWM
 atmega328p-2004: PFLAGS += -DSF_ENABLE_PTC0
@@ -359,6 +363,7 @@ atmega328p-2004-isp: avr-flash
 
 atmega168p-1601: MCU = atmega168p
 atmega168p-1601: F_CPU = 16000000
+atmega168p-1601: DESC = with spi, minimal image to fit in 16kb
 atmega168p-1601: CFLAGS += -mmcu=$(MCU)
 atmega168p-1601: PFLAGS += -DSF_ENABLE_MAL
 atmega168p-1601: PFLAGS += -DSF_ENABLE_SPI
@@ -383,6 +388,7 @@ atmega168p-1601-isp: avr-flash
 
 atmega1280-1601: MCU = atmega1280
 atmega1280-1601: F_CPU = 16000000
+atmega1280-1601: DESC = no spi and no lcd.
 atmega1280-1601: CFLAGS += -mmcu=$(MCU)
 atmega1280-1601: PFLAGS += -DSF_ENABLE_PWM
 atmega1280-1601: PFLAGS += -DSF_ENABLE_CIP
@@ -409,6 +415,7 @@ atmega1280-1601-isp: avr-flash
 
 atmega1280-1602: MCU = atmega1280
 atmega1280-1602: F_CPU = 16000000
+atmega1280-1602: DESC = with spi and no lcd.
 atmega1280-1602: CFLAGS += -mmcu=$(MCU)
 atmega1280-1602: PFLAGS += -DSF_ENABLE_PWM
 atmega1280-1602: PFLAGS += -DSF_ENABLE_CIP
@@ -437,6 +444,7 @@ atmega1280-1602-isp: avr-flash
 
 atmega1280-1603: MCU = atmega1280
 atmega1280-1603: F_CPU = 16000000
+atmega1280-1603: DESC = no spi and with lcd.
 atmega1280-1603: CFLAGS += -mmcu=$(MCU)
 atmega1280-1603: PFLAGS += -DSF_ENABLE_PWM
 atmega1280-1603: PFLAGS += -DSF_ENABLE_CIP
@@ -465,6 +473,7 @@ atmega1280-1603-isp: avr-flash
 
 atmega1280-1604: MCU = atmega1280
 atmega1280-1604: F_CPU = 16000000
+atmega1280-1604: DESC = with spi and with lcd.
 atmega1280-1604: CFLAGS += -mmcu=$(MCU)
 atmega1280-1604: PFLAGS += -DSF_ENABLE_PWM
 atmega1280-1604: PFLAGS += -DSF_ENABLE_CIP
@@ -494,6 +503,7 @@ atmega1280-1604-isp: avr-flash
 
 atmega2560-1601: MCU = atmega2560
 atmega2560-1601: F_CPU = 16000000
+atmega2560-1601: DESC = no spi and no lcd.
 atmega2560-1601: CFLAGS += -mmcu=$(MCU)
 atmega2560-1601: PFLAGS += -DSF_ENABLE_PWM
 atmega2560-1601: PFLAGS += -DSF_ENABLE_CIP
@@ -521,6 +531,7 @@ atmega2560-1601-isp: avr-flash
 
 atmega2560-1602: MCU = atmega2560
 atmega2560-1602: F_CPU = 16000000
+atmega2560-1602: DESC = with spi and no lcd.
 atmega2560-1602: CFLAGS += -mmcu=$(MCU)
 atmega2560-1602: PFLAGS += -DSF_ENABLE_PWM
 atmega2560-1602: PFLAGS += -DSF_ENABLE_CIP
@@ -549,6 +560,7 @@ atmega2560-1602-isp: avr-flash
 
 atmega2560-1603: MCU = atmega2560
 atmega2560-1603: F_CPU = 16000000
+atmega2560-1603: DESC = no spi and with lcd.
 atmega2560-1603: CFLAGS += -mmcu=$(MCU)
 atmega2560-1603: PFLAGS += -DSF_ENABLE_PWM
 atmega2560-1603: PFLAGS += -DSF_ENABLE_CIP
@@ -577,6 +589,7 @@ atmega2560-1603-isp: avr-flash
 
 atmega2560-1604: MCU = atmega2560
 atmega2560-1604: F_CPU = 16000000
+atmega2560-1604: DESC = with spi and with lcd.
 atmega2560-1604: CFLAGS += -mmcu=$(MCU)
 atmega2560-1604: PFLAGS += -DSF_ENABLE_PWM
 atmega2560-1604: PFLAGS += -DSF_ENABLE_CIP
@@ -606,6 +619,7 @@ atmega2560-1604-isp: avr-flash
 
 arm-lpc1343-7201: MCU = cortex-m3
 arm-lpc1343-7201: F_CPU = 72000000
+arm-lpc1343-7201: DESC = Not implemented all chip code.
 arm-lpc1343-7201: CFLAGS += -mcpu=$(MCU) -mthumb
 arm-lpc1343-7201: PFLAGS += -DSF_ENABLE_PWM
 arm-lpc1343-7201: PFLAGS += -DSF_ENABLE_PTC0
