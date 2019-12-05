@@ -51,9 +51,9 @@
 * Changed adc_jitter to 8bit value.
 * Removed dev_X_dot meta data for generic mapping.
 * Added sys_vvl/vvm_map, Variable Value Limit(min/max) and Meta(dot/lock)
-* GUI: Added inital 32b command variable support for sys_id/pass.
+* GUI: Added initial 32b command variable support for sys_id/pass.
 * Renamed info_ppm output to info_ppm_a/b(0-15)
-* Made avr serial send use buffed lines.
+* Made avr serial send use buffered lines.
 * GUI: Dropped experimental audio scope code.
 * GUI: Improved gui performance, so uses less cpu.
 * GUI: Reworked all tabs layouts.
