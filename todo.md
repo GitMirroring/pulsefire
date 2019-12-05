@@ -2,8 +2,7 @@
 
 ## Current ERRATA
 
-* On heavy serial use chip crashes sometimes.(use slower pull time)
-* GUI works only on current version of firmware. 
+* GUI works only on current version of firmware.
 * MAL editor does not auto renumber goto statements.
 
 ## Chip code
