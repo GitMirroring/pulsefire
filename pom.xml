@@ -20,7 +20,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>org.nongnu.pulsefire</groupId>
 	<artifactId>pulsefire</artifactId>
-	<version>1.1.1-SNAPSHOT</version>
+	<version>1.1.0-SNAPSHOT</version>
 	<packaging>pom</packaging>
 	<name>pulsefire</name>
 	<description>pulsefire is the root maven project for the pulsefire build modules.</description>
