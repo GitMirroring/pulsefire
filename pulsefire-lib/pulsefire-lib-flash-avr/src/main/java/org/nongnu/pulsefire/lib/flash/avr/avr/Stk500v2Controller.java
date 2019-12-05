@@ -191,11 +191,9 @@ public class Stk500v2Controller extends AbstractStk500Controller {
 		FlashMessage deviceId0 = doFlashCommand(Stk500v2Command.CMD_SPI_MULTI,0x04,0x04,0x00,0x30,0x00,0x00,0x00);
 		FlashMessage deviceId1 = doFlashCommand(Stk500v2Command.CMD_SPI_MULTI,0x04,0x04,0x00,0x30,0x00,0x01,0x00);
 		FlashMessage deviceId2 = doFlashCommand(Stk500v2Command.CMD_SPI_MULTI,0x04,0x04,0x00,0x30,0x00,0x02,0x00);
-		int deviceId = deviceId2.getResponse().get(6) + (deviceId1.getResponse().get(6)<<8) + (deviceId0.getResponse().get(6)<<16);
+		// TODO: where gets that +1 from ? (note: also in Stk500Controller.java)
+		int deviceId = deviceId2.getResponse().get(6) + (deviceId1.getResponse().get(6)<<8) + (deviceId0.getResponse().get(6)+1<<16);
 		logMessage("Device signature: 0x"+Integer.toHexString(deviceId));
-		
-		//FlashException.DEVICE_SIGNATURE_MISMATCH.assertException(flashControllerConfig.getDeviceSignature(), deviceId);
-		
 		if (flashControllerConfig.getDeviceSignature()>0 && flashControllerConfig.getDeviceSignature()!=deviceId) {
 			throw new FlashException("Device signature is different: "+Integer.toHexString(deviceId)+" expected: "+Integer.toHexString(flashControllerConfig.getDeviceSignature()));
 		}
