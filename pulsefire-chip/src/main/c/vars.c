@@ -258,10 +258,10 @@ const CHIP_PTR_TYPE PF_VARS[PF_VARS_PF_SIZE+PF_VARS_AVR_SIZE+PF_VARS_AVR_MEGA_SI
 
 // =============== pf_data vars = +64
 
-	{PFVT_8BIT,  (CHIP_PTR_TYPE)&pf_data.sys_time_ticks,      (CHIP_PTR_TYPE)&pmDataSysTimeTicks,    ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
-	{PFVT_8BIT,  (CHIP_PTR_TYPE)&pf_data.sys_time_csec,       (CHIP_PTR_TYPE)&pmDataSysTimeCsec,     ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
+	{PFVT_8BIT,  (CHIP_PTR_TYPE)&pf_data.sys_time_ticks,      (CHIP_PTR_TYPE)&pmDataSysTimeTicks,    0xFF,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
+	{PFVT_8BIT,  (CHIP_PTR_TYPE)&pf_data.sys_time_csec,       (CHIP_PTR_TYPE)&pmDataSysTimeCsec,     0xFF,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
 	{PFVT_32BIT, (CHIP_PTR_TYPE)&pf_data.sys_uptime,          (CHIP_PTR_TYPE)&pmDataSysUpTime,       ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
-	{PFVT_16BIT, (CHIP_PTR_TYPE)&pf_data.sys_speed,           (CHIP_PTR_TYPE)&pmDataSysSpeed,        ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
+	{PFVT_16BIT, (CHIP_PTR_TYPE)&pf_data.sys_speed,           (CHIP_PTR_TYPE)&pmDataSysSpeed,        0xFFFF,              PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
 
 	{PFVT_16BIT+(ADC_MAP_MAX<<8),
 			(CHIP_PTR_TYPE)&pf_data.adc_value,                (CHIP_PTR_TYPE)&pmDataAdcValue,        0xFFFF,              PFVB_DATA+PFVB_NOMAP+PFVB_PUSH, ZERO},
@@ -291,7 +291,7 @@ const CHIP_PTR_TYPE PF_VARS[PF_VARS_PF_SIZE+PF_VARS_AVR_SIZE+PF_VARS_AVR_MEGA_SI
                  (CHIP_PTR_TYPE)&pf_data.vsc_1state,          (CHIP_PTR_TYPE)&pmDataVsc1State,       0xFF,                PFVB_DATA+PFVB_NOMAP,           ZERO},
 #endif
 #ifdef SF_ENABLE_LCD
-	{PFVT_8BIT,  (CHIP_PTR_TYPE)&pf_data.lcd_input,           (CHIP_PTR_TYPE)&pmDataLcdInput,        ZERO,                PFVB_DATA,                      ZERO},
+	{PFVT_8BIT,  (CHIP_PTR_TYPE)&pf_data.lcd_input,           (CHIP_PTR_TYPE)&pmDataLcdInput,        ZERO,                PFVB_DATA+PFVB_TRIG,                      ZERO},
 	{PFVT_8BIT,  (CHIP_PTR_TYPE)&pf_data.lcd_page,            (CHIP_PTR_TYPE)&pmDataLcdPage,         ZERO,                PFVB_DATA+PFVB_NOMAP,           ZERO},
 	{PFVT_8BIT,  (CHIP_PTR_TYPE)&pf_data.lcd_redraw,          (CHIP_PTR_TYPE)&pmDataLcdRedraw,       ZERO,                PFVB_DATA+PFVB_NOMAP,           ZERO},
 	{PFVT_8BIT,  (CHIP_PTR_TYPE)&pf_data.lcd_menu_state,      (CHIP_PTR_TYPE)&pmDataLcdMenuState,    0xFF,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,ZERO},
@@ -350,11 +350,11 @@ const CHIP_PTR_TYPE PF_VARS[PF_VARS_PF_SIZE+PF_VARS_AVR_SIZE+PF_VARS_AVR_MEGA_SI
 #endif
 
 #ifdef SF_ENABLE_MAL
-	{PFVT_16BIT, (CHIP_PTR_TYPE)&pf_data.mal_pc,              (CHIP_PTR_TYPE)&pmDataMALPc,           ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,            ZERO},
+	{PFVT_16BIT, (CHIP_PTR_TYPE)&pf_data.mal_pc,              (CHIP_PTR_TYPE)&pmDataMALPc,           MAL_CODE_SIZE,       PFVB_DATA+PFVB_NORST+PFVB_NOMAP,            ZERO},
 	{PFVT_8BIT,  (CHIP_PTR_TYPE)&pf_data.mal_state,           (CHIP_PTR_TYPE)&pmDataMALState,        0xFF,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,            ZERO},
 	{PFVT_16BIT+(OUTPUT_MAX<<8),
 			(CHIP_PTR_TYPE)&pf_data.mal_var,                  (CHIP_PTR_TYPE)&pmDataMALVar,          0xFFFF,              PFVB_DATA+PFVB_NORST+PFVB_NOMAP,            ZERO},
-	{PFVT_8BIT,  (CHIP_PTR_TYPE)&pf_data.mal_wait_cnt,        (CHIP_PTR_TYPE)&pmDataMALWaitCnt,      ZERO,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,            ZERO},
+	{PFVT_8BIT,  (CHIP_PTR_TYPE)&pf_data.mal_wait_cnt,        (CHIP_PTR_TYPE)&pmDataMALWaitCnt,      0xFF,                PFVB_DATA+PFVB_NORST+PFVB_NOMAP,            ZERO},
 
 	{PFVT_16BIT+(MAL_FIRE_MAX<<8),
 			(CHIP_PTR_TYPE)&pf_data.mal_fire,                 (CHIP_PTR_TYPE)&pmDataMALFire,         0xFFFF,              PFVB_DATA+PFVB_TRIG,            ZERO},
@@ -1160,6 +1160,8 @@ void Vars_setup(void) {
 
 void Vars_loop(void) {
 
+/*  // TODO: possible stack overflow, find reproducable case first 
+	// as this still happens very sometimes
 	if (pf_data.overflow_buff[19] != ONE) {
 		Serial_printCharP(PSTR("# Err: Overflow "));
 		Serial_printHex(pf_data.overflow_buff[16]);
@@ -1171,6 +1173,7 @@ void Vars_loop(void) {
 		Serial_printHex(pf_data.overflow_buff[19]);
 		Serial_println();
 	}
+*/
 
 	for (uint8_t i=ZERO;i < VARS_INT_NUM_SIZE;i++) {
 		uint16_t idx = pf_data.vars_int_buff[i][0];
@@ -1181,8 +1184,7 @@ void Vars_loop(void) {
 		uint16_t idxA  = pf_data.vars_int_buff[i][1];
 		uint16_t value = pf_data.vars_int_buff[i][2];
 		// free buffer row
-		//asm volatile("" : : : "memory");
-		pf_data.vars_int_buff[i][0] = 0xFFFF; // onyl non-0xFFFF value is free so this shuold be int save.
+		pf_data.vars_int_buff[i][0] = 0xFFFF; // onyl non-0xFFFF value is free so this should be int save.
 		// print data
 		Serial_printVar(idx,idxA,value);
 	}
