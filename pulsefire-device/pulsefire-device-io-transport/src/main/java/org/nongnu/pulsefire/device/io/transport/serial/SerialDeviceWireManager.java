@@ -143,6 +143,7 @@ public class SerialDeviceWireManager extends AbstractDeviceWireManager {
 		if (error==false) {
 			// close nicely so serial buffers do not get flooded.
 			requestCommand(new Command(CommandName.req_tx_push,	"0")).waitForResponse(); // disable auto push
+			requestCommand(new Command(CommandName.req_tx_hex,	"0")).waitForResponse(); // disable hex
 		}
 		
 		// can be null with multiple clicks fired..
