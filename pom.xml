@@ -20,7 +20,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>org.nongnu.pulsefire</groupId>
 	<artifactId>pulsefire</artifactId>
-	<version>1.1.0-SNAPSHOT</version>
+	<version>1.1.0</version>
 	<packaging>pom</packaging>
 	<name>pulsefire</name>
 	<description>pulsefire is the root maven project for the pulsefire build modules.</description>
@@ -42,7 +42,7 @@
 		<url>http://git.savannah.gnu.org/cgit/pulsefire.git</url>
 		<developerConnection>scm:git:ssh://git.sv.gnu.org:/srv/git/pulsefire.git</developerConnection>
 		<connection>scm:git:ssh://git.sv.gnu.org:/srv/git/pulsefire.git</connection>
-	  <tag>HEAD</tag>
+	  <tag>pulsefire-1.1.0</tag>
   </scm>
 	<issueManagement>
 		<url>http://savannah.nongnu.org/bugs/?group=pulsefire</url>

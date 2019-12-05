@@ -21,7 +21,7 @@
 	<parent>
 		<artifactId>pulsefire-device</artifactId>
 		<groupId>org.nongnu.pulsefire.device</groupId>
-		<version>1.1.0-SNAPSHOT</version>
+		<version>1.1.0</version>
 		<relativePath>..</relativePath>
 	</parent>
 	<artifactId>pulsefire-device-ui</artifactId>
