@@ -41,14 +41,13 @@ mvn versions:set -DnewVersion=2.3.4-SNAPSHOT
 ## Make release build
 
 cd project-root/;
-mvn -Ppf-build clean package;
-mvn -B -Dusername=(scm_username) clean install release:clean release:prepare release:perform;
+mvn -Ppf-build -B -Dusername=(scm_username) clean package release:clean release:prepare release:perform;
 src/build/gnu-up.sh (scm_username) (version)
 
 ## Make site
 
 cd project-root/;
-mvn -Ppf-build-site clean install site:site
+mvn -Ppf-build-site clean package site:site
 Optional add -DstagingDirectory=/tmp/pf-fullsite
 And then manual upload.
 

@@ -16,8 +16,7 @@
 	CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, 
 	OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE 
 	USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE. -->
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>org.nongnu.pulsefire</groupId>
 	<artifactId>pulsefire</artifactId>
@@ -179,7 +178,7 @@
 				<artifactId>maven-release-plugin</artifactId>
 				<configuration>
 					<!-- rmed assembly:assembly javadoc:javadoc -->
-					<goals>clean install -P notest</goals>
+					<goals>clean package -Ppf-test-none -Ppf-build</goals>
 				</configuration>
 			</plugin>
 		</plugins>
@@ -213,10 +212,10 @@
 								<configuration>
 									<target>
 										<echo>Copy project markdown to site.</echo>
-										<copy verbose="true" file="versions.md" todir="src/site/markdown"/>
-										<copy verbose="true" file="todo.md" todir="src/site/markdown"/>
-										<copy verbose="true" file="build.md" todir="src/site/markdown"/>
-										<!-- <copy verbose="true" file="authors.md" todir="src/site/markdown"/>  -->
+										<copy verbose="true" file="versions.md" todir="src/site/markdown" />
+										<copy verbose="true" file="todo.md" todir="src/site/markdown" />
+										<copy verbose="true" file="build.md" todir="src/site/markdown" />
+										<!-- <copy verbose="true" file="authors.md" todir="src/site/markdown" />  -->
 									</target>
 								</configuration>
 							</execution>
