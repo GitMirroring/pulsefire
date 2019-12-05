@@ -350,7 +350,7 @@
 									<goal>single</goal>
 								</goals>
 								<configuration>
-									<finalName>pulsefire-windows-x64</finalName>
+									<finalName>pulsefire-windows-x64-${project.version}</finalName>
 									<descriptors>
 										<descriptor>src/main/assembly/dist-windows-x64.xml</descriptor>
 									</descriptors>
@@ -363,7 +363,7 @@
 									<goal>single</goal>
 								</goals>
 								<configuration>
-									<finalName>pulsefire-linux-x64</finalName>
+									<finalName>pulsefire-linux-x64-${project.version}</finalName>
 									<descriptors>
 										<descriptor>src/main/assembly/dist-linux-x64.xml</descriptor>
 									</descriptors>
@@ -376,7 +376,7 @@
 									<goal>single</goal>
 								</goals>
 								<configuration>
-									<finalName>pulsefire-linux-arm32</finalName>
+									<finalName>pulsefire-linux-arm32-${project.version}</finalName>
 									<descriptors>
 										<descriptor>src/main/assembly/dist-linux-arm32.xml</descriptor>
 									</descriptors>
@@ -389,7 +389,7 @@
 									<goal>single</goal>
 								</goals>
 								<configuration>
-									<finalName>pulsefire-linux-arm64</finalName>
+									<finalName>pulsefire-linux-arm64-${project.version}</finalName>
 									<descriptors>
 										<descriptor>src/main/assembly/dist-linux-arm64.xml</descriptor>
 									</descriptors>
@@ -403,7 +403,7 @@
 									<goal>single</goal>
 								</goals>
 								<configuration>
-									<finalName>pulsefire-macos-x64</finalName>
+									<finalName>pulsefire-macos-x64-${project.version}</finalName>
 									<descriptors>
 										<descriptor>src/main/assembly/dist-macos-x64.xml</descriptor>
 									</descriptors>
