@@ -70,7 +70,9 @@ public class CommandWire {
 				String hexString = commandName.substring(0,2);
 				int varIdx = Integer.parseInt(hexString, 16);
 				CommandName cmd = CommandName.valueOfId(varIdx);
-				commandName = cmd.name();
+				if (cmd != null) { // FIXME: got hex data from var with unknown hex index
+					commandName = cmd.name();
+				}
 			}
 		}
 		Command result = null;
