@@ -7,6 +7,17 @@
 * maven 3 or higher.
 * make/avr-gcc (apt-get install make gcc-avr avr-libc avrdude)
 
+
+## Install jssc locally
+
+cd target
+wget https://github.com/java-native/jssc/releases/download/v2.9.1/jssc-2.9.1.jar
+mvn install:install-file -Dfile=jssc-2.9.1.jar -DgroupId=io.github.java-native.jssc -DartifactId=jssc -Dversion=2.9.1 -Dpackaging=jar
+rm jssc-2.9.1.jar
+
+This is needed until upload release issue is resolve;
+https://github.com/java-native/jssc/issues/23
+
 ## Create build artifacts
 
 cd project-root/;
