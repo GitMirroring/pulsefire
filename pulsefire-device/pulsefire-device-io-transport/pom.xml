@@ -34,7 +34,7 @@
 			<version>${project.version}</version>
 		</dependency>
 		<dependency>
-			<groupId>io.github.java-native.jssc</groupId>
+			<groupId>io.github.java-native</groupId>
 			<artifactId>jssc</artifactId>
 			<version>${jssc.version}</version>
 		</dependency>

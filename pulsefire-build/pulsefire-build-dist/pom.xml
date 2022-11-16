@@ -92,6 +92,14 @@
 											<moduleInfoFile>${project.build.directory}/../src/main/modules/jssc/module-info.java</moduleInfoFile>
 										</module>
 										<module>
+											<file>${project.build.directory}/modules-in/native-lib-loader-2.3.6.jar</file>
+											<moduleInfoFile>${project.build.directory}/../src/main/modules/native.lib.loader/module-info.java</moduleInfoFile>
+										</module>
+										<module>
+											<file>${project.build.directory}/modules-in/slf4j-api-1.7.30.jar</file>
+											<moduleInfoFile>${project.build.directory}/../src/main/modules/org.slf4j/module-info.java</moduleInfoFile>
+										</module>
+										<module>
 											<file>${project.build.directory}/modules-in/pulsefire-chip-${project.version}.jar</file>
 											<moduleInfoFile>${project.build.directory}/../src/main/modules/org.nongnu.pulsefire.chip/module-info.java</moduleInfoFile>
 										</module>
@@ -123,7 +131,7 @@
 					<plugin>
 						<groupId>com.igormaznitsa</groupId>
 						<artifactId>mvn-jlink-wrapper</artifactId>
-						<version>1.0.4</version>
+						<version>1.2.0</version>
 						<executions>
 							<execution>
 								<id>cache-linux-jdk-x64</id>
@@ -132,13 +140,15 @@
 								</goals>
 								<configuration>
 									<jdkPathProperty>mvnjlink.jdk.linux.x64.path</jdkPathProperty>
-									<provider>ADOPT</provider>
+									<jdkCachePath>${project.build.directory}${file.separator}jdk-linux-x64</jdkCachePath>
+									<provider>ADOPTIUM</provider>
 									<providerConfig>
-										<release>jdk-11.0.5+10</release>
+										<version>17U</version>
 										<os>linux</os>
-										<type>jdk</type>
 										<arch>x64</arch>
+										<type>jdk</type>
 										<impl>hotspot</impl>
+										<build>2022-11-11-10-14</build>
 									</providerConfig>
 								</configuration>
 							</execution>
@@ -149,13 +159,15 @@
 								</goals>
 								<configuration>
 									<jdkPathProperty>mvnjlink.jdk.linux.arm32.path</jdkPathProperty>
-									<provider>ADOPT</provider>
+									<jdkCachePath>${project.build.directory}${file.separator}jdk-linux-arm32</jdkCachePath>
+									<provider>ADOPTIUM</provider>
 									<providerConfig>
-										<release>jdk-11.0.5+10</release>
+										<version>17U</version>
 										<os>linux</os>
 										<type>jdk</type>
 										<arch>arm</arch>
 										<impl>hotspot</impl>
+										<build>2022-11-11-10-14</build>
 									</providerConfig>
 								</configuration>
 							</execution>
@@ -166,13 +178,15 @@
 								</goals>
 								<configuration>
 									<jdkPathProperty>mvnjlink.jdk.linux.arm64.path</jdkPathProperty>
-									<provider>ADOPT</provider>
+									<jdkCachePath>${project.build.directory}${file.separator}jdk-linux-arm64</jdkCachePath>
+									<provider>ADOPTIUM</provider>
 									<providerConfig>
-										<release>jdk-11.0.4+11</release><!-- NOTE: no 0.5 yet for aarch64 -->
+										<version>17U</version>
 										<os>linux</os>
 										<type>jdk</type>
 										<arch>aarch64</arch>
 										<impl>hotspot</impl>
+										<build>2022-11-11-10-14</build>
 									</providerConfig>
 								</configuration>
 							</execution>
@@ -183,13 +197,15 @@
 								</goals>
 								<configuration>
 									<jdkPathProperty>mvnjlink.jdk.windows.path</jdkPathProperty>
-									<provider>ADOPT</provider>
+									<jdkCachePath>${project.build.directory}${file.separator}jdk-win32-x64</jdkCachePath>
+									<provider>ADOPTIUM</provider>
 									<providerConfig>
-										<release>jdk-11.0.5+10</release>
+										<version>17U</version>
 										<os>windows</os>
 										<type>jdk</type>
 										<arch>x64</arch>
 										<impl>hotspot</impl>
+										<build>2022-11-11-10-14</build>
 									</providerConfig>
 								</configuration>
 							</execution>
@@ -200,13 +216,15 @@
 								</goals>
 								<configuration>
 									<jdkPathProperty>mvnjlink.jdk.macos.path</jdkPathProperty>
-									<provider>ADOPT</provider>
+									<jdkCachePath>${project.build.directory}${file.separator}jdk-osx-x64</jdkCachePath>
+									<provider>ADOPTIUM</provider>
 									<providerConfig>
-										<release>jdk-11.0.5+10</release>
+										<version>17U</version>
 										<os>mac</os>
 										<type>jdk</type>
 										<arch>x64</arch>
 										<impl>hotspot</impl>
+										<build>2022-11-11-10-14</build>
 									</providerConfig>
 								</configuration>
 							</execution>
@@ -244,7 +262,7 @@
 								<configuration>
 									<output>${project.build.directory}/jlink-macos-x64</output>
 									<modulePaths>
-										<path>${mvnjlink.jdk.macos.path}/Contents/Home/jmods</path>
+										<path>${mvnjlink.jdk.macos.path}/jmods</path>
 										<path>${project.build.directory}/modules</path>
 									</modulePaths>
 									<addModules>
@@ -395,7 +413,6 @@
 									</descriptors>
 								</configuration>
 							</execution>
-
 							<execution>
 								<id>assembly-macos-x64</id>
 								<phase>package</phase>

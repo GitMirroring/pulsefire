@@ -42,8 +42,8 @@
 		<url>http://git.savannah.gnu.org/cgit/pulsefire.git</url>
 		<developerConnection>scm:git:ssh://git.sv.gnu.org:/srv/git/pulsefire.git</developerConnection>
 		<connection>scm:git:ssh://git.sv.gnu.org:/srv/git/pulsefire.git</connection>
-	  <tag>HEAD</tag>
-  </scm>
+		<tag>HEAD</tag>
+	</scm>
 	<issueManagement>
 		<url>http://savannah.nongnu.org/bugs/?group=pulsefire</url>
 		<system>savannah</system>
@@ -93,7 +93,7 @@
 
 		<!-- Application lib versions -->
 		<bsaf.version>1.9.2</bsaf.version>
-		<jssc.version>2.9.1</jssc.version>
+		<jssc.version>2.9.4</jssc.version>
 	</properties>
 
 	<build>

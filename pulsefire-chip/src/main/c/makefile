@@ -102,6 +102,8 @@ ARM_OBJCOPY = ~/bin/arm-gcc/bin/arm-none-eabi-objcopy
 # Define all src files.
 SOURCE=./strings.c ./vars.c ./pulsefire.c ./chip.c ./freq.c ./adc.c ./dic.c ./sys.c ./lcd.c ./mal.c ./pwm.c ./ptc.c ./ptt.c ./stv.c ./vsc.c ./serial.c ./utils.c 
 
+# TODO: disabled this "atmega168p-1601" err: section `.bss' is not within region `data'
+
 all: \
 atmega328p-1601 \
 atmega328p-1602 \
@@ -111,7 +113,6 @@ atmega328p-2001 \
 atmega328p-2002 \
 atmega328p-2003 \
 atmega328p-2004 \
-atmega168p-1601 \
 atmega1280-1601 \
 atmega1280-1602 \
 atmega1280-1603 \
@@ -360,26 +361,26 @@ atmega328p-2004-isp: avr-flash
 #-------- 168p targets
 #====================================
 #
-
-atmega168p-1601: MCU = atmega168p
-atmega168p-1601: F_CPU = 16000000
-atmega168p-1601: DESC = with spi, minimal image to fit in 16kb
-atmega168p-1601: CFLAGS += -mmcu=$(MCU)
-atmega168p-1601: PFLAGS += -DSF_ENABLE_MAL
-atmega168p-1601: PFLAGS += -DSF_ENABLE_SPI
-atmega168p-1601: TARGET = atmega168p-1601
-atmega168p-1601: $(TPATH)/atmega168p-1601/pulsefire.hex
-$(TPATH)/atmega168p-1601/pulsefire.hex:
-	mkdir -p $(TPATH)/$(TARGET)
-	$(CC) $(SOURCE) -o $(TPATH)/$(TARGET)/$(PF).elf $(AVRFLAGS) $(PFLAGS) $(LDFLAGS)
-	$(OBJCOPY) -O ihex -R .eeprom $(TPATH)/$(TARGET)/$(PF).elf $(TPATH)/$(TARGET)/$(PF).hex
-
-atmega168p-1601-isp: atmega168p-1601
-atmega168p-1601-isp: TARGET = atmega168p-1601
-atmega168p-1601-isp: ISP_MCU = m168p
-atmega168p-1601-isp: ISP_PROG = arduino
-atmega168p-1601-isp: avr-flash
-
+#
+#atmega168p-1601: MCU = atmega168p
+#atmega168p-1601: F_CPU = 16000000
+#atmega168p-1601: DESC = with spi, minimal image to fit in 16kb
+#atmega168p-1601: CFLAGS += -mmcu=$(MCU)
+#atmega168p-1601: PFLAGS += -DSF_ENABLE_MAL
+#atmega168p-1601: PFLAGS += -DSF_ENABLE_SPI
+#atmega168p-1601: TARGET = atmega168p-1601
+#atmega168p-1601: $(TPATH)/atmega168p-1601/pulsefire.hex
+#$(TPATH)/atmega168p-1601/pulsefire.hex:
+#	mkdir -p $(TPATH)/$(TARGET)
+#	$(CC) $(SOURCE) -o $(TPATH)/$(TARGET)/$(PF).elf $(AVRFLAGS) $(PFLAGS) $(LDFLAGS)
+#	$(OBJCOPY) -O ihex -R .eeprom $(TPATH)/$(TARGET)/$(PF).elf $(TPATH)/$(TARGET)/$(PF).hex
+#
+#atmega168p-1601-isp: atmega168p-1601
+#atmega168p-1601-isp: TARGET = atmega168p-1601
+#atmega168p-1601-isp: ISP_MCU = m168p
+#atmega168p-1601-isp: ISP_PROG = arduino
+#atmega168p-1601-isp: avr-flash
+#
 #
 #====================================
 #-------- Mega 1280 targets
